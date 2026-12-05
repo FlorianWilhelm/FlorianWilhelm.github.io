@@ -107,7 +107,7 @@ a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
 /* Listings */
 .listing { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 .section-title, .page-title { font: 700 clamp(1.9rem, 3.6vw, 2.6rem)/1.05 var(--display); margin: 0 0 2rem; }
-.lede { max-width: var(--measure); color: var(--graphite); margin: -1rem 0 2.5rem; }
+.lede { max-width: 48rem; color: var(--graphite); margin: -1rem 0 2.5rem; text-wrap: balance; }
 .year { font: 700 1.5rem/1 var(--display); color: var(--graphite); margin: 3rem 0 .5rem; }
 .crumb { font: 500 1rem var(--display); margin: 0 0 .5rem; }
 .entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
@@ -244,3 +244,7 @@ a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid #86b4e3; outline-offset: -6px; }
 .prose .embed__link { display: block; margin-top: .5rem; font: 500 .95rem/1.4 var(--display); }
 .prose .embed__link a { color: var(--graphite); }
+
+/* Line breaking: balanced headings and short intros, no lone last words in body text */
+h1, h2, h3, .entry__title, .hero__role, .hero__text { text-wrap: balance; }
+.prose p, .prose li, .entry__summary { text-wrap: pretty; }

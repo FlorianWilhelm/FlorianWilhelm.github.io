@@ -22,6 +22,8 @@
   --grid: #24578a;          /* map grid blue: links, focus, the one accent */
   --grid-strong: #173f66;
   --code-bg: #e9eef0;
+  --signal: #f08a3e;        /* orange: favicon, index contours, selection; used sparingly */
+  --contour-signal: #e9a678;
 
   --display: "Plex Condensed", "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
   --text: "Source Serif", "Source Serif 4", Georgia, serif;
@@ -43,6 +45,7 @@
     --grid: #86b4e3;
     --grid-strong: #b3d1f0;
     --code-bg: #1a252f;
+    --contour-signal: #8a5634;
   }
 }
 
@@ -60,6 +63,7 @@ body {
 img, svg, video, iframe { max-width: 100%; }
 a { color: var(--grid); text-decoration-thickness: 1px; text-underline-offset: .18em; }
 a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
+::selection { background: color-mix(in srgb, var(--signal) 32%, var(--paper)); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--grid); outline-offset: 3px; border-radius: 2px; }
 
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
@@ -79,7 +83,7 @@ a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); }
 .contours { position: absolute; inset: 0; width: 100%; height: 100%; }
 .contours path { fill: none; stroke: var(--contour); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.contours path.c-index { stroke: var(--contour-index); stroke-width: 1.6; }
+.contours path.c-index { stroke: var(--contour-signal); stroke-width: 1.6; }
 .hero::after { /* fade the terrain under the headline */
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(90deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 80%, transparent) 38%, transparent 70%);
@@ -236,6 +240,7 @@ a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
 .embed--video .embed__label::before { content: ""; width: 0; height: 0; border-style: solid; border-width: .55em 0 .55em .95em; border-color: transparent transparent transparent currentColor; }
 .embed__note { font: 400 1rem/1.4 var(--text); color: #9aa8b3; max-width: 34ch; }
 .embed__load:hover .embed__label { color: #fff; }
-.embed__load:focus-visible { outline: 2px solid #86b4e3; outline-offset: -6px; }
+.embed__load::selection { background: color-mix(in srgb, var(--signal) 32%, var(--paper)); color: var(--ink); }
+:focus-visible { outline: 2px solid #86b4e3; outline-offset: -6px; }
 .prose .embed__link { display: block; margin-top: .5rem; font: 500 .95rem/1.4 var(--display); }
 .prose .embed__link a { color: var(--graphite); }

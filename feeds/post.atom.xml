@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Florian Wilhelm's blog - post</title><link href="https://florianwilhelm.info/" rel="alternate"></link><link href="https://florianwilhelm.info/feeds/post.atom.xml" rel="self"></link><id>https://florianwilhelm.info/</id><updated>2023-09-14T08:00:00+02:00</updated><entry><title>Unlocking the Power of Integer Programming: A Beginner’s Guide to Conference Scheduling</title><link href="https://florianwilhelm.info/2023/09/unlocking_the_power_of_integer_programming/" rel="alternate"></link><published>2023-09-14T08:00:00+02:00</published><updated>2023-09-14T08:00:00+02:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2023-09-14:/2023/09/unlocking_the_power_of_integer_programming/</id><summary type="html">&lt;p&gt;Overview of the challenges of conference scheduling and the potential benefits of using optimization algorithms. Explanation of the basics of Integer Programming and its role in conference&amp;nbsp;scheduling.&lt;/p&gt;</summary><content type="html">&lt;p&gt;In this presentation, I gave at the &lt;a href="https://ep2023.europython.eu/session/from-algorithms-to-agendas-a-beginners-guide-to-integer-programming"&gt;EuroPython 2023&lt;/a&gt; and &lt;a href="https://codetalks.de/program#talk-1672?event=8"&gt;Code.Talks 2023&lt;/a&gt;, you will be introduced to the concept of Integer Programming and its application in conference scheduling. We will delve into the fundamentals of Integer Programming and its practical utilization in optimizing the allocation of talks to specific time slots and rooms within a conference program. By the conclusion of the talk, attendees will gain a clearer comprehension of the potential of this powerful tool in creating a conference schedule that is both efficient and effective, ultimately maximizing attendee satisfaction. Whether you are involved in conference organization or simply curious about optimization algorithms, this presentation is tailored to meet your&amp;nbsp;interests.&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Florian Wilhelm - post</title><link href="https://florianwilhelm.info/" rel="alternate"/><link href="https://florianwilhelm.info/feeds/post.atom.xml" rel="self"/><id>https://florianwilhelm.info/</id><updated>2023-09-14T08:00:00+02:00</updated><entry><title>Unlocking the Power of Integer Programming: A Beginner’s Guide to Conference Scheduling</title><link href="https://florianwilhelm.info/2023/09/unlocking_the_power_of_integer_programming/" rel="alternate"/><published>2023-09-14T08:00:00+02:00</published><updated>2023-09-14T08:00:00+02:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2023-09-14:/2023/09/unlocking_the_power_of_integer_programming/</id><summary type="html">&lt;p&gt;Overview of the challenges of conference scheduling and the potential benefits of using optimization algorithms. Explanation of the basics of Integer Programming and its role in conference&amp;nbsp;scheduling.&lt;/p&gt;</summary><content type="html">&lt;p&gt;In this presentation, I gave at the &lt;a href="https://ep2023.europython.eu/session/from-algorithms-to-agendas-a-beginners-guide-to-integer-programming"&gt;EuroPython 2023&lt;/a&gt; and &lt;a href="https://codetalks.de/program#talk-1672?event=8"&gt;Code.Talks 2023&lt;/a&gt;, you will be introduced to the concept of Integer Programming and its application in conference scheduling. We will delve into the fundamentals of Integer Programming and its practical utilization in optimizing the allocation of talks to specific time slots and rooms within a conference program. By the conclusion of the talk, attendees will gain a clearer comprehension of the potential of this powerful tool in creating a conference schedule that is both efficient and effective, ultimately maximizing attendee satisfaction. Whether you are involved in conference organization or simply curious about optimization algorithms, this presentation is tailored to meet your&amp;nbsp;interests.&lt;/p&gt;
 &lt;p&gt;The slides of the talk can be found on &lt;a href="https://www.slideshare.net/FlorianWilhelm2/unlocking-the-power-of-integer-programming"&gt;slideshare&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;span class="videobox"&gt;
-                    &lt;iframe width="800" height="500"
-                        src='https://www.youtube.com/embed/Fe3MerZSbBE'
-                        frameborder='0' webkitAllowFullScreen
-                        mozallowfullscreen allowFullScreen&gt;
-                    &lt;/iframe&gt;
-                &lt;/span&gt;&lt;/p&gt;</content><category term="post"></category><category term="Python"></category><category term="mathematics"></category><category term="integer programming"></category></entry><entry><title>WALD: A Modern &amp; Sustainable Analytics Stack</title><link href="https://florianwilhelm.info/2023/06/waldstack/" rel="alternate"></link><published>2023-06-25T08:00:00+02:00</published><updated>2023-06-25T08:00:00+02:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2023-06-25:/2023/06/waldstack/</id><summary type="html">&lt;p&gt;The &lt;span class="caps"&gt;WALD&lt;/span&gt; Stack is composed of four powerful technologies, i.e. a modern, cloud-computing Warehouse like Snowflake, Google BigQuery or Databricks Lakehouse, the open-source data integration engine Airbyte, the open-source full-stack &lt;span class="caps"&gt;BI&lt;/span&gt; platform Lightdash, and the open-source data transformation tool &lt;span class="caps"&gt;DBT&lt;/span&gt;.&lt;/p&gt;</summary><content type="html">&lt;p&gt;&amp;nbsp;
+&lt;p&gt;&lt;span class="embed embed--video" data-embed-src="https://www.youtube-nocookie.com/embed/Fe3MerZSbBE?autoplay=1" data-embed-title="YouTube video"&gt;&lt;button type="button" class="embed__load"&gt;&lt;span class="embed__label"&gt;Play video&lt;/span&gt;&lt;span class="embed__note"&gt;This loads the video from YouTube, a service of Google.&lt;/span&gt;&lt;/button&gt;&lt;/span&gt;&lt;span class="embed__link"&gt;&lt;a href="https://www.youtube.com/watch?v=Fe3MerZSbBE"&gt;Watch on YouTube&lt;/a&gt;&lt;/span&gt;&lt;/p&gt;</content><category term="post"/><category term="Python"/><category term="mathematics"/><category term="integer programming"/></entry><entry><title>WALD: A Modern &amp; Sustainable Analytics Stack</title><link href="https://florianwilhelm.info/2023/06/waldstack/" rel="alternate"/><published>2023-06-25T08:00:00+02:00</published><updated>2023-06-25T08:00:00+02:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2023-06-25:/2023/06/waldstack/</id><summary type="html">&lt;p&gt;The &lt;span class="caps"&gt;WALD&lt;/span&gt; Stack is composed of four powerful technologies, i.e. a modern, cloud-computing Warehouse like Snowflake, Google BigQuery or Databricks Lakehouse, the open-source data integration engine Airbyte, the open-source full-stack &lt;span class="caps"&gt;BI&lt;/span&gt; platform Lightdash, and the open-source data transformation tool &lt;span class="caps"&gt;DBT&lt;/span&gt;.&lt;/p&gt;</summary><content type="html">&lt;p&gt;&amp;nbsp;
 &lt;figure&gt;
 &lt;p align="center"&gt;
 &lt;img class="noZoom" src="/images/wald-definition.png" alt="Components of the WALD stack" width="600"&gt;
@@ -20,13 +14,7 @@ data transformation tool &lt;a href="https://www.getdbt.com/"&gt;&lt;strong&gt;D
 &lt;p&gt;The &lt;span class="caps"&gt;WALD&lt;/span&gt; Stack is sustainable because its three major components, Airbyte, &lt;span class="caps"&gt;DBT&lt;/span&gt;, and Lightdash, are open-source and maintained by a community
 of developers committed to its long-term&amp;nbsp;success.&lt;/p&gt;
 &lt;p&gt;Checkout my &lt;a href="https://pretalx.com/pyconde-pydata-berlin-2023/talk/TP7ABB/"&gt;PyConDE/PyData 2023 talk&lt;/a&gt; about the &lt;a href="https://waldstack.org/"&gt;&lt;span class="caps"&gt;WALD&lt;/span&gt; Stack&lt;/a&gt; as well as the &lt;a href="https://github.com/FlorianWilhelm/wald-stack-demo/blob/main/assets/slides/inovex-wald-stack-pycon-pydata-small.pdf"&gt;slides&lt;/a&gt; if you want to learn&amp;nbsp;more.&lt;/p&gt;
-&lt;p&gt;&lt;span class="videobox"&gt;
-                    &lt;iframe width="800" height="500"
-                        src='https://www.youtube.com/embed/7GfbA6_a09I'
-                        frameborder='0' webkitAllowFullScreen
-                        mozallowfullscreen allowFullScreen&gt;
-                    &lt;/iframe&gt;
-                &lt;/span&gt;&lt;/p&gt;</content><category term="post"></category><category term="dbt"></category><category term="Python"></category><category term="airbyte"></category><category term="Snowflake"></category><category term="lightdash"></category></entry><entry><title>The Programme of the PyConDE / PyData 2023 in Berlin</title><link href="https://florianwilhelm.info/2023/03/pyconde_pydata_2023_conference_programme_with_pretalx_and_pytanis/" rel="alternate"></link><published>2023-03-10T08:00:00+01:00</published><updated>2023-03-10T08:00:00+01:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2023-03-10:/2023/03/pyconde_pydata_2023_conference_programme_with_pretalx_and_pytanis/</id><summary type="html">&lt;p&gt;Organising the programme of a conference is a hard nut to crack but luckily &lt;a href="https://pretalx.com/"&gt;pretalx&lt;/a&gt; is a conference management software that stays with you every step of the way. It becomes even easier if you also use &lt;a href="https://florianwilhelm.info/pytanis/"&gt;Pytanis&lt;/a&gt;, the new library for&amp;nbsp;pretalx!&lt;/p&gt;</summary><content type="html">&lt;h2&gt;Long Story&amp;nbsp;Short&lt;/h2&gt;
+&lt;p&gt;&lt;span class="embed embed--video" data-embed-src="https://www.youtube-nocookie.com/embed/7GfbA6_a09I?autoplay=1" data-embed-title="YouTube video"&gt;&lt;button type="button" class="embed__load"&gt;&lt;span class="embed__label"&gt;Play video&lt;/span&gt;&lt;span class="embed__note"&gt;This loads the video from YouTube, a service of Google.&lt;/span&gt;&lt;/button&gt;&lt;/span&gt;&lt;span class="embed__link"&gt;&lt;a href="https://www.youtube.com/watch?v=7GfbA6_a09I"&gt;Watch on YouTube&lt;/a&gt;&lt;/span&gt;&lt;/p&gt;</content><category term="post"/><category term="dbt"/><category term="Python"/><category term="airbyte"/><category term="Snowflake"/><category term="lightdash"/></entry><entry><title>The Programme of the PyConDE / PyData 2023 in Berlin</title><link href="https://florianwilhelm.info/2023/03/pyconde_pydata_2023_conference_programme_with_pretalx_and_pytanis/" rel="alternate"/><published>2023-03-10T08:00:00+01:00</published><updated>2023-03-10T08:00:00+01:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2023-03-10:/2023/03/pyconde_pydata_2023_conference_programme_with_pretalx_and_pytanis/</id><summary type="html">&lt;p&gt;Organising the programme of a conference is a hard nut to crack but luckily &lt;a href="https://pretalx.com/"&gt;pretalx&lt;/a&gt; is a conference management software that stays with you every step of the way. It becomes even easier if you also use &lt;a href="https://florianwilhelm.info/pytanis/"&gt;Pytanis&lt;/a&gt;, the new library for&amp;nbsp;pretalx!&lt;/p&gt;</summary><content type="html">&lt;h2&gt;Long Story&amp;nbsp;Short&lt;/h2&gt;
 &lt;p&gt;For this year&amp;#8217;s &lt;a href="https://2023.pycon.de/"&gt;PyConDE &lt;span class="amp"&gt;&amp;amp;&lt;/span&gt; PyData Berlin 2023&lt;/a&gt;, I was one of the chairs in the programme committee and learnt a lot along the way
 from the Call for Proposals (CfP) to the review and selection to the creation of the final program. Along the way, I implemented
 a little library called &lt;a href="https://florianwilhelm.info/pytanis/"&gt;Pytanis&lt;/a&gt;, which helps to automatize common tasks. Pytanis basically allows you to interact easily
@@ -36,7 +24,7 @@ nicely integrated with a lot of example code in &lt;a href="https://github.com/F
 &lt;p&gt;The &lt;a href="https://florianwilhelm.info/pytanis/"&gt;documentation of Pytanis&lt;/a&gt; explains in detail the different steps of creating a programme for a conference and I hope
 that others find it helpful so that Pytanis can live on and also help with the programme of other conferences in the future.
 If you are interested in the source code, it&amp;#8217;s of course open-source, &lt;span class="caps"&gt;MIT&lt;/span&gt;-licensed and available in the &lt;a href="https://github.com/FlorianWilhelm/pytanis"&gt;Github repository of Pytanis&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;So check it out! There&amp;#8217;s nothing more to see here&amp;nbsp;;-)&lt;/p&gt;</content><category term="post"></category><category term="python"></category><category term="mathematics"></category><category term="conference"></category></entry><entry><title>Effective and Consistent Configuration via YAML &amp; CLI with Hydra</title><link href="https://florianwilhelm.info/2022/01/configuration_via_yaml_and_cli_with_hydra/" rel="alternate"></link><published>2022-01-27T10:00:00+01:00</published><updated>2022-01-27T10:00:00+01:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2022-01-27:/2022/01/configuration_via_yaml_and_cli_with_hydra/</id><summary type="html">&lt;p&gt;Hydra allows you to have consistent configuration of Python applications via a command-line interface and &lt;span class="caps"&gt;YAML&lt;/span&gt;&amp;nbsp;files.&lt;/p&gt;</summary><content type="html">&lt;p&gt;A frequent requirement for productive Python application is that they are configurable via configuration files and/or
+&lt;p&gt;So check it out! There&amp;#8217;s nothing more to see here&amp;nbsp;;-)&lt;/p&gt;</content><category term="post"/><category term="python"/><category term="mathematics"/><category term="conference"/></entry><entry><title>Effective and Consistent Configuration via YAML &amp; CLI with Hydra</title><link href="https://florianwilhelm.info/2022/01/configuration_via_yaml_and_cli_with_hydra/" rel="alternate"/><published>2022-01-27T10:00:00+01:00</published><updated>2022-01-27T10:00:00+01:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2022-01-27:/2022/01/configuration_via_yaml_and_cli_with_hydra/</id><summary type="html">&lt;p&gt;Hydra allows you to have consistent configuration of Python applications via a command-line interface and &lt;span class="caps"&gt;YAML&lt;/span&gt;&amp;nbsp;files.&lt;/p&gt;</summary><content type="html">&lt;p&gt;A frequent requirement for productive Python application is that they are configurable via configuration files and/or
 the command-line-interface (&lt;span class="caps"&gt;CLI&lt;/span&gt;). This allows you to change the behavior of your application without touching the source code, e.g. configuring
 another database &lt;span class="caps"&gt;URL&lt;/span&gt; or the logging verbosity. For the &lt;span class="caps"&gt;CLI&lt;/span&gt;-part, &lt;a href="https://docs.python.org/3/library/argparse.html"&gt;argparse&lt;/a&gt; or &lt;a href="https://click.palletsprojects.com/"&gt;click&lt;/a&gt; is often used and with &lt;a href="https://pyyaml.org/"&gt;PyYAML&lt;/a&gt; configuration files
 can be easily read, so where is the&amp;nbsp;problem?&lt;/p&gt;
@@ -72,20 +60,20 @@ roughly 70 lines of code. The hierarchical configuration can be found in the &lt
 &lt;p&gt;Basically, this structure allows you to mix and match your configuration by choosing for instance the configuration for
 the MySQL database with the configuration for experiment 2. Hydra creates for you one consistent configuration object,
 some kind of nested dictionary of dictionaries, where each configuration group is an&amp;nbsp;attribute.&lt;/p&gt;
-&lt;p&gt;In the &lt;a href="https://github.com/FlorianWilhelm/hydra-example-project"&gt;repository&lt;/a&gt; of our example project, we defined the &lt;span class="caps"&gt;CLI&lt;/span&gt; command &lt;code&gt;hydra-test&lt;/code&gt; by changing in &lt;code&gt;setup.cfg&lt;/code&gt; the following&amp;nbsp;lines:&lt;/p&gt;
+&lt;p&gt;In the &lt;a href="https://github.com/FlorianWilhelm/hydra-example-project"&gt;repository&lt;/a&gt; of our example project, we defined the &lt;span class="caps"&gt;CLI&lt;/span&gt;&amp;nbsp;command &lt;code&gt;hydra-test&lt;/code&gt; by changing&amp;nbsp;in &lt;code&gt;setup.cfg&lt;/code&gt; the following&amp;nbsp;lines:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="c1"&gt;# Add here console scripts like:&lt;/span&gt;
 &lt;span class="na"&gt;console_scripts&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;
 &lt;span class="w"&gt;     &lt;/span&gt;&lt;span class="na"&gt;hydra-test&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;my_pkg.cli:main&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;We can thus invoke our application with the console command &lt;code&gt;hydra-test&lt;/code&gt; and this will execute the &lt;code&gt;main&lt;/code&gt; function in &lt;code&gt;cli.py&lt;/code&gt;:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="nd"&gt;@hydra&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;config_path&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="kc"&gt;None&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;config_name&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;main&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;main&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;cfg&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;Config&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;-&amp;gt;&lt;/span&gt; &lt;span class="kc"&gt;None&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;p&gt;We can thus invoke our application with the console&amp;nbsp;command &lt;code&gt;hydra-test&lt;/code&gt; and this will execute&amp;nbsp;the &lt;code&gt;main&lt;/code&gt; function&amp;nbsp;in &lt;code&gt;cli.py&lt;/code&gt;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="nd"&gt;@hydra&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;config_path&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="kc"&gt;None&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;config_name&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;"main"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;main&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;cfg&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;Config&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;-&amp;gt;&lt;/span&gt; &lt;span class="kc"&gt;None&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
     &lt;span class="c1"&gt;# this line actually runs the checks of pydantic&lt;/span&gt;
     &lt;span class="n"&gt;OmegaConf&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;to_object&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;cfg&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
     &lt;span class="c1"&gt;# log to console and into the `outputs` folder per default&lt;/span&gt;
-    &lt;span class="n"&gt;log&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;info&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="sa"&gt;f&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="si"&gt;{&lt;/span&gt;&lt;span class="n"&gt;OmegaConf&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;to_yaml&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;cfg&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+    &lt;span class="n"&gt;log&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;info&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="sa"&gt;f&lt;/span&gt;&lt;span class="s2"&gt;"&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="si"&gt;{&lt;/span&gt;&lt;span class="n"&gt;OmegaConf&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;to_yaml&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;cfg&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="s2"&gt;"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
     &lt;span class="c1"&gt;# note that IDEs allow auto-complete for accessing the attributes!&lt;/span&gt;
     &lt;span class="n"&gt;time&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;sleep&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;cfg&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;sleep&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
@@ -93,8 +81,8 @@ some kind of nested dictionary of dictionaries, where each configuration group i
 
 &lt;p&gt;Looking at the actual code, we see that we only trigger some &lt;a href="https://pydantic-docs.helpmanual.io/"&gt;pydantic&lt;/a&gt; checks to see if the configuration and &lt;span class="caps"&gt;CLI&lt;/span&gt; parameters are correct,
 then we log the current configuration and sleep for the time defined in the&amp;nbsp;configuration.&lt;/p&gt;
-&lt;p&gt;So executing just &lt;code&gt;hydra-test&lt;/code&gt; results&amp;nbsp;in:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;Cannot find primary config &amp;#39;main&amp;#39;. Check that it&amp;#39;s in your config search path.
+&lt;p&gt;So executing&amp;nbsp;just &lt;code&gt;hydra-test&lt;/code&gt; results&amp;nbsp;in:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;Cannot find primary config 'main'. Check that it's in your config search path.
 
 Config search path:
     provider=hydra, path=pkg://hydra.conf
@@ -105,9 +93,9 @@ Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
 &lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;This is due to the fact that we set &lt;code&gt;config_path=None&lt;/code&gt;, which is desirable for a productive application. The application
+&lt;p&gt;This is due to the fact that we&amp;nbsp;set &lt;code&gt;config_path=None&lt;/code&gt;, which is desirable for a productive application. The application
 itself doesn&amp;#8217;t know where it is going to be installed and thus defining a path to the configuration files doesn&amp;#8217;t make any sense.
-For this reason we pass the configuration at execution time with &lt;code&gt;-cd&lt;/code&gt;, short form of &lt;code&gt;--config-dir&lt;/code&gt;:&lt;/p&gt;
+For this reason we pass the configuration at execution time&amp;nbsp;with &lt;code&gt;-cd&lt;/code&gt;, short form&amp;nbsp;of &lt;code&gt;--config-dir&lt;/code&gt;:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;hydra-test&lt;span class="w"&gt; &lt;/span&gt;-cd&lt;span class="w"&gt; &lt;/span&gt;configs
 &lt;/pre&gt;&lt;/div&gt;
 
@@ -115,7 +103,7 @@ For this reason we pass the configuration at execution time with &lt;code&gt;-cd
 &lt;p&gt;This results in the&amp;nbsp;error:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;Error executing job with overrides: []
 Traceback (most recent call last):
-  File &amp;quot;.../hydra-example-project/src/my_pkg/cli.py&amp;quot;, line 11, in main
+  File ".../hydra-example-project/src/my_pkg/cli.py", line 11, in main
     OmegaConf.to_object(cfg)
 omegaconf.errors.MissingMandatoryValue: Structured config of type `Config` has missing mandatory value: experiment
     full_key: experiment
@@ -127,7 +115,7 @@ Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
 
 &lt;p&gt;This behavior is exactly as we want it, because a look into &lt;a href="https://github.com/FlorianWilhelm/hydra-example-project/blob/master/src/my_pkg/config.py"&gt;config.py&lt;/a&gt; shows us that the schema of the main configuration&amp;nbsp;is:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="nd"&gt;@dataclass&lt;/span&gt;
-&lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;Config&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;span class="k"&gt;class&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nc"&gt;Config&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
     &lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;Main&lt;/span&gt;
     &lt;span class="n"&gt;db&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;DataBase&lt;/span&gt;
     &lt;span class="n"&gt;neptune&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;Neptune&lt;/span&gt;
@@ -135,8 +123,8 @@ Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
 &lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;and the experiment is defined as &lt;code&gt;MISSING&lt;/code&gt;. Therefore, experiment is a mandatory parameter that the user needs to provide via the &lt;span class="caps"&gt;CLI&lt;/span&gt;. 
-Consequently, we add &lt;code&gt;+experiment=exp1&lt;/code&gt; to select the configuration from &lt;code&gt;exp1.yaml&lt;/code&gt; and finally get what we would&amp;nbsp;expect:&lt;/p&gt;
+&lt;p&gt;and the experiment is defined&amp;nbsp;as &lt;code&gt;MISSING&lt;/code&gt;. Therefore, experiment is a mandatory parameter that the user needs to provide via the &lt;span class="caps"&gt;CLI&lt;/span&gt;. 
+Consequently, we&amp;nbsp;add &lt;code&gt;+experiment=exp1&lt;/code&gt; to select the configuration&amp;nbsp;from &lt;code&gt;exp1.yaml&lt;/code&gt; and finally get what we would&amp;nbsp;expect:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;❯ hydra-test -cd configs +experiment=exp1
 [2022-01-27 08:14:34,257][my_pkg.cli][INFO] -
 main:
@@ -161,11 +149,11 @@ experiment:
 &lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Note the plus sign in the flag &lt;code&gt;+experiment&lt;/code&gt;. This is needed since we &lt;em&gt;add&lt;/em&gt; the mandatory experiment parameter. Conveniently, 
-Hydra has also set up the logging for us and besides logging to the terminal, all output will also be collected in the &lt;code&gt;./outputs&lt;/code&gt;
+&lt;p&gt;Note the plus sign in the&amp;nbsp;flag &lt;code&gt;+experiment&lt;/code&gt;. This is needed since we &lt;em&gt;add&lt;/em&gt; the mandatory experiment parameter. Conveniently, 
+Hydra has also set up the logging for us and besides logging to the terminal, all output will also be collected in&amp;nbsp;the &lt;code&gt;./outputs&lt;/code&gt;
 folder.&lt;/p&gt;
-&lt;p&gt;So the section &lt;code&gt;main&lt;/code&gt; and &lt;code&gt;neptune&lt;/code&gt; are directly defined in &lt;code&gt;main.yaml&lt;/code&gt;, but why did Hydra now choose the MySQL database?
-This is due to fact that in &lt;code&gt;main.yaml&lt;/code&gt;, we defined some&amp;nbsp;defaults:&lt;/p&gt;
+&lt;p&gt;So the&amp;nbsp;section &lt;code&gt;main&lt;/code&gt; and &lt;code&gt;neptune&lt;/code&gt; are directly defined&amp;nbsp;in &lt;code&gt;main.yaml&lt;/code&gt;, but why did Hydra now choose the MySQL database?
+This is due to fact that&amp;nbsp;in &lt;code&gt;main.yaml&lt;/code&gt;, we defined some&amp;nbsp;defaults:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="c1"&gt;# hydra section to build up the config hierarchy with defaults&lt;/span&gt;
 &lt;span class="nt"&gt;defaults&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
 &lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="p p-Indicator"&gt;-&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;_self_&lt;/span&gt;
@@ -176,7 +164,7 @@ This is due to fact that in &lt;code&gt;main.yaml&lt;/code&gt;, we defined some&
 
 
 &lt;p&gt;Taking a look into &lt;a href="https://github.com/FlorianWilhelm/hydra-example-project/blob/master/configs/db/mysql.yaml"&gt;mysql.yaml&lt;/a&gt;, we see that Hydra also allows accessing environment variables easily to help with 
-configuration. As an example, we defined the database port to be whatever the environment variable &lt;code&gt;MYSQL_PORT&lt;/code&gt; is set
+configuration. As an example, we defined the database port to be whatever the environment&amp;nbsp;variable &lt;code&gt;MYSQL_PORT&lt;/code&gt; is set
 to or 1028 if undefined. So Hydra does not only unify the configuration via &lt;span class="caps"&gt;YAML&lt;/span&gt; and &lt;span class="caps"&gt;CLI&lt;/span&gt; but also via environment&amp;nbsp;variables.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="nt"&gt;driver&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;mysql&lt;/span&gt;
 &lt;span class="nt"&gt;host&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;server_string&lt;/span&gt;
@@ -186,11 +174,11 @@ to or 1028 if undefined. So Hydra does not only unify the configuration via &lt;
 &lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;We can also override the default database by adding the flag &lt;code&gt;db=postgresql&lt;/code&gt;. This time the flag has no &lt;code&gt;+&lt;/code&gt; as we override a&amp;nbsp;default:&lt;/p&gt;
+&lt;p&gt;We can also override the default database by adding the&amp;nbsp;flag &lt;code&gt;db=postgresql&lt;/code&gt;. This time the flag has&amp;nbsp;no &lt;code&gt;+&lt;/code&gt; as we override a&amp;nbsp;default:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;❯ hydra-test -cd configs +experiment=exp1 db=postgresql
-Error executing job with overrides: [&amp;#39;+experiment=exp1&amp;#39;, &amp;#39;db=postgresql&amp;#39;]
+Error executing job with overrides: ['+experiment=exp1', 'db=postgresql']
 Traceback (most recent call last):
-  File &amp;quot;.../hydra-example-project/src/my_pkg/cli.py&amp;quot;, line 11, in main
+  File ".../hydra-example-project/src/my_pkg/cli.py", line 11, in main
     OmegaConf.to_object(cfg)
 pydantic.error_wrappers.ValidationError: 1 validation error for DataBase
 port
@@ -201,16 +189,16 @@ Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
 
 
 &lt;p&gt;Nice! This works just as expected by telling us that our port configuration is actually wrong as we chose a privileged port!
-This is the magic of &lt;a href="https://pydantic-docs.helpmanual.io/"&gt;pydantic&lt;/a&gt; doing its validation work. Taking a look into &lt;code&gt;config.py&lt;/code&gt;, we see the check that assures
+This is the magic of &lt;a href="https://pydantic-docs.helpmanual.io/"&gt;pydantic&lt;/a&gt; doing its validation work. Taking a look&amp;nbsp;into &lt;code&gt;config.py&lt;/code&gt;, we see the check that assures
 a port not smaller than&amp;nbsp;1024.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="nd"&gt;@dataclass&lt;/span&gt;
-&lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;DataBase&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;span class="k"&gt;class&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nc"&gt;DataBase&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
     &lt;span class="n"&gt;driver&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;
     &lt;span class="n"&gt;host&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;
-    &lt;span class="nd"&gt;@validator&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;port&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-    &lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;check_non_privileged_port&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="bp"&gt;cls&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;port&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;int&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;-&amp;gt;&lt;/span&gt; &lt;span class="nb"&gt;int&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+    &lt;span class="nd"&gt;@validator&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"port"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+    &lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;check_non_privileged_port&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="bp"&gt;cls&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;port&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;int&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;-&amp;gt;&lt;/span&gt; &lt;span class="nb"&gt;int&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
         &lt;span class="k"&gt;if&lt;/span&gt; &lt;span class="n"&gt;port&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&lt;/span&gt; &lt;span class="mi"&gt;1024&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
-            &lt;span class="k"&gt;raise&lt;/span&gt; &lt;span class="ne"&gt;ValueError&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Choose a non-privileged port!&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+            &lt;span class="k"&gt;raise&lt;/span&gt; &lt;span class="ne"&gt;ValueError&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"Choose a non-privileged port!"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
         &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;port&lt;/span&gt;
     &lt;span class="n"&gt;port&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;int&lt;/span&gt;
     &lt;span class="n"&gt;username&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;
@@ -243,31 +231,29 @@ experiment:
 &lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;And this works! So much flexibility and robustness in just 70 lines of code, awesome! While you are at it, you can also
-run &lt;code&gt;hydra-test -cd configs +experiment=missing_key&lt;/code&gt; and &lt;code&gt;hydra-test -cd configs +experiment=wrong_type&lt;/code&gt; to see some
+&lt;p&gt;And this works! So much flexibility and robustness in just 70 lines of code, awesome! While you are at it, you can also&amp;nbsp;run &lt;code&gt;hydra-test -cd configs +experiment=missing_key&lt;/code&gt; and &lt;code&gt;hydra-test -cd configs +experiment=wrong_type&lt;/code&gt; to see some
 nice errors from pydantic telling you about a missing key and a wrong type of the configuration value, respectively.
-By the way, also passing the port parameter wrong, e.g. with &lt;code&gt;db.port=72&lt;/code&gt;, would have triggered the same exception, so 
+By the way, also passing the port parameter wrong, e.g.&amp;nbsp;with &lt;code&gt;db.port=72&lt;/code&gt;, would have triggered the same exception, so 
 the configuration via the &lt;span class="caps"&gt;CLI&lt;/span&gt; and &lt;span class="caps"&gt;YAML&lt;/span&gt; share the same checks and validations. &lt;a href="https://hydra.cc/"&gt;Hydra&lt;/a&gt; and &lt;a href="https://pydantic-docs.helpmanual.io/"&gt;pydantic&lt;/a&gt; work nicely together 
 to make this possible and &lt;a href="https://pydantic-docs.helpmanual.io/"&gt;pydantic&lt;/a&gt; greatly extends the validation capabilities of &lt;a href="https://omegaconf.readthedocs.io/"&gt;OmegaConf&lt;/a&gt;, which Hydra uses
-as default. Just remember to use the &lt;code&gt;dataclass&lt;/code&gt; from &lt;a href="https://pydantic-docs.helpmanual.io/"&gt;pydantic&lt;/a&gt;, not the standard library
-and call &lt;code&gt;OmegaConf.to_object(cfg)&lt;/code&gt; at the start of your application to fail as early as&amp;nbsp;possible.&lt;/p&gt;
-&lt;p&gt;Hydra has many more, really nice features. Imagine you want to run now the experiments &lt;code&gt;exp1&lt;/code&gt; and &lt;code&gt;exp2&lt;/code&gt; consecutively,
-you can just use the &lt;code&gt;--multirun&lt;/code&gt; feature, or &lt;code&gt;-m&lt;/code&gt; for&amp;nbsp;short:&lt;/p&gt;
+as default. Just remember to use&amp;nbsp;the &lt;code&gt;dataclass&lt;/code&gt; from &lt;a href="https://pydantic-docs.helpmanual.io/"&gt;pydantic&lt;/a&gt;, not the standard library
+and&amp;nbsp;call &lt;code&gt;OmegaConf.to_object(cfg)&lt;/code&gt; at the start of your application to fail as early as&amp;nbsp;possible.&lt;/p&gt;
+&lt;p&gt;Hydra has many more, really nice features. Imagine you want to run now the&amp;nbsp;experiments &lt;code&gt;exp1&lt;/code&gt; and &lt;code&gt;exp2&lt;/code&gt; consecutively,
+you can just use&amp;nbsp;the &lt;code&gt;--multirun&lt;/code&gt; feature,&amp;nbsp;or &lt;code&gt;-m&lt;/code&gt; for&amp;nbsp;short:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;hydra-test&lt;span class="w"&gt; &lt;/span&gt;-m&lt;span class="w"&gt; &lt;/span&gt;-cd&lt;span class="w"&gt; &lt;/span&gt;configs&lt;span class="w"&gt; &lt;/span&gt;+experiment&lt;span class="o"&gt;=&lt;/span&gt;exp1,exp2
 &lt;/pre&gt;&lt;/div&gt;
 
 
 &lt;p&gt;Or in case you have hundreds of experiments, you can also use globbing&amp;nbsp;like:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;hydra-test&lt;span class="w"&gt; &lt;/span&gt;-m&lt;span class="w"&gt; &lt;/span&gt;-cd&lt;span class="w"&gt; &lt;/span&gt;configs&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;+experiment=glob(exp*)&amp;quot;&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;hydra-test&lt;span class="w"&gt; &lt;/span&gt;-m&lt;span class="w"&gt; &lt;/span&gt;-cd&lt;span class="w"&gt; &lt;/span&gt;configs&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"+experiment=glob(exp*)"&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;There&amp;#8217;s so much more to Hydra and several plugins even for hyperparameter optimization exist. Also note that with the
-flag &lt;code&gt;--hydra-help&lt;/code&gt;, you can see the hydra-specific parameters of your application. Using just &lt;code&gt;--help&lt;/code&gt; returns some
+&lt;p&gt;There&amp;#8217;s so much more to Hydra and several plugins even for hyperparameter optimization exist. Also note that with the&amp;nbsp;flag &lt;code&gt;--hydra-help&lt;/code&gt;, you can see the hydra-specific parameters of your application. Using&amp;nbsp;just &lt;code&gt;--help&lt;/code&gt; returns some
 automatic generated help according to the configuration of your application. This can of course be customized easily with
 the help of a powerful templating system as described in &lt;a href="https://hydra.cc/docs/1.0/configure_hydra/app_help/"&gt;Customizing Application&amp;#8217;s help docs&lt;/a&gt;. &lt;/p&gt;
 &lt;p&gt;Hydra makes configuration by &lt;span class="caps"&gt;CLI&lt;/span&gt;, &lt;span class="caps"&gt;YAML&lt;/span&gt; and environment variables a bliss and the time for learning Hydra is well invested
-as your application&amp;#8217;s codebase will be more flexible configurable, less complex and therefore more&amp;nbsp;robust.&lt;/p&gt;</content><category term="post"></category><category term="python"></category><category term="configuration"></category><category term="production"></category></entry><entry><title>Handling Anaconda without getting Constricted</title><link href="https://florianwilhelm.info/2021/09/handling_anaconda_without_getting_constricted/" rel="alternate"></link><published>2021-09-01T08:00:00+02:00</published><updated>2021-09-01T08:00:00+02:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2021-09-01:/2021/09/handling_anaconda_without_getting_constricted/</id><summary type="html">&lt;p&gt;Miniforge is a Miniconda alternative that allows you to engage in commercial activities without an Anaconda&amp;nbsp;licence.&lt;/p&gt;</summary><content type="html">&lt;h2&gt;Commercial Activities using the Anaconda&amp;nbsp;Repository&lt;/h2&gt;
+as your application&amp;#8217;s codebase will be more flexible configurable, less complex and therefore more&amp;nbsp;robust.&lt;/p&gt;</content><category term="post"/><category term="python"/><category term="configuration"/><category term="production"/></entry><entry><title>Handling Anaconda without getting Constricted</title><link href="https://florianwilhelm.info/2021/09/Handling_Anaconda_without_getting_constricted/" rel="alternate"/><published>2021-09-01T08:00:00+02:00</published><updated>2021-09-01T08:00:00+02:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2021-09-01:/2021/09/Handling_Anaconda_without_getting_constricted/</id><summary type="html">&lt;p&gt;Miniforge is a Miniconda alternative that allows you to engage in commercial activities without an Anaconda&amp;nbsp;licence.&lt;/p&gt;</summary><content type="html">&lt;h2&gt;Commercial Activities using the Anaconda&amp;nbsp;Repository&lt;/h2&gt;
 &lt;p&gt;In April 2020, &lt;a href="https://www.anaconda.com/"&gt;Anaconda Inc.&lt;/a&gt;, the company behind our beloved Anaconda distribution, started to change their 
 &lt;a href="https://www.anaconda.com/terms-of-service"&gt;Terms of Service&lt;/a&gt; (ToS) in a way that most commercial usage is no longer for free. Peter Wang explained the reasons for
 this change in a &lt;a href="https://www.anaconda.com/blog/sustaining-our-stewardship-of-the-open-source-data-science-community"&gt;blog post&lt;/a&gt;. There was a bit of turmoil in the Anaconda community, also about the interpretation of the 
@@ -292,4 +278,4 @@ the &lt;a href="https://conda-forge.org/blog/posts/2020-11-20-anaconda-tos/"&gt;
 &lt;p&gt;To make the aforementioned channel configuration even easier, the &lt;a href="https://github.com/conda-forge/miniforge"&gt;Miniforge&lt;/a&gt; project can be used as an drop-in replacement for Miniconda, 
 that automatically has set up everything for you. Nice! And while you are about to make a change to your installation scripts
 anyway, why not directly try &lt;a href="https://github.com/conda-forge/miniforge#mambaforge"&gt;Mambaforge&lt;/a&gt; that comes with &lt;a href="https://github.com/mamba-org/mamba"&gt;mamba&lt;/a&gt;, a faster alternative to &lt;a href="https://docs.conda.io/en/latest/"&gt;conda&lt;/a&gt;, by&amp;nbsp;default.&lt;/p&gt;
-&lt;p&gt;To sum this up. It&amp;#8217;s really not that hard to legally use the power of the conda package manager in commercial activities for&amp;nbsp;free.&lt;/p&gt;</content><category term="post"></category><category term="production"></category><category term="Python"></category></entry></feed>
+&lt;p&gt;To sum this up. It&amp;#8217;s really not that hard to legally use the power of the conda package manager in commercial activities for&amp;nbsp;free.&lt;/p&gt;</content><category term="post"/><category term="production"/><category term="Python"/></entry></feed>

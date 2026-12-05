@@ -1,338 +1,97 @@
-<!DOCTYPE html>
-<html lang="en" prefix="og: http://ogp.me/ns# fb: https://www.facebook.com/2008/fbml">
+<!DOCTYPE html><html lang="en">
 <head>
-    <title>python - Florian Wilhelm's blog</title>
-    <!-- Using the latest rendering mode for IE -->
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-
-
-    <meta name="author" content="Florian Wilhelm" />
-    <meta name="keywords" content="python" />
-
-    <!-- Open Graph tags -->
-        <meta property="og:site_name" content="Florian Wilhelm's blog" />
-        <meta property="og:type" content="website"/>
-        <meta property="og:title" content="Florian Wilhelm's blog"/>
-        <meta property="og:url" content="https://florianwilhelm.info"/>
-        <meta property="og:description" content="Florian Wilhelm's blog"/>
-
-    <meta name="twitter:dnt" content="on">
-    <meta name="twitter:card" content="summary">
-        <meta name="twitter:site" content="@FlorianWilhelm">
-        <meta name="twitter:creator" content="@FlorianWilhelm">
-    <meta name="twitter:domain" content="https://florianwilhelm.info">
-
-
-    <!-- Bootstrap -->
-        <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/bootstrap.min.css" type="text/css"/>
-    <link href="https://florianwilhelm.info/theme/css/font-awesome.min.css" rel="stylesheet">
-
-    <link href="https://florianwilhelm.info/theme/css/pygments/native.css" rel="stylesheet">
-        <link href="https://florianwilhelm.info/theme/css/typogrify.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/style.css" type="text/css"/>
-
-
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LQCSE9V2BL"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-LQCSE9V2BL');
-    </script>
-    <!-- End Google Analytics Code -->
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','');</script>
-    <!-- End Google Tag Manager -->
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic: python | Florian Wilhelm</title>
+  <meta name="author" content="Florian Wilhelm">
+  <meta name="description" content="Florian Wilhelm on software defined defence, sovereign software, data and AI, mathematics and Python.">
+<link rel="canonical" href="https://florianwilhelm.info/tag/python/">  <meta property="og:site_name" content="Florian Wilhelm">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Florian Wilhelm">
+  <meta property="og:url" content="https://florianwilhelm.info/">
+  <meta property="og:description" content="Florian Wilhelm on software defined defence, sovereign software, data and AI, mathematics and Python.">
+<meta property="og:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FlorianWilhelm"><meta name="twitter:creator" content="@FlorianWilhelm"><meta name="twitter:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10171e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="https://florianwilhelm.info/favicon.ico" sizes="48x48">
+  <link rel="icon" href="https://florianwilhelm.info/theme/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="https://florianwilhelm.info/theme/apple-touch-icon.png">
+  <link rel="preload" href="https://florianwilhelm.info/theme/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://florianwilhelm.info/theme/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css">
+<link href="https://florianwilhelm.info/feed/index.html" type="application/rss+xml" rel="alternate" title="Florian Wilhelm RSS"><link href="https://florianwilhelm.info/feed/atom/index.html" type="application/atom+xml" rel="alternate" title="Florian Wilhelm Atom">  <script data-goatcounter="https://florianwilhelm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
-
-<div class="navbar navbar-inverse navbar-fixed-top" role="navigation">
-    <div class="container">
-        <div class="navbar-header">
-            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
-            <a href="https://florianwilhelm.info/" class="navbar-brand">
-Florian Wilhelm's blog            </a>
-        </div>
-        <div class="collapse navbar-collapse navbar-ex1-collapse">
-            <ul class="nav navbar-nav">
-                    <li><a href="/about/">About me</a></li>
-                    <li><a href="/agademie/">AGAdemie</a></li>
-            </ul>
-            <ul class="nav navbar-nav navbar-right">
-              <li><a href="https://florianwilhelm.info/archives.html"><i class="fa fa-th-list"></i><span class="icon-label">Archives</span></a></li>
-            </ul>
-        </div>
-        <!-- /.navbar-collapse -->
-    </div>
-</div> <!-- /.navbar -->
-
-<!-- Banner -->
-<!-- End Banner -->
-
-<!-- Content Container -->
-<div class="container">
-    <div class="row">
-        <div class="col-sm-9">
-            <article>
-                <h2><a href="https://florianwilhelm.info/2023/06/waldstack/"><span class="caps">WALD</span>: A Modern <span class="amp">&amp;</span> Sustainable Analytics&nbsp;Stack</a></h2>
-                <div class="summary"><p>The <span class="caps">WALD</span> Stack is composed of four powerful technologies, i.e. a modern, cloud-computing Warehouse like Snowflake, Google BigQuery or Databricks Lakehouse, the open-source data integration engine Airbyte, the open-source full-stack <span class="caps">BI</span> platform Lightdash, and the open-source data transformation tool <span class="caps">DBT</span>.</p>
-                    <a class="btn btn-default btn-xs" href="https://florianwilhelm.info/2023/06/waldstack/">more ...</a>
-                </div>
-            </article>
-            <hr/>
-            <article>
-                <h2><a href="https://florianwilhelm.info/2023/03/pyconde_pydata_2023_conference_programme_with_pretalx_and_pytanis/">The Programme of the PyConDE / PyData 2023 in&nbsp;Berlin</a></h2>
-                <div class="summary"><p>Organising the programme of a conference is a hard nut to crack but luckily <a href="https://pretalx.com/">pretalx</a> is a conference management software that stays with you every step of the way. It becomes even easier if you also use <a href="https://florianwilhelm.info/pytanis/">Pytanis</a>, the new library for&nbsp;pretalx!</p>
-                    <a class="btn btn-default btn-xs" href="https://florianwilhelm.info/2023/03/pyconde_pydata_2023_conference_programme_with_pretalx_and_pytanis/">more ...</a>
-                </div>
-            </article>
-            <hr/>
-            <article>
-                <h2><a href="https://florianwilhelm.info/2022/01/configuration_via_yaml_and_cli_with_hydra/">Effective and Consistent Configuration via <span class="caps">YAML</span> <span class="amp">&amp;</span> <span class="caps">CLI</span> with&nbsp;Hydra</a></h2>
-                <div class="summary"><p>Hydra allows you to have consistent configuration of Python applications via a command-line interface and <span class="caps">YAML</span>&nbsp;files.</p>
-                    <a class="btn btn-default btn-xs" href="https://florianwilhelm.info/2022/01/configuration_via_yaml_and_cli_with_hydra/">more ...</a>
-                </div>
-            </article>
-            <hr/>
-            <article>
-                <h2><a href="https://florianwilhelm.info/2021/09/handling_anaconda_without_getting_constricted/">Handling Anaconda without getting&nbsp;Constricted</a></h2>
-                <div class="summary"><p>Miniforge is a Miniconda alternative that allows you to engage in commercial activities without an Anaconda&nbsp;licence.</p>
-                    <a class="btn btn-default btn-xs" href="https://florianwilhelm.info/2021/09/handling_anaconda_without_getting_constricted/">more ...</a>
-                </div>
-            </article>
-            <hr/>
-            <article>
-                <h2><a href="https://florianwilhelm.info/2021/08/using_bigquery_with_programmatic_sql/">Using Google BigQuery with Programmatic <span class="caps">SQL</span></a></h2>
-                <div class="summary"><p>An often encountered Antipattern in Python code are complex queries composed with the help of string substitutions and concatenations. SQLAlchemy Core allows you to generate queries in a programmatic way for many <span class="caps">SQL</span> databases like&nbsp;BigQuery.</p>
-                    <a class="btn btn-default btn-xs" href="https://florianwilhelm.info/2021/08/using_bigquery_with_programmatic_sql/">more ...</a>
-                </div>
-            </article>
-            <hr/>
-
-        <ul class="pagination">
-                <li class="prev"><a href="https://florianwilhelm.info/tag/python/index.html">&laquo;</a>
-                </li>
-                    <li class=""><a
-                            href="https://florianwilhelm.info/tag/python/index.html">1</a></li>
-                    <li class="active"><a
-                            href="https://florianwilhelm.info/tag/python/index2.html">2</a></li>
-                    <li class=""><a
-                            href="https://florianwilhelm.info/tag/python/index3.html">3</a></li>
-                    <li class=""><a
-                            href="https://florianwilhelm.info/tag/python/index4.html">4</a></li>
-                    <li class=""><a
-                            href="https://florianwilhelm.info/tag/python/index5.html">5</a></li>
-                    <li class=""><a
-                            href="https://florianwilhelm.info/tag/python/index6.html">6</a></li>
-                <li class="next"><a
-                        href="https://florianwilhelm.info/tag/python/index3.html">&raquo;</a></li>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="https://florianwilhelm.info/">Florian Wilhelm</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="https://florianwilhelm.info/archives.html">Articles</a></li>
+          <li><a href="https://florianwilhelm.info/about/">About me</a></li>
         </ul>
-        </div>
-        <div class="col-sm-3" id="sidebar">
-            <aside>
-<!-- Sidebar -->
-<section class="well well-sm">
-  <ul class="list-group list-group-flush">
-
-<!-- Sidebar/Social -->
-<li class="list-group-item">
-  <h4><i class="fa fa-home fa-lg"></i><span class="icon-label">Social</span></h4>
-  <ul class="list-group" id="social">
-    <li class="list-group-item"><a href="https://linkedin.com/in/florianwilhelm"><i class="fa fa-linkedin-square fa-lg"></i> LinkedIn</a></li>
-    <li class="list-group-item"><a href="https://github.com/FlorianWilhelm"><i class="fa fa-github-square fa-lg"></i> GitHub</a></li>
-  </ul>
-</li>
-<!-- End Sidebar/Social -->
-
-<!-- Sidebar/Tag Cloud -->
-<li class="list-group-item">
-  <a href="https://florianwilhelm.info/"><h4><i class="fa fa-tags fa-lg"></i><span class="icon-label">Tags</span></h4></a>
-  <ul class="list-group list-inline tagcloud" id="tags">
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/ai/">ai</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/airbyte/">airbyte</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/asynchronous/">asynchronous</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/asyncio/">asyncio</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/bayesian/">bayesian</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/big-data/">big data</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/bokeh/">bokeh</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/causal-inference/">causal inference</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/conference/">conference</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/configuration/">configuration</a>
-    </li>
-    <li class="list-group-item tag-1">
-      <a href="https://florianwilhelm.info/tag/data-science/">data science</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/dbt/">dbt</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/deep-learning/">deep learning</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/event-driven/">event-driven</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/gans/">GANs</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/google-hangouts/">google hangouts</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/gps/">gps</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/hadoop/">hadoop</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/hive/">hive</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/integer-programming/">integer programming</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/jupyter/">jupyter</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/kalman-filter/">kalman filter</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/lightdash/">lightdash</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/machine-learning/">machine-learning</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/mathematics/">mathematics</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/ml/">ml</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/nlp/">nlp</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/predictive-analytics/">predictive analytics</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/production/">production</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/programming/">programming</a>
-    </li>
-    <li class="list-group-item tag-1">
-      <a href="https://florianwilhelm.info/tag/python/">python</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/recommender-systems/">recommender systems</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/scikit-learn/">scikit-learn</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/scipy/">scipy</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/semi-supervised/">semi-supervised</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/snowflake/">snowflake</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/spark/">spark</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/template/">template</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/typing/">typing</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/uncertainty-quantification/">uncertainty quantification</a>
-    </li>
-  </ul>
-</li>
-<!-- End Sidebar/Tag Cloud -->
-  </ul>
-</section>
-<!-- End Sidebar -->            </aside>
-        </div>
+      </nav>
     </div>
-</div>
-<!-- End Content Container -->
+  </header>
 
-<footer>
-   <div class="container">
-      <hr>
-      <div class="row">
-         <div class="col-xs-10">&copy; 2026 Florian Wilhelm
-            &middot; Powered by <a href="https://github.com/getpelican/pelican-themes/tree/master/pelican-bootstrap3" target="_blank">pelican-bootstrap3</a>,
-            <a href="http://docs.getpelican.com/" target="_blank">Pelican</a>,
-            <a href="http://getbootstrap.com" target="_blank">Bootstrap</a>         </div>
-         <div class="col-xs-2"><p class="pull-right"><i class="fa fa-arrow-up"></i> <a href="#">Back to top</a></p></div>
-      </div>
-   </div>
-</footer>
-<script src="https://florianwilhelm.info/theme/js/jquery.min.js"></script>
+  <main id="main">
+<section class="wrap listing">
+  <p class="crumb"><a href="https://florianwilhelm.info/tags.html">All topics</a></p>
+  <h1 class="page-title">python</h1>
+  <ol class="entries"><li class="entry">
+  <div class="entry__meta">
+    <time datetime="2023-06-25T08:00:00+02:00">Jun 2023</time>
+  </div>
+  <div class="entry__body">
+    <h3 class="entry__title"><a href="https://florianwilhelm.info/2023/06/waldstack/"><span class="caps">WALD</span>: A Modern <span class="amp">&amp;</span> Sustainable Analytics&nbsp;Stack</a></h3>
+<div class="entry__summary">The WALD Stack is composed of four powerful technologies, i.e. a modern, cloud-computing Warehouse like Snowflake, Google BigQuery or Databricks Lakehouse, the open-source data integration engine Airbyte, the open-source full-stack BI platform Lightdash, and the open-source data transformation tool DBT.</div><ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/dbt/">dbt</a></li><li><a href="https://florianwilhelm.info/tag/python/">Python</a></li><li><a href="https://florianwilhelm.info/tag/airbyte/">airbyte</a></li><li><a href="https://florianwilhelm.info/tag/snowflake/">Snowflake</a></li><li><a href="https://florianwilhelm.info/tag/lightdash/">lightdash</a></li></ul>  </div>
+</li><li class="entry">
+  <div class="entry__meta">
+    <time datetime="2023-03-10T08:00:00+01:00">Mar 2023</time>
+  </div>
+  <div class="entry__body">
+    <h3 class="entry__title"><a href="https://florianwilhelm.info/2023/03/pyconde_pydata_2023_conference_programme_with_pretalx_and_pytanis/">The Programme of the PyConDE / PyData 2023 in&nbsp;Berlin</a></h3>
+<div class="entry__summary">Organising the programme of a conference is a hard nut to crack but luckily pretalx is a conference management software that stays with you every step of the way. It becomes even easier if you also use Pytanis, the new library for pretalx!</div><ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/python/">python</a></li><li><a href="https://florianwilhelm.info/tag/mathematics/">mathematics</a></li><li><a href="https://florianwilhelm.info/tag/conference/">conference</a></li></ul>  </div>
+</li><li class="entry">
+  <div class="entry__meta">
+    <time datetime="2022-01-27T10:00:00+01:00">Jan 2022</time>
+  </div>
+  <div class="entry__body">
+    <h3 class="entry__title"><a href="https://florianwilhelm.info/2022/01/configuration_via_yaml_and_cli_with_hydra/">Effective and Consistent Configuration via <span class="caps">YAML</span> <span class="amp">&amp;</span> <span class="caps">CLI</span> with&nbsp;Hydra</a></h3>
+<div class="entry__summary">Hydra allows you to have consistent configuration of Python applications via a command-line interface and YAML files.</div><ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/python/">python</a></li><li><a href="https://florianwilhelm.info/tag/configuration/">configuration</a></li><li><a href="https://florianwilhelm.info/tag/production/">production</a></li></ul>  </div>
+</li><li class="entry">
+  <div class="entry__meta">
+    <time datetime="2021-09-01T08:00:00+02:00">Sep 2021</time>
+  </div>
+  <div class="entry__body">
+    <h3 class="entry__title"><a href="https://florianwilhelm.info/2021/09/Handling_Anaconda_without_getting_constricted/">Handling Anaconda without getting&nbsp;Constricted</a></h3>
+<div class="entry__summary">Miniforge is a Miniconda alternative that allows you to engage in commercial activities without an Anaconda licence.</div><ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/production/">production</a></li><li><a href="https://florianwilhelm.info/tag/python/">Python</a></li></ul>  </div>
+</li><li class="entry">
+  <div class="entry__meta">
+    <time datetime="2021-08-08T08:00:00+02:00">Aug 2021</time>
+  </div>
+  <div class="entry__body">
+    <h3 class="entry__title"><a href="https://florianwilhelm.info/2021/08/using_bigquery_with_programmatic_sql/">Using Google BigQuery with Programmatic <span class="caps">SQL</span></a></h3>
+<div class="entry__summary">An often encountered Antipattern in Python code are complex queries composed with the help of string substitutions and concatenations. SQLAlchemy Core allows you to generate queries in a programmatic way for many SQL databases like BigQuery.</div><ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/python/">python</a></li><li><a href="https://florianwilhelm.info/tag/production/">production</a></li><li><a href="https://florianwilhelm.info/tag/data-science/">data science</a></li></ul>  </div>
+</li></ol>
+<nav class="pager" aria-label="Pages">
+    <a class="pager__prev" rel="prev" href="https://florianwilhelm.info/tag/python/index.html">Newer articles</a>
+  <span class="pager__count">Page 2 of 6</span>
+    <a class="pager__next" rel="next" href="https://florianwilhelm.info/tag/python/index3.html">Older articles</a>
+</nav>
+</section>
+  </main>
 
-<!-- Include all compiled plugins (below), or include individual files as needed -->
-<script src="https://florianwilhelm.info/theme/js/bootstrap.min.js"></script>
-
-<!-- Enable responsive features in IE8 with Respond.js (https://github.com/scottjehl/Respond) -->
-<script src="https://florianwilhelm.info/theme/js/respond.min.js"></script>
-
-
-    <!-- Disqus -->
-    <script type="text/javascript">
-        /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
-        var disqus_shortname = 'florianwilhelmblog'; // required: replace example with your forum shortname
-
-        /* * * DON'T EDIT BELOW THIS LINE * * */
-        (function () {
-            var s = document.createElement('script');
-            s.async = true;
-            s.type = 'text/javascript';
-            s.src = '//' + disqus_shortname + '.disqus.com/count.js';
-            (document.getElementsByTagName('HEAD')[0] || document.getElementsByTagName('BODY')[0]).appendChild(s);
-        }());
-    </script>
-    <!-- End Disqus Code -->
-
-
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__name">&copy; 2026 Florian Wilhelm</p>
+      <ul class="site-footer__links">
+<li><a href="https://linkedin.com/in/florianwilhelm" rel="me">LinkedIn</a></li><li><a href="https://github.com/FlorianWilhelm" rel="me">GitHub</a></li><li><a href="https://florianwilhelm.info/feed/index.html">RSS feed</a></li><li><a href="https://florianwilhelm.info/impressum/">Legal notice</a></li><li><a href="https://florianwilhelm.info/privacy/">Privacy</a></li>      </ul>
+      <p class="site-footer__credit">Built with <a href="https://getpelican.com/">Pelican</a>. Set in IBM Plex Sans Condensed and Source Serif 4.</p>
+    </div>
+  </footer>
 </body>
 </html>

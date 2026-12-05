@@ -1,296 +1,64 @@
-<!DOCTYPE html>
-<html lang="en" prefix="og: http://ogp.me/ns# fb: https://www.facebook.com/2008/fbml">
+<!DOCTYPE html><html lang="en">
 <head>
-    <title>event-driven - Florian Wilhelm's blog</title>
-    <!-- Using the latest rendering mode for IE -->
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-
-
-    <meta name="author" content="Florian Wilhelm" />
-    <meta name="keywords" content="event-driven" />
-
-    <!-- Open Graph tags -->
-        <meta property="og:site_name" content="Florian Wilhelm's blog" />
-        <meta property="og:type" content="website"/>
-        <meta property="og:title" content="Florian Wilhelm's blog"/>
-        <meta property="og:url" content="https://florianwilhelm.info"/>
-        <meta property="og:description" content="Florian Wilhelm's blog"/>
-
-    <meta name="twitter:dnt" content="on">
-    <meta name="twitter:card" content="summary">
-        <meta name="twitter:site" content="@FlorianWilhelm">
-        <meta name="twitter:creator" content="@FlorianWilhelm">
-    <meta name="twitter:domain" content="https://florianwilhelm.info">
-
-
-    <!-- Bootstrap -->
-        <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/bootstrap.min.css" type="text/css"/>
-    <link href="https://florianwilhelm.info/theme/css/font-awesome.min.css" rel="stylesheet">
-
-    <link href="https://florianwilhelm.info/theme/css/pygments/native.css" rel="stylesheet">
-        <link href="https://florianwilhelm.info/theme/css/typogrify.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/style.css" type="text/css"/>
-
-
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LQCSE9V2BL"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-LQCSE9V2BL');
-    </script>
-    <!-- End Google Analytics Code -->
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','');</script>
-    <!-- End Google Tag Manager -->
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic: event-driven | Florian Wilhelm</title>
+  <meta name="author" content="Florian Wilhelm">
+  <meta name="description" content="Florian Wilhelm on software defined defence, sovereign software, data and AI, mathematics and Python.">
+<link rel="canonical" href="https://florianwilhelm.info/tag/event-driven/">  <meta property="og:site_name" content="Florian Wilhelm">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Florian Wilhelm">
+  <meta property="og:url" content="https://florianwilhelm.info/">
+  <meta property="og:description" content="Florian Wilhelm on software defined defence, sovereign software, data and AI, mathematics and Python.">
+<meta property="og:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FlorianWilhelm"><meta name="twitter:creator" content="@FlorianWilhelm"><meta name="twitter:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10171e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="https://florianwilhelm.info/favicon.ico" sizes="48x48">
+  <link rel="icon" href="https://florianwilhelm.info/theme/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="https://florianwilhelm.info/theme/apple-touch-icon.png">
+  <link rel="preload" href="https://florianwilhelm.info/theme/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://florianwilhelm.info/theme/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css">
+<link href="https://florianwilhelm.info/feed/index.html" type="application/rss+xml" rel="alternate" title="Florian Wilhelm RSS"><link href="https://florianwilhelm.info/feed/atom/index.html" type="application/atom+xml" rel="alternate" title="Florian Wilhelm Atom">  <script data-goatcounter="https://florianwilhelm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
-
-<div class="navbar navbar-inverse navbar-fixed-top" role="navigation">
-    <div class="container">
-        <div class="navbar-header">
-            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
-            <a href="https://florianwilhelm.info/" class="navbar-brand">
-Florian Wilhelm's blog            </a>
-        </div>
-        <div class="collapse navbar-collapse navbar-ex1-collapse">
-            <ul class="nav navbar-nav">
-                    <li><a href="/about/">About me</a></li>
-                    <li><a href="/agademie/">AGAdemie</a></li>
-            </ul>
-            <ul class="nav navbar-nav navbar-right">
-              <li><a href="https://florianwilhelm.info/archives.html"><i class="fa fa-th-list"></i><span class="icon-label">Archives</span></a></li>
-            </ul>
-        </div>
-        <!-- /.navbar-collapse -->
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="https://florianwilhelm.info/">Florian Wilhelm</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="https://florianwilhelm.info/archives.html">Articles</a></li>
+          <li><a href="https://florianwilhelm.info/about/">About me</a></li>
+        </ul>
+      </nav>
     </div>
-</div> <!-- /.navbar -->
+  </header>
 
-<!-- Banner -->
-<!-- End Banner -->
-
-<!-- Content Container -->
-<div class="container">
-    <div class="row">
-        <div class="col-sm-9">
-            <article>
-                <h2><a href="https://florianwilhelm.info/2015/07/howto_write_a_friendly_reminder_bot/">How to write a friendly reminder&nbsp;bot</a></h2>
-                <div class="summary"><p>In this presentation given at the <a href="https://ep2015.europython.eu/">EuroPython 2015</a> in Bilbao,
-I show how the <a href="https://github.com/tdryer/hangups">hangups</a> library can be used
-in order to write a small chatbot that connects to Google Hangouts
-and reminds you or someone else to take his/her medication.
-The secure and recommended OAuth2 protocol is used …</p>
-                    <a class="btn btn-default btn-xs" href="https://florianwilhelm.info/2015/07/howto_write_a_friendly_reminder_bot/">more ...</a>
-                </div>
-            </article>
-            <hr/>
-
-        </div>
-        <div class="col-sm-3" id="sidebar">
-            <aside>
-<!-- Sidebar -->
-<section class="well well-sm">
-  <ul class="list-group list-group-flush">
-
-<!-- Sidebar/Social -->
-<li class="list-group-item">
-  <h4><i class="fa fa-home fa-lg"></i><span class="icon-label">Social</span></h4>
-  <ul class="list-group" id="social">
-    <li class="list-group-item"><a href="https://linkedin.com/in/florianwilhelm"><i class="fa fa-linkedin-square fa-lg"></i> LinkedIn</a></li>
-    <li class="list-group-item"><a href="https://github.com/FlorianWilhelm"><i class="fa fa-github-square fa-lg"></i> GitHub</a></li>
-  </ul>
-</li>
-<!-- End Sidebar/Social -->
-
-<!-- Sidebar/Tag Cloud -->
-<li class="list-group-item">
-  <a href="https://florianwilhelm.info/"><h4><i class="fa fa-tags fa-lg"></i><span class="icon-label">Tags</span></h4></a>
-  <ul class="list-group list-inline tagcloud" id="tags">
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/ai/">ai</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/airbyte/">airbyte</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/asynchronous/">asynchronous</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/asyncio/">asyncio</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/bayesian/">bayesian</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/big-data/">big data</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/bokeh/">bokeh</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/causal-inference/">causal inference</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/conference/">conference</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/configuration/">configuration</a>
-    </li>
-    <li class="list-group-item tag-1">
-      <a href="https://florianwilhelm.info/tag/data-science/">data science</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/dbt/">dbt</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/deep-learning/">deep learning</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/event-driven/">event-driven</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/gans/">GANs</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/google-hangouts/">google hangouts</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/gps/">gps</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/hadoop/">hadoop</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/hive/">hive</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/integer-programming/">integer programming</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/jupyter/">jupyter</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/kalman-filter/">kalman filter</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/lightdash/">lightdash</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/machine-learning/">machine-learning</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/mathematics/">mathematics</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/ml/">ml</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/nlp/">nlp</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/predictive-analytics/">predictive analytics</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/production/">production</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/programming/">programming</a>
-    </li>
-    <li class="list-group-item tag-1">
-      <a href="https://florianwilhelm.info/tag/python/">python</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/recommender-systems/">recommender systems</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/scikit-learn/">scikit-learn</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/scipy/">scipy</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/semi-supervised/">semi-supervised</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/snowflake/">snowflake</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/spark/">spark</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/template/">template</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/typing/">typing</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/uncertainty-quantification/">uncertainty quantification</a>
-    </li>
-  </ul>
-</li>
-<!-- End Sidebar/Tag Cloud -->
-  </ul>
+  <main id="main">
+<section class="wrap listing">
+  <p class="crumb"><a href="https://florianwilhelm.info/tags.html">All topics</a></p>
+  <h1 class="page-title">event-driven</h1>
+  <ol class="entries"><li class="entry">
+  <div class="entry__meta">
+    <time datetime="2015-07-24T12:30:00+02:00">Jul 2015</time>
+<span class="entry__kind">Talk</span>  </div>
+  <div class="entry__body">
+    <h3 class="entry__title"><a href="https://florianwilhelm.info/2015/07/howto_write_a_friendly_reminder_bot/">How to write a friendly reminder&nbsp;bot</a></h3>
+<div class="entry__summary">In this presentation given at the EuroPython 2015 in Bilbao, I show how the hangups library can be used in order to write a small chatbot that connects to Google Hangouts and reminds you or someone else to take his/her medication. The secure and recommended OAuth2 protocol is used …</div><ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/python/">python</a></li><li><a href="https://florianwilhelm.info/tag/google-hangouts/">google hangouts</a></li><li><a href="https://florianwilhelm.info/tag/asyncio/">asyncio</a></li><li><a href="https://florianwilhelm.info/tag/event-driven/">event-driven</a></li><li><a href="https://florianwilhelm.info/tag/asynchronous/">asynchronous</a></li></ul>  </div>
+</li></ol>
 </section>
-<!-- End Sidebar -->            </aside>
-        </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__name">&copy; 2026 Florian Wilhelm</p>
+      <ul class="site-footer__links">
+<li><a href="https://linkedin.com/in/florianwilhelm" rel="me">LinkedIn</a></li><li><a href="https://github.com/FlorianWilhelm" rel="me">GitHub</a></li><li><a href="https://florianwilhelm.info/feed/index.html">RSS feed</a></li><li><a href="https://florianwilhelm.info/impressum/">Legal notice</a></li><li><a href="https://florianwilhelm.info/privacy/">Privacy</a></li>      </ul>
+      <p class="site-footer__credit">Built with <a href="https://getpelican.com/">Pelican</a>. Set in IBM Plex Sans Condensed and Source Serif 4.</p>
     </div>
-</div>
-<!-- End Content Container -->
-
-<footer>
-   <div class="container">
-      <hr>
-      <div class="row">
-         <div class="col-xs-10">&copy; 2015 Florian Wilhelm
-            &middot; Powered by <a href="https://github.com/getpelican/pelican-themes/tree/master/pelican-bootstrap3" target="_blank">pelican-bootstrap3</a>,
-            <a href="http://docs.getpelican.com/" target="_blank">Pelican</a>,
-            <a href="http://getbootstrap.com" target="_blank">Bootstrap</a>         </div>
-         <div class="col-xs-2"><p class="pull-right"><i class="fa fa-arrow-up"></i> <a href="#">Back to top</a></p></div>
-      </div>
-   </div>
-</footer>
-<script src="https://florianwilhelm.info/theme/js/jquery.min.js"></script>
-
-<!-- Include all compiled plugins (below), or include individual files as needed -->
-<script src="https://florianwilhelm.info/theme/js/bootstrap.min.js"></script>
-
-<!-- Enable responsive features in IE8 with Respond.js (https://github.com/scottjehl/Respond) -->
-<script src="https://florianwilhelm.info/theme/js/respond.min.js"></script>
-
-
-    <!-- Disqus -->
-    <script type="text/javascript">
-        /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
-        var disqus_shortname = 'florianwilhelmblog'; // required: replace example with your forum shortname
-
-        /* * * DON'T EDIT BELOW THIS LINE * * */
-        (function () {
-            var s = document.createElement('script');
-            s.async = true;
-            s.type = 'text/javascript';
-            s.src = '//' + disqus_shortname + '.disqus.com/count.js';
-            (document.getElementsByTagName('HEAD')[0] || document.getElementsByTagName('BODY')[0]).appendChild(s);
-        }());
-    </script>
-    <!-- End Disqus Code -->
-
-
+  </footer>
 </body>
 </html>

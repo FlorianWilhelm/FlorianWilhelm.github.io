@@ -1,213 +1,151 @@
-<!DOCTYPE html>
-<html lang="en" prefix="og: http://ogp.me/ns# fb: https://www.facebook.com/2008/fbml">
+<!DOCTYPE html><html lang="en">
 <head>
-    <title>Causal Inference and Propensity Score Methods - Florian Wilhelm's blog</title>
-    <!-- Using the latest rendering mode for IE -->
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-
-<link rel="canonical" href="https://florianwilhelm.info/2017/04/causal_inference_propensity_score/">
-
-        <meta name="author" content="Florian Wilhelm" />
-        <meta name="keywords" content="scikit-learn,machine-learning,python,causal inference" />
-        <meta name="description" content="In the field of machine learning and particularly in supervised learning, correlation is crucial to predict the target variable with the help of the feature variables. Rarely do we think about causation and the actual effect of a single feature variable or covariate on the target or response. Some even …" />
-
-        <meta property="og:site_name" content="Florian Wilhelm's blog" />
-        <meta property="og:type" content="article"/>
-        <meta property="og:title" content="Causal Inference and Propensity Score Methods"/>
-        <meta property="og:url" content="https://florianwilhelm.info/2017/04/causal_inference_propensity_score/"/>
-        <meta property="og:description" content="In the field of machine learning and particularly in supervised learning, correlation is crucial to predict the target variable with the help of the feature variables. Rarely do we think about causation and the actual effect of a single feature variable or covariate on the target or response. Some even …"/>
-        <meta property="article:published_time" content="2017-04-15" />
-            <meta property="article:section" content="post, talk" />
-            <meta property="article:tag" content="scikit-learn" />
-            <meta property="article:tag" content="machine-learning" />
-            <meta property="article:tag" content="python" />
-            <meta property="article:tag" content="causal inference" />
-            <meta property="article:author" content="Florian Wilhelm" />
-
-    <meta name="twitter:dnt" content="on">
-    <meta name="twitter:card" content="summary">
-        <meta name="twitter:site" content="@FlorianWilhelm">
-        <meta name="twitter:creator" content="@FlorianWilhelm">
-    <meta name="twitter:domain" content="https://florianwilhelm.info">
-
-
-    <!-- Bootstrap -->
-        <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/bootstrap.min.css" type="text/css"/>
-    <link href="https://florianwilhelm.info/theme/css/font-awesome.min.css" rel="stylesheet">
-
-    <link href="https://florianwilhelm.info/theme/css/pygments/native.css" rel="stylesheet">
-        <link href="https://florianwilhelm.info/theme/css/typogrify.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/style.css" type="text/css"/>
-
-
-        <link href="https://florianwilhelm.info/feeds/post-talk.atom.xml" type="application/atom+xml" rel="alternate"
-              title="Florian Wilhelm's blog post, talk ATOM Feed"/>
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LQCSE9V2BL"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-LQCSE9V2BL');
-    </script>
-    <!-- End Google Analytics Code -->
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','');</script>
-    <!-- End Google Tag Manager -->
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Causal Inference and Propensity Score Methods | Florian Wilhelm</title>
+  <meta name="author" content="Florian Wilhelm">
+<meta name="keywords" content="scikit-learn,machine-learning,python,causal inference"><meta name="description" content="In the field of machine learning and particularly in supervised learning, correlation is crucial to predict the target variable with the help of the feature variables. Rarely do we think about causation and the actual effect of a single feature variable or covariate on the target or response. Some even …"><link rel="canonical" href="https://florianwilhelm.info/2017/04/causal_inference_propensity_score/">  <meta property="og:site_name" content="Florian Wilhelm">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Causal Inference and Propensity Score Methods">
+  <meta property="og:url" content="https://florianwilhelm.info/2017/04/causal_inference_propensity_score/">
+  <meta property="og:description" content="In the field of machine learning and particularly in supervised learning, correlation is crucial to predict the target variable with the help of the feature variables. Rarely do we think about causation and the actual effect of a single feature variable or covariate on the target or response. Some even …">
+  <meta property="article:published_time" content="2017-04-15">
+<meta property="article:tag" content="scikit-learn"><meta property="article:tag" content="machine-learning"><meta property="article:tag" content="python"><meta property="article:tag" content="causal inference">  <meta property="article:author" content="Florian Wilhelm">
+<meta property="og:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FlorianWilhelm"><meta name="twitter:creator" content="@FlorianWilhelm"><meta name="twitter:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10171e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="https://florianwilhelm.info/favicon.ico" sizes="48x48">
+  <link rel="icon" href="https://florianwilhelm.info/theme/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="https://florianwilhelm.info/theme/apple-touch-icon.png">
+  <link rel="preload" href="https://florianwilhelm.info/theme/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://florianwilhelm.info/theme/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css">
+<link href="https://florianwilhelm.info/feed/index.html" type="application/rss+xml" rel="alternate" title="Florian Wilhelm RSS"><link href="https://florianwilhelm.info/feed/atom/index.html" type="application/atom+xml" rel="alternate" title="Florian Wilhelm Atom">  <script data-goatcounter="https://florianwilhelm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+  /* Articles are English; only the closing note follows the reader's language. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var pref = 'en';
+    try {
+      pref = localStorage.getItem('lang') ||
+        (((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en');
+    } catch (e) {}
+    document.querySelectorAll('.discuss [data-lang]').forEach(function (el) { el.hidden = el.dataset.lang !== pref; });
+  });
+  /* Embedded third-party content loads only after a click. */
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.embed__load');
+    if (!btn) return;
+    var box = btn.closest('.embed');
+    var frame = document.createElement('iframe');
+    frame.src = box.dataset.embedSrc;
+    frame.title = box.dataset.embedTitle;
+    frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+    box.classList.add('embed--loaded');
+    frame.focus();
+  });
+</script>
 </head>
-<body>
-
-<div class="navbar navbar-inverse navbar-fixed-top" role="navigation">
-    <div class="container">
-        <div class="navbar-header">
-            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-ex1-collapse">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
-            <a href="https://florianwilhelm.info/" class="navbar-brand">
-Florian Wilhelm's blog            </a>
-        </div>
-        <div class="collapse navbar-collapse navbar-ex1-collapse">
-            <ul class="nav navbar-nav">
-                    <li><a href="/about/">About me</a></li>
-                    <li><a href="/agademie/">AGAdemie</a></li>
-            </ul>
-            <ul class="nav navbar-nav navbar-right">
-              <li><a href="https://florianwilhelm.info/archives.html"><i class="fa fa-th-list"></i><span class="icon-label">Archives</span></a></li>
-            </ul>
-        </div>
-        <!-- /.navbar-collapse -->
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="https://florianwilhelm.info/">Florian Wilhelm</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="https://florianwilhelm.info/archives.html">Articles</a></li>
+          <li><a href="https://florianwilhelm.info/about/">About me</a></li>
+        </ul>
+      </nav>
     </div>
-</div> <!-- /.navbar -->
+  </header>
 
-<!-- Banner -->
-<!-- End Banner -->
-
-<!-- Content Container -->
-<div class="container">
-    <div class="row">
-        <div class="col-sm-9">
-    <section id="content">
-        <article>
-            <header class="page-header">
-                <h1>
-                    <a href="https://florianwilhelm.info/2017/04/causal_inference_propensity_score/"
-                       rel="bookmark"
-                       title="Permalink to Causal Inference and Propensity Score Methods">
-                        Causal Inference and Propensity Score&nbsp;Methods
-                    </a>
-                </h1>
-            </header>
-            <div class="entry-content">
-                <div class="panel">
-                    <div class="panel-body">
-<footer class="post-info">
-    <span class="label label-default">Date</span>
-    <span class="published">
-        <i class="fa fa-calendar"></i><time datetime="2017-04-15T18:00:00+02:00"> Apr. 15, 2017</time>
-    </span>
-
-
-
-
-
-<span class="label label-default">Tags</span>
-	<a href="https://florianwilhelm.info/tag/scikit-learn/">scikit-learn</a>
-        /
-	<a href="https://florianwilhelm.info/tag/machine-learning/">machine-learning</a>
-        /
-	<a href="https://florianwilhelm.info/tag/python/">python</a>
-        /
-	<a href="https://florianwilhelm.info/tag/causal-inference/">causal inference</a>
-    
-</footer><!-- /.post-info -->                    </div>
-                </div>
-                <p>In the field of machine learning and particularly in supervised learning, correlation is crucial to predict the target variable with the help of the feature variables. Rarely do we think about causation and the actual effect of a single feature variable or covariate on the target or response. Some even go so far as to say that &#8220;correlation trumps causation&#8221; like in the book &#8220;Big Data: A Revolution That Will Transform How We Live, Work, and Think&#8221; by Viktor Mayer-Schönberger and Kenneth Cukier. Following their reasoning, with Big Data there is no need to think about causation anymore, since <a href="https://en.wikipedia.org/wiki/Nonparametric_statistics">nonparametric models</a> will do just fine using correlation alone. For many practical use cases, this point of view may seem acceptable — but surely not for&nbsp;all.</p>
-<p>Consider for instance you are managing an advertisement campaign with a budget allowing you to send discount vouchers to 10,000 of your customers. Obviously, you want to maximise the outcome of the campaign, meaning you want to focus on customers that buy because they received a voucher. If <span class="math">\(y_{1i}\)</span> and <span class="math">\(y_{0i}\)</span> are the amounts of money spent by a customer <span class="math">\(i\)</span> described by <span class="math">\(x_i\)</span> that either received or did not receive a voucher, we want to find a subset <span class="math">\(I'\subset{}I\)</span> where <span class="math">\(I\)</span> is the set of all former customers with <span class="math">\(|I'|=10,000\)</span> so that <span class="math">\(\sum_{i\in I'}y_{1i} - y_{0i}\)</span> is&nbsp;maximised. </p>
+  <main id="main">
+<article class="wrap article">
+  <header class="article__header">
+    <p class="article__meta">
+      <time datetime="2017-04-15T18:00:00+02:00">April 15, 2017</time>
+<span class="entry__kind">Talk</span>    </p>
+    <h1 class="article__title">Causal Inference and Propensity Score&nbsp;Methods</h1>
+<ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/scikit-learn/">scikit-learn</a></li><li><a href="https://florianwilhelm.info/tag/machine-learning/">machine-learning</a></li><li><a href="https://florianwilhelm.info/tag/python/">python</a></li><li><a href="https://florianwilhelm.info/tag/causal-inference/">causal inference</a></li></ul>  </header>
+  <div class="prose">
+    <p>In the field of machine learning and particularly in supervised learning, correlation is crucial to predict the target variable with the help of the feature variables. Rarely do we think about causation and the actual effect of a single feature variable or covariate on the target or response. Some even go so far as to say that &#8220;correlation trumps causation&#8221; like in the book &#8220;Big Data: A Revolution That Will Transform How We Live, Work, and Think&#8221; by Viktor Mayer-Schönberger and Kenneth Cukier. Following their reasoning, with Big Data there is no need to think about causation anymore, since <a href="https://en.wikipedia.org/wiki/Nonparametric_statistics">nonparametric models</a> will do just fine using correlation alone. For many practical use cases, this point of view may seem acceptable — but surely not for&nbsp;all.</p>
+<p>Consider for instance you are managing an advertisement campaign with a budget allowing you to send discount vouchers to 10,000 of your customers. Obviously, you want to maximise the outcome of the campaign, meaning you want to focus on customers that buy because they received a voucher.&nbsp;If <span class="math">\(y_{1i}\)</span> and <span class="math">\(y_{0i}\)</span> are the amounts of money spent by a&nbsp;customer <span class="math">\(i\)</span> described&nbsp;by <span class="math">\(x_i\)</span> that either received or did not receive a voucher, we want to find a&nbsp;subset <span class="math">\(I'\subset{}I\)</span> where <span class="math">\(I\)</span> is the set of all former customers&nbsp;with <span class="math">\(|I'|=10,000\)</span> so&nbsp;that <span class="math">\(\sum_{i\in I'}y_{1i} - y_{0i}\)</span> is&nbsp;maximised. </p>
 <p>Another example would be to estimate the effect of additional booking options in an online marketplace. A common use case of an online vehicle marketplace is to provide estimations to sellers on the effect that additional booking options (e.g. highlighting, top of page etc.) may have on the selling time of a given vehicle. Likewise, many dealers will be interested in knowing how changing the price of a vehicle will affect the probability of selling the vehicle within a certain period of time or the expected selling&nbsp;time.</p>
 <p>These two examples outline the need for methods to estimate the actual causal effect of a controllable covariate onto the response. Before we dip our toes into the deep sea of causal inference, let&#8217;s consider a few general aspects. The first and maybe not so obvious point when coming from a supervised learning background is that causal inference is thinking about <em>what did not happen</em>. That means that we don&#8217;t know for instance how much a customer that received a voucher would have ordered if they had not received one. This fundamental problem basically renders it an unsupervised learning problem. More interesting aspects of causal inference are summarized in a blog post by Macartan Humphreys on <a href="https://egap.org/resource/10-things-to-know-about-causal-inference/">10 Things to Know About Causal Inference</a>. The question remains how can we estimate the causal effect of a controllable&nbsp;covariate?</p>
 <h2>Strongly&nbsp;ignorable</h2>
-<p>The answer to this question lies in another important (and actually the original) use case of causal inference, which is the analysis of therapy effects. In a best-case scenario, the effect of a therapy can be determined in a randomized trial by comparing the response of a treatment group to a control group. In a randomized trial, the allocation of participants to the test or control group is random and thus independent of any covariates <span class="math">\(X\)</span>. Following the original paper of Rosenbaum <span class="amp">&amp;</span> Rubin <sup id="fnref:rose"><a class="footnote-ref" href="#fn:rose">2</a></sup>, in a randomized trial the treatment assignment <span class="math">\(Z\)</span> and the (unobservable) potential outcomes <span class="math">\({Y_1, Y_0}\)</span> are conditionally independent given the covariates <span class="math">\(X\)</span>,&nbsp;i.e. </p>
+<p>The answer to this question lies in another important (and actually the original) use case of causal inference, which is the analysis of therapy effects. In a best-case scenario, the effect of a therapy can be determined in a randomized trial by comparing the response of a treatment group to a control group. In a randomized trial, the allocation of participants to the test or control group is random and thus independent of any&nbsp;covariates <span class="math">\(X\)</span>. Following the original paper of Rosenbaum <span class="amp">&amp;</span> Rubin <sup id="fnref:rose"><a class="footnote-ref" href="#fn:rose">2</a></sup>, in a randomized trial the treatment&nbsp;assignment <span class="math">\(Z\)</span> and the (unobservable) potential&nbsp;outcomes <span class="math">\({Y_1, Y_0}\)</span> are conditionally independent given the&nbsp;covariates <span class="math">\(X\)</span>,&nbsp;i.e. </p>
 <div class="math">$${Y_1, Y_0} ⫫ Z \mid X.$$</div>
-<p> Furthermore, we assume that each participant in the experiment has a chance to receive each treatment, i.e. <span class="math">\(0 &lt; p(Z=1|x) &lt; 1\)</span>. The treatment assignment is said to be <em>strongly ignorable</em> if those two conditions hold for our observed covariates <span class="math">\(x\)</span>. </p>
+<p> Furthermore, we assume that each participant in the experiment has a chance to receive each treatment,&nbsp;i.e. <span class="math">\(0 &lt; p(Z=1|x) &lt; 1\)</span>. The treatment assignment is said to be <em>strongly ignorable</em> if those two conditions hold for our observed&nbsp;covariates <span class="math">\(x\)</span>. </p>
 <h2>Causal effect in a randomized&nbsp;trial</h2>
-<p>In a randomized trial, the strong ignorability of <span class="math">\(Z\)</span> allows us to estimate the effect of the treatment by comparing the response of the treatment group with that of the control group. The following approach may be used to estimate the individual effect of an additional booking option on a vehicle&#8217;s selling time with machine learning methods like a random&nbsp;forest:</p>
+<p>In a randomized trial, the strong ignorability&nbsp;of <span class="math">\(Z\)</span> allows us to estimate the effect of the treatment by comparing the response of the treatment group with that of the control group. The following approach may be used to estimate the individual effect of an additional booking option on a vehicle&#8217;s selling time with machine learning methods like a random&nbsp;forest:</p>
 <ol>
-<li>Train the model with the covariates <span class="math">\(X\)</span> and <span class="math">\(Z\)</span> as feature and response <span class="math">\(Y\)</span> as&nbsp;target,</li>
-<li>predict for a given <span class="math">\(x\)</span> the response <span class="math">\(\hat{y}_1\)</span> with <span class="math">\(Z=1\)</span> and <span class="math">\(\hat{y}_0\)</span> with <span class="math">\(Z=0\)</span>,</li>
-<li>calculate the effect with <span class="math">\(\hat{y}_1 - \hat{y}_0\)</span> or <span class="math">\(\frac{\hat{y}_1}{\hat{y}_0}\)</span>.</li>
+<li>Train the model with the&nbsp;covariates <span class="math">\(X\)</span> and <span class="math">\(Z\)</span> as feature and&nbsp;response <span class="math">\(Y\)</span> as&nbsp;target,</li>
+<li>predict for a&nbsp;given <span class="math">\(x\)</span> the&nbsp;response <span class="math">\(\hat{y}_1\)</span> with <span class="math">\(Z=1\)</span> and <span class="math">\(\hat{y}_0\)</span> with <span class="math">\(Z=0\)</span>,</li>
+<li>calculate the effect&nbsp;with <span class="math">\(\hat{y}_1 - \hat{y}_0\)</span> or <span class="math">\(\frac{\hat{y}_1}{\hat{y}_0}\)</span>.</li>
 </ol>
 <p>In a real-world big-data problem we often have no control over the experimental setup — we are just left with the data. This happens for instance in observational studies. Imagine for instance the treatment with an experimental drug having strong side-effects that might cure a life-threatening disease. A controlled, randomized experiment where the control groups gets a placebo might be impracticable or even&nbsp;unethical. </p>
-<p>In such a nonrandomized experiment, there is no proper mathematical way to check if the treatment is strongly ignorable<sup id="fnref:pearl1"><a class="footnote-ref" href="#fn:pearl1">3</a></sup>. According to Pearl<sup id="fnref:pearl2"><a class="footnote-ref" href="#fn:pearl2">4</a></sup> by now assuming strong ignorability we are basically assuming that our covariate set <span class="math">\(X\)</span> is <em>admissible</em>, i.e. <span class="math">\(p(y|\mathrm{do}(z))=\sum_{x}p(y|x,z)p(x)\)</span>. Here, Pearl&#8217;s <span class="math">\(\mathrm{do}\)</span>-notation <span class="math">\(p(y|\mathrm{do}(z))\)</span> denotes the “causal effect” of <span class="math">\(Z\)</span> on <span class="math">\(Y\)</span>, i.e. the distribution of <span class="math">\(Y\)</span> after setting variable <span class="math">\(Z\)</span> to a constant <span class="math">\(Z = z\)</span> by external intervention. In practice, the assumption of admissibility of <span class="math">\(X\)</span> is often used to estimate a causal effect. This led to incorrect results in some studies as well as controversies<sup id="fnref2:pearl1"><a class="footnote-ref" href="#fn:pearl1">3</a></sup>, so one should always be aware that the entire causal analysis depends on the validity of this&nbsp;assumption. </p>
-<p>So far, we have not only assumed admissibility of <span class="math">\(X\)</span> but also a randomized trial for our approach. Therefore, we should check beforehand that <span class="math">\(X ⫫ Z\)</span>, (which is a necessary but not sufficient condition), before applying the aforementioned approach. This can be verified by using <span class="math">\(X\)</span> to predict <span class="math">\(Z\)</span>. If this is not possible, and thus <span class="math">\(p(z|x) = p(z)\)</span>, the former approach is viable. But what if <span class="math">\(Z\)</span> is not independent of <span class="math">\(X\)</span> — as is often the case with real-world data. For instance, dealers of expensive vehicle brands might be more willing to spend money and therefore tend to use more booking options. The data from the last marketing campaign presumingly includes a bias induced by the current strategy of the marketing department on how to pick customers that get a voucher. In these cases, we have to isolate the effect of <span class="math">\(Z\)</span> from our covariates <span class="math">\(X\)</span>.</p>
+<p>In such a nonrandomized experiment, there is no proper mathematical way to check if the treatment is strongly ignorable<sup id="fnref:pearl1"><a class="footnote-ref" href="#fn:pearl1">3</a></sup>. According to Pearl<sup id="fnref:pearl2"><a class="footnote-ref" href="#fn:pearl2">4</a></sup> by now assuming strong ignorability we are basically assuming that our covariate&nbsp;set <span class="math">\(X\)</span> is <em>admissible</em>,&nbsp;i.e. <span class="math">\(p(y|\mathrm{do}(z))=\sum_{x}p(y|x,z)p(x)\)</span>. Here,&nbsp;Pearl&#8217;s <span class="math">\(\mathrm{do}\)</span>-notation <span class="math">\(p(y|\mathrm{do}(z))\)</span> denotes the “causal effect”&nbsp;of <span class="math">\(Z\)</span> on <span class="math">\(Y\)</span>, i.e. the distribution&nbsp;of <span class="math">\(Y\)</span> after setting&nbsp;variable <span class="math">\(Z\)</span> to a&nbsp;constant <span class="math">\(Z = z\)</span> by external intervention. In practice, the assumption of admissibility&nbsp;of <span class="math">\(X\)</span> is often used to estimate a causal effect. This led to incorrect results in some studies as well as controversies<sup id="fnref2:pearl1"><a class="footnote-ref" href="#fn:pearl1">3</a></sup>, so one should always be aware that the entire causal analysis depends on the validity of this&nbsp;assumption. </p>
+<p>So far, we have not only assumed admissibility&nbsp;of <span class="math">\(X\)</span> but also a randomized trial for our approach. Therefore, we should check beforehand&nbsp;that <span class="math">\(X ⫫ Z\)</span>, (which is a necessary but not sufficient condition), before applying the aforementioned approach. This can be verified by&nbsp;using <span class="math">\(X\)</span> to&nbsp;predict <span class="math">\(Z\)</span>. If this is not possible, and&nbsp;thus <span class="math">\(p(z|x) = p(z)\)</span>, the former approach is viable. But what&nbsp;if <span class="math">\(Z\)</span> is not independent&nbsp;of <span class="math">\(X\)</span> — as is often the case with real-world data. For instance, dealers of expensive vehicle brands might be more willing to spend money and therefore tend to use more booking options. The data from the last marketing campaign presumingly includes a bias induced by the current strategy of the marketing department on how to pick customers that get a voucher. In these cases, we have to isolate the effect&nbsp;of <span class="math">\(Z\)</span> from our&nbsp;covariates <span class="math">\(X\)</span>.</p>
 <h2>Propensity&nbsp;score</h2>
-<p>By predicting <span class="math">\(Z\)</span> based on <span class="math">\(X\)</span>, we have estimated the <em>propensity score</em>, i.e. <span class="math">\(p(Z=1|x)\)</span>. This of course assumes that we have used a classification method that returns probabilities for the classes <span class="math">\(Z=1\)</span> and <span class="math">\(Z=0\)</span>. Let <span class="math">\(e_i=p(Z=1|x_i)\)</span> be the propensity score of the <span class="math">\(i\)</span>-th observation, i.e. the propensity of the <span class="math">\(i\)</span>-th participant getting the treatment (<span class="math">\(Z=1\)</span>). </p>
-<p>We can use the propensity score to define weights <span class="math">\(w_i\)</span> to create a synthetic sample in which the distribution of measured baseline covariates is independent of treatment assignment<sup id="fnref:austin"><a class="footnote-ref" href="#fn:austin">5</a></sup>,&nbsp;i.e. </p>
+<p>By&nbsp;predicting <span class="math">\(Z\)</span> based&nbsp;on <span class="math">\(X\)</span>, we have estimated the <em>propensity score</em>,&nbsp;i.e. <span class="math">\(p(Z=1|x)\)</span>. This of course assumes that we have used a classification method that returns probabilities for the&nbsp;classes <span class="math">\(Z=1\)</span> and <span class="math">\(Z=0\)</span>.&nbsp;Let <span class="math">\(e_i=p(Z=1|x_i)\)</span> be the propensity score of&nbsp;the <span class="math">\(i\)</span>-th observation, i.e. the propensity of&nbsp;the <span class="math">\(i\)</span>-th participant getting the treatment&nbsp;(<span class="math">\(Z=1\)</span>). </p>
+<p>We can use the propensity score to define&nbsp;weights <span class="math">\(w_i\)</span> to create a synthetic sample in which the distribution of measured baseline covariates is independent of treatment assignment<sup id="fnref:austin"><a class="footnote-ref" href="#fn:austin">5</a></sup>,&nbsp;i.e. </p>
 <div class="math">$$w_i=\frac{z_i}{e_i}+\frac{1-z_i}{1-e_i},$$</div>
-<p> where <span class="math">\(z_i\)</span> indicates if the <span class="math">\(i\)</span>-th subject was&nbsp;treated. </p>
-<p>The covariates from our data sample <span class="math">\(x_i\)</span> are then weighted by <span class="math">\(w_i\)</span> to eliminate the correlation between <span class="math">\(X\)</span> and <span class="math">\(Z\)</span>, which is a technique known as <em>inverse probability of treatment weighting</em> (<span class="caps">IPTW</span>). This allows us to estimate the causal effect via the following&nbsp;approach:</p>
+<p> where <span class="math">\(z_i\)</span> indicates if&nbsp;the <span class="math">\(i\)</span>-th subject was&nbsp;treated. </p>
+<p>The covariates from our data&nbsp;sample <span class="math">\(x_i\)</span> are then weighted&nbsp;by <span class="math">\(w_i\)</span> to eliminate the correlation&nbsp;between <span class="math">\(X\)</span> and <span class="math">\(Z\)</span>, which is a technique known as <em>inverse probability of treatment weighting</em> (<span class="caps">IPTW</span>). This allows us to estimate the causal effect via the following&nbsp;approach:</p>
 <ol>
-<li>Train a model with covariates <span class="math">\(X\)</span> to predict <span class="math">\(Z\)</span>,</li>
-<li>calculate the propensity scores <span class="math">\(e_i\)</span> by applying the trained model to all <span class="math">\(x_i\)</span>,</li>
-<li>train a second model with covariates <span class="math">\(X\)</span> and <span class="math">\(Z\)</span> as features and response <span class="math">\(Y\)</span> as target by using <span class="math">\(w_i\)</span> as sample weight for the <span class="math">\(i\)</span>-th&nbsp;observation,</li>
+<li>Train a model with&nbsp;covariates <span class="math">\(X\)</span> to&nbsp;predict <span class="math">\(Z\)</span>,</li>
+<li>calculate the propensity&nbsp;scores <span class="math">\(e_i\)</span> by applying the trained model to&nbsp;all <span class="math">\(x_i\)</span>,</li>
+<li>train a second model with&nbsp;covariates <span class="math">\(X\)</span> and <span class="math">\(Z\)</span> as features and&nbsp;response <span class="math">\(Y\)</span> as target by&nbsp;using <span class="math">\(w_i\)</span> as sample weight for&nbsp;the <span class="math">\(i\)</span>-th&nbsp;observation,</li>
 <li>use this model to predict the causal effect like in the randomized trial&nbsp;approach.</li>
 </ol>
-<p><span class="caps">IPTW</span> is based on a simple intuition. For a randomized trial with <span class="math">\(p(Z=1)=k\)</span> the propensity score would be equal for all patients, i.e. <span class="math">\(e_i=\frac{1}{k}\)</span> and thus <span class="math">\(w_i=k\)</span>. In a nonrandomized trial, we would assign low weights to samples where the assignment of treatment matches our expectation and high weights otherwise. By doing so, we draw the attention of the machine learning algorithm to the observations where the effect of treatment is most prevalent, i.e. least confounded with the&nbsp;covariates.</p>
+<p><span class="caps">IPTW</span> is based on a simple intuition. For a randomized trial&nbsp;with <span class="math">\(p(Z=1)=k\)</span> the propensity score would be equal for all patients,&nbsp;i.e. <span class="math">\(e_i=\frac{1}{k}\)</span> and&nbsp;thus <span class="math">\(w_i=k\)</span>. In a nonrandomized trial, we would assign low weights to samples where the assignment of treatment matches our expectation and high weights otherwise. By doing so, we draw the attention of the machine learning algorithm to the observations where the effect of treatment is most prevalent, i.e. least confounded with the&nbsp;covariates.</p>
 <h2>Python&nbsp;implementation</h2>
-<p>We can set up a synthetic experiment to demonstrate and evaluate this method with the help of Python and Scikit-Learn. A synthetic experiment is appropriate to address the fundamental problem of causal inference described above. With real data, we  don&#8217;t know what would have happened if we had not treated someone, sent a voucher or not booked that additional option and vice versa. Therefore, we derive a model that describes the relationship of <span class="math">\(X\)</span> to <span class="math">\(Y\)</span> as well as the effect of <span class="math">\(Z\)</span> on <span class="math">\(Y\)</span>. We use this model to generate observational data where for each sample <span class="math">\(x_i\)</span> we either have <span class="math">\(Z=1\)</span> or <span class="math">\(Z=0\)</span> and thus incomplete information in our data. Our task is now to estimate the effect of <span class="math">\(Z\)</span> with the help of the generated&nbsp;data.</p>
+<p>We can set up a synthetic experiment to demonstrate and evaluate this method with the help of Python and Scikit-Learn. A synthetic experiment is appropriate to address the fundamental problem of causal inference described above. With real data, we  don&#8217;t know what would have happened if we had not treated someone, sent a voucher or not booked that additional option and vice versa. Therefore, we derive a model that describes the relationship&nbsp;of <span class="math">\(X\)</span> to <span class="math">\(Y\)</span> as well as the effect&nbsp;of <span class="math">\(Z\)</span> on <span class="math">\(Y\)</span>. We use this model to generate observational data where for each&nbsp;sample <span class="math">\(x_i\)</span> we either&nbsp;have <span class="math">\(Z=1\)</span> or <span class="math">\(Z=0\)</span> and thus incomplete information in our data. Our task is now to estimate the effect&nbsp;of <span class="math">\(Z\)</span> with the help of the generated&nbsp;data.</p>
 <p>The following portion of this article is available for <a href="https://florianwilhelm.info/notebooks/causal_inference_propensity_score.ipynb">download</a> as a Jupyter&nbsp;notebook.</p>
-<div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">math</span> <span class="kn">import</span> <span class="n">exp</span><span class="p">,</span> <span class="n">log</span>
+<div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">exp</span><span class="p">,</span> <span class="n">log</span>
 
-<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
-<span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
-<span class="kn">import</span> <span class="nn">scipy</span> <span class="k">as</span> <span class="nn">sp</span>
-<span class="kn">from</span> <span class="nn">scipy</span> <span class="kn">import</span> <span class="n">stats</span>
-<span class="kn">from</span> <span class="nn">scipy.special</span> <span class="kn">import</span> <span class="n">expit</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.special</span><span class="w"> </span><span class="kn">import</span> <span class="n">expit</span>
 
-<span class="kn">from</span> <span class="nn">sklearn.ensemble</span> <span class="kn">import</span> <span class="n">RandomForestClassifier</span><span class="p">,</span> <span class="n">RandomForestRegressor</span>
-<span class="kn">from</span> <span class="nn">sklearn.linear_model</span> <span class="kn">import</span> <span class="n">LogisticRegression</span>
-<span class="kn">from</span> <span class="nn">sklearn.naive_bayes</span> <span class="kn">import</span> <span class="n">GaussianNB</span>
-<span class="kn">from</span> <span class="nn">sklearn.calibration</span> <span class="kn">import</span> <span class="n">CalibratedClassifierCV</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span><span class="p">,</span> <span class="n">RandomForestRegressor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.naive_bayes</span><span class="w"> </span><span class="kn">import</span> <span class="n">GaussianNB</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.calibration</span><span class="w"> </span><span class="kn">import</span> <span class="n">CalibratedClassifierCV</span>
 
-<span class="kn">import</span> <span class="nn">statsmodels.api</span> <span class="k">as</span> <span class="nn">sm</span>
-<span class="kn">import</span> <span class="nn">statsmodels.formula.api</span> <span class="k">as</span> <span class="nn">smf</span>
-<span class="kn">import</span> <span class="nn">matplotlib.pyplot</span> <span class="k">as</span> <span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.formula.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smf</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
 <span class="o">%</span><span class="n">matplotlib</span> <span class="n">inline</span> 
 
-<span class="kn">import</span> <span class="nn">seaborn</span> <span class="k">as</span> <span class="nn">sns</span>
-<span class="n">sns</span><span class="o">.</span><span class="n">set_style</span><span class="p">(</span><span class="s2">&quot;whitegrid&quot;</span><span class="p">)</span>
-<span class="n">sns</span><span class="o">.</span><span class="n">set_context</span><span class="p">(</span><span class="s2">&quot;notebook&quot;</span><span class="p">,</span> <span class="n">font_scale</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">rc</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;lines.linewidth&quot;</span><span class="p">:</span> <span class="mf">2.5</span><span class="p">})</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">&#39;figure.figsize&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">8</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">set_style</span><span class="p">(</span><span class="s2">"whitegrid"</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">set_context</span><span class="p">(</span><span class="s2">"notebook"</span><span class="p">,</span> <span class="n">font_scale</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">rc</span><span class="o">=</span><span class="p">{</span><span class="s2">"lines.linewidth"</span><span class="p">:</span> <span class="mf">2.5</span><span class="p">})</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'figure.figsize'</span><span class="p">]</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">8</span>
 
-<span class="n">np</span><span class="o">.</span><span class="n">seterr</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s1">&#39;ignore&#39;</span><span class="p">)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">seterr</span><span class="p">(</span><span class="n">divide</span><span class="o">=</span><span class="s1">'ignore'</span><span class="p">,</span> <span class="n">invalid</span><span class="o">=</span><span class="s1">'ignore'</span><span class="p">)</span>
 <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
 </pre></div>
 
 
 <h3>Model</h3>
-<p>Assume we have patients characterized by sex and age suffering from some disease with different severities. The recovery time of a patient depends only on the sex, age, severity and if the patient is on medication. Let the expected recovery time in days <span class="math">\(t_{recovery}\)</span> be defined&nbsp;as
+<p>Assume we have patients characterized by sex and age suffering from some disease with different severities. The recovery time of a patient depends only on the sex, age, severity and if the patient is on medication. Let the expected recovery time in&nbsp;days <span class="math">\(t_{recovery}\)</span> be defined&nbsp;as
 </p>
 <div class="math">$$\mathbf{E}(t_{recovery}) = \exp(2+0.5\cdot{}I_{male}+0.03\cdot{}age+2\cdot{}severity-1\cdot{}I_{medication}),$$</div>
 <p>
 where <span class="math">\(I\)</span> is an indicator function.
-Furthermore, we will assume a Poisson distribution in order to generate some synthetic data of our patient&#8217;s recovery time. Due to our definition, treating the disease with medication reduces the recovery time to <span class="math">\(\exp(-1)\approx 0.37\)</span> of the recovery time having no treatment. Although the recovery time is specific to each patients, i.e. his/her features, the effect of a reduction to 37% of the recovery time without medication is the same for all&nbsp;patients. </p>
-<div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">exp_recovery_time</span><span class="p">(</span><span class="n">sex</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">severity</span><span class="p">,</span> <span class="n">medication</span><span class="p">):</span>
+Furthermore, we will assume a Poisson distribution in order to generate some synthetic data of our patient&#8217;s recovery time. Due to our definition, treating the disease with medication reduces the recovery time&nbsp;to <span class="math">\(\exp(-1)\approx 0.37\)</span> of the recovery time having no treatment. Although the recovery time is specific to each patients, i.e. his/her features, the effect of a reduction to 37% of the recovery time without medication is the same for all&nbsp;patients. </p>
+<div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">exp_recovery_time</span><span class="p">(</span><span class="n">sex</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">severity</span><span class="p">,</span> <span class="n">medication</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">exp</span><span class="p">(</span><span class="mi">2</span><span class="o">+</span><span class="mf">0.5</span><span class="o">*</span><span class="n">sex</span><span class="o">+</span><span class="mf">0.03</span><span class="o">*</span><span class="n">age</span><span class="o">+</span><span class="mi">2</span><span class="o">*</span><span class="n">severity</span><span class="o">-</span><span class="mi">1</span><span class="o">*</span><span class="n">medication</span><span class="p">)</span>
 
-<span class="k">def</span> <span class="nf">rvs_recovery_time</span><span class="p">(</span><span class="n">sex</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">severity</span><span class="p">,</span> <span class="n">medication</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rvs_recovery_time</span><span class="p">(</span><span class="n">sex</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">severity</span><span class="p">,</span> <span class="n">medication</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">stats</span><span class="o">.</span><span class="n">poisson</span><span class="o">.</span><span class="n">rvs</span><span class="p">(</span><span class="n">exp_recovery_time</span><span class="p">(</span><span class="n">sex</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">severity</span><span class="p">,</span> <span class="n">medication</span><span class="p">))</span>
 </pre></div>
 
@@ -224,13 +162,13 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 
 <p>It&#8217;s always a good idea to take a look at the nontrivial&nbsp;distributions:</p>
 <div class="highlight"><pre><span></span><span class="n">f</span><span class="p">,</span> <span class="p">(</span><span class="n">ax1</span><span class="p">,</span> <span class="n">ax2</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;age&#39;</span><span class="p">)</span>
-<span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;years&#39;</span><span class="p">)</span>
-<span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;density&#39;</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'age'</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'years'</span><span class="p">)</span>
+<span class="n">ax1</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'density'</span><span class="p">)</span>
 <span class="n">ax1</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">ages</span><span class="p">))</span>
-<span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;severity&#39;</span><span class="p">)</span>
-<span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;0 = lowest severity, 1 = highest severity&#39;</span><span class="p">)</span>
-<span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;density&#39;</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'severity'</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'0 = lowest severity, 1 = highest severity'</span><span class="p">)</span>
+<span class="n">ax2</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'density'</span><span class="p">)</span>
 <span class="n">ax2</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="n">sns</span><span class="o">.</span><span class="n">distplot</span><span class="p">(</span><span class="n">ages</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax1</span><span class="p">)</span>
 <span class="n">sns</span><span class="o">.</span><span class="n">distplot</span><span class="p">(</span><span class="n">severties</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax2</span><span class="p">)</span>
@@ -251,9 +189,9 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 <p>We assemble everything in a dataframe also including a constant&nbsp;column.</p>
 <div class="highlight"><pre><span></span><span class="n">const</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
 <span class="n">df_rnd</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">sex</span><span class="o">=</span><span class="n">sexes</span><span class="p">,</span> <span class="n">age</span><span class="o">=</span><span class="n">ages</span><span class="p">,</span> <span class="n">severity</span><span class="o">=</span><span class="n">severties</span><span class="p">,</span> <span class="n">medication</span><span class="o">=</span><span class="n">meds</span><span class="p">,</span> <span class="n">const</span><span class="o">=</span><span class="n">const</span><span class="p">))</span>
-<span class="n">features</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;sex&#39;</span><span class="p">,</span> <span class="s1">&#39;age&#39;</span><span class="p">,</span> <span class="s1">&#39;severity&#39;</span><span class="p">,</span> <span class="s1">&#39;medication&#39;</span><span class="p">,</span> <span class="s1">&#39;const&#39;</span><span class="p">]</span>
+<span class="n">features</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'sex'</span><span class="p">,</span> <span class="s1">'age'</span><span class="p">,</span> <span class="s1">'severity'</span><span class="p">,</span> <span class="s1">'medication'</span><span class="p">,</span> <span class="s1">'const'</span><span class="p">]</span>
 <span class="n">df_rnd</span> <span class="o">=</span> <span class="n">df_rnd</span><span class="p">[</span><span class="n">features</span><span class="p">]</span> <span class="c1"># to enforce column order</span>
-<span class="n">df_rnd</span><span class="p">[</span><span class="s1">&#39;recovery&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_rnd</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">rvs_recovery_time</span><span class="p">(</span><span class="o">*</span><span class="n">x</span><span class="p">)</span> <span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">df_rnd</span><span class="p">[</span><span class="s1">'recovery'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_rnd</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">rvs_recovery_time</span><span class="p">(</span><span class="o">*</span><span class="n">x</span><span class="p">)</span> <span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">df_rnd</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
 </pre></div>
 
@@ -418,8 +356,8 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 <img class="noZoom" src="/images/cips_heatmap_nocorr.png">
 </p>
 
-<p>To get started we use a Poisson regression to estimate the coefficients of our formula for <span class="math">\(\mathbf{E}(t_{recovery})\)</span> from the generated data. Of course we expect to see approximately the same coefficients since Poisson regression assumes the exact same model that generated our&nbsp;data.</p>
-<div class="highlight"><pre><span></span><span class="n">glm</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">GLM</span><span class="p">(</span><span class="n">df_rnd</span><span class="p">[</span><span class="s1">&#39;recovery&#39;</span><span class="p">],</span> <span class="n">df_rnd</span><span class="p">[</span><span class="n">features</span><span class="p">],</span> <span class="n">family</span><span class="o">=</span><span class="n">sm</span><span class="o">.</span><span class="n">families</span><span class="o">.</span><span class="n">Poisson</span><span class="p">())</span>
+<p>To get started we use a Poisson regression to estimate the coefficients of our formula&nbsp;for <span class="math">\(\mathbf{E}(t_{recovery})\)</span> from the generated data. Of course we expect to see approximately the same coefficients since Poisson regression assumes the exact same model that generated our&nbsp;data.</p>
+<div class="highlight"><pre><span></span><span class="n">glm</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">GLM</span><span class="p">(</span><span class="n">df_rnd</span><span class="p">[</span><span class="s1">'recovery'</span><span class="p">],</span> <span class="n">df_rnd</span><span class="p">[</span><span class="n">features</span><span class="p">],</span> <span class="n">family</span><span class="o">=</span><span class="n">sm</span><span class="o">.</span><span class="n">families</span><span class="o">.</span><span class="n">Poisson</span><span class="p">())</span>
 <span class="n">res</span> <span class="o">=</span> <span class="n">glm</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <span class="n">res</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
 </pre></div>
@@ -477,7 +415,7 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 <p>Now we use a randome forest which is a pretty standard machine learning method to estimate the individual effects of the treatment on the patients. We fit the model and predict for each patient the recovery time assuming medication, i.e. medication column is 1, as well as assuming no medication, i.e. medication column is 0. Subsequently we divide the prediction assuming medication by the prediction assuming no medication to get an estimation of the treatment&#8217;s&nbsp;effect.</p>
 <div class="highlight"><pre><span></span><span class="n">reg</span> <span class="o">=</span> <span class="n">RandomForestRegressor</span><span class="p">()</span>
 <span class="n">X</span> <span class="o">=</span> <span class="n">df_rnd</span><span class="p">[</span><span class="n">features</span><span class="p">]</span><span class="o">.</span><span class="n">as_matrix</span><span class="p">()</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">df_rnd</span><span class="p">[</span><span class="s1">&#39;recovery&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">df_rnd</span><span class="p">[</span><span class="s1">'recovery'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
 <span class="n">reg</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 </pre></div>
 
@@ -498,10 +436,10 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 
 <div class="highlight"><pre><span></span><span class="n">X_neg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 <span class="c1"># set the medication column to 0</span>
-<span class="n">X_neg</span><span class="p">[:,</span> <span class="n">df_rnd</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="s1">&#39;medication&#39;</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">X_neg</span><span class="p">[:,</span> <span class="n">df_rnd</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="s1">'medication'</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="n">X_pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
 <span class="c1"># set the medication column to 1</span>
-<span class="n">X_pos</span><span class="p">[:,</span> <span class="n">df_rnd</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="s1">&#39;medication&#39;</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">X_pos</span><span class="p">[:,</span> <span class="n">df_rnd</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="s1">'medication'</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">1</span>
 
 <span class="n">preds_rnd</span> <span class="o">=</span> <span class="n">reg</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_pos</span><span class="p">)</span> <span class="o">/</span> <span class="n">reg</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_neg</span><span class="p">)</span>
 </pre></div>
@@ -509,10 +447,10 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 
 <p>Let&#8217;s take a look at the distribution of individual effects. Even though we are assuming no model by using a random forest, our estimations of the treatment effect look&nbsp;decent.</p>
 <div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">distplot</span><span class="p">(</span><span class="n">preds_rnd</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;treatment effect&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;density&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">preds_rnd</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;mean&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;truth&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'treatment effect'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'density'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">preds_rnd</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">'r'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'truth'</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span>
 </pre></div>
 
@@ -523,12 +461,12 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 
 <h3>Nonrandomized&nbsp;trial</h3>
 <p>To make things a bit more interesting, we put now patients on a treatment depending on their sex and severity of the illness. Since men often suffer more than women from the same illness, e.g. <a href="https://en.wikipedia.org/wiki/Man_flu">man flu</a>, they tend to complain more and thus are more likely to convince the doctor of prescibing a medication. Thereafter we generate the recovery time again and follow the same procedure as before in the randomized&nbsp;trial.</p>
-<div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">get_medication</span><span class="p">(</span><span class="n">sex</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">severity</span><span class="p">,</span> <span class="n">medication</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
+<div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">get_medication</span><span class="p">(</span><span class="n">sex</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">severity</span><span class="p">,</span> <span class="n">medication</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">):</span>
     <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">3</span><span class="o">*</span><span class="n">sex</span> <span class="o">+</span> <span class="mi">2</span><span class="o">/</span><span class="mi">3</span><span class="o">*</span><span class="n">severity</span> <span class="o">+</span> <span class="mf">0.15</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">0.8</span><span class="p">)</span>
 
-<span class="n">df_obs</span> <span class="o">=</span> <span class="n">df_rnd</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s1">&#39;recovery&#39;</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">df_obs</span><span class="p">[</span><span class="s1">&#39;medication&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_obs</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">get_medication</span><span class="p">(</span><span class="o">*</span><span class="n">x</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">df_obs</span><span class="p">[</span><span class="s1">&#39;recovery&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_obs</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">rvs_recovery_time</span><span class="p">(</span><span class="o">*</span><span class="n">x</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">df_obs</span> <span class="o">=</span> <span class="n">df_rnd</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s1">'recovery'</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">df_obs</span><span class="p">[</span><span class="s1">'medication'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_obs</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">get_medication</span><span class="p">(</span><span class="o">*</span><span class="n">x</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">df_obs</span><span class="p">[</span><span class="s1">'recovery'</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_obs</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">rvs_recovery_time</span><span class="p">(</span><span class="o">*</span><span class="n">x</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">df_obs</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
 </pre></div>
 
@@ -629,7 +567,7 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 <img class="noZoom" src="/images/cips_heatmap_corr.png">
 </p>
 
-<div class="highlight"><pre><span></span><span class="n">glm</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">GLM</span><span class="p">(</span><span class="n">df_obs</span><span class="p">[</span><span class="s1">&#39;recovery&#39;</span><span class="p">],</span> <span class="n">df_obs</span><span class="p">[</span><span class="n">features</span><span class="p">],</span> <span class="n">family</span><span class="o">=</span><span class="n">sm</span><span class="o">.</span><span class="n">families</span><span class="o">.</span><span class="n">Poisson</span><span class="p">())</span>
+<div class="highlight"><pre><span></span><span class="n">glm</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">GLM</span><span class="p">(</span><span class="n">df_obs</span><span class="p">[</span><span class="s1">'recovery'</span><span class="p">],</span> <span class="n">df_obs</span><span class="p">[</span><span class="n">features</span><span class="p">],</span> <span class="n">family</span><span class="o">=</span><span class="n">sm</span><span class="o">.</span><span class="n">families</span><span class="o">.</span><span class="n">Poisson</span><span class="p">())</span>
 <span class="n">res</span> <span class="o">=</span> <span class="n">glm</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <span class="n">res</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
 </pre></div>
@@ -687,7 +625,7 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 <p>The first stunning result is that the Poisson regression is still able to correctly estimate the coefficients of our model. This is due to the <a href="http://www.preventionresearch.org/wp-content/uploads/2011/07/SPR-Propensity-pc-workshop-slides.pdf">model dependence</a> and in realistic cases actually a bad thing. In a nutshell, model dependence means that the inference of the causal effect depends on the chosen model. In our case, the assumptions about the relation of the covariates in the Poisson regression extrapolates our data and thus makes our results heavily depend on the Poisson model. Since we also used a Poisson model to generate the data we are lucky but this is in reality rarely the case. Let&#8217;s check how the random forest&nbsp;performs.</p>
 <div class="highlight"><pre><span></span><span class="n">reg</span> <span class="o">=</span> <span class="n">RandomForestRegressor</span><span class="p">()</span>
 <span class="n">X</span> <span class="o">=</span> <span class="n">df_obs</span><span class="p">[</span><span class="n">features</span><span class="p">]</span><span class="o">.</span><span class="n">as_matrix</span><span class="p">()</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">df_obs</span><span class="p">[</span><span class="s1">&#39;recovery&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">df_obs</span><span class="p">[</span><span class="s1">'recovery'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
 <span class="n">reg</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 </pre></div>
 
@@ -707,17 +645,17 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 </div>
 
 <div class="highlight"><pre><span></span><span class="n">X_neg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
-<span class="n">X_neg</span><span class="p">[:,</span> <span class="n">df_obs</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="s1">&#39;medication&#39;</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">X_neg</span><span class="p">[:,</span> <span class="n">df_obs</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="s1">'medication'</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="n">X_pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
-<span class="n">X_pos</span><span class="p">[:,</span> <span class="n">df_obs</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="s1">&#39;medication&#39;</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">X_pos</span><span class="p">[:,</span> <span class="n">df_obs</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="s1">'medication'</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">1</span>
 
 <span class="n">preds_no_rnd</span> <span class="o">=</span> <span class="n">reg</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_pos</span><span class="p">)</span> <span class="o">/</span> <span class="n">reg</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_neg</span><span class="p">)</span>
 
 <span class="n">ax</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">distplot</span><span class="p">(</span><span class="n">preds_no_rnd</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;treatment effect&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;density&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">preds_no_rnd</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;mean&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;truth&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'treatment effect'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'density'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">preds_no_rnd</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">'r'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'truth'</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span>
 </pre></div>
 
@@ -728,7 +666,7 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 
 <p>The distribution is now quite skewed and we can see that for a lot of our patients their individual treatment effect is heavily underestimated. This due to the fact that the random forest overrates the impact of a patient&#8217;s sex which is highly correlated with the&nbsp;medication.</p>
 <h3>Inverse probability of treatment&nbsp;weighting</h3>
-<p>To deminish the impact of other covariates onto the effect of medication we will no calculate the propensity score and use inverse probability of treatment weighting (<span class="caps">IPTW</span>). In order to do that we use a classification to predict the probability of a patient to be treated. This can be accomplished by Scikit-Learn&#8217;s <code>predict_proba</code> method that is available for most classificators. Don&#8217;t be fooled by the name though, in most cases (logistic regression is an exception) the probabilites are not calibrated and cannot be relied on. To fix this, we use the <a href="http://scikit-learn.org/stable/modules/calibration.html">CalibratedClassifierCV</a> in order to get proper probabilities (and it doesn&#8217;t hurt applying it for logistic regression too). After that we calculate the inverse probability of treatment weights and pass those as sample weights to the estimator during the&nbsp;fit.</p>
+<p>To deminish the impact of other covariates onto the effect of medication we will no calculate the propensity score and use inverse probability of treatment weighting (<span class="caps">IPTW</span>). In order to do that we use a classification to predict the probability of a patient to be treated. This can be accomplished by&nbsp;Scikit-Learn&#8217;s <code>predict_proba</code> method that is available for most classificators. Don&#8217;t be fooled by the name though, in most cases (logistic regression is an exception) the probabilites are not calibrated and cannot be relied on. To fix this, we use the <a href="http://scikit-learn.org/stable/modules/calibration.html">CalibratedClassifierCV</a> in order to get proper probabilities (and it doesn&#8217;t hurt applying it for logistic regression too). After that we calculate the inverse probability of treatment weights and pass those as sample weights to the estimator during the&nbsp;fit.</p>
 <div class="highlight"><pre><span></span><span class="c1"># classifier to estimate the propensity score</span>
 <span class="bp">cls</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
 <span class="c1">#cls = GaussianNB()  # another possible propensity score estimator</span>
@@ -736,8 +674,8 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 <span class="c1"># calibration of the classifier</span>
 <span class="bp">cls</span> <span class="o">=</span> <span class="n">CalibratedClassifierCV</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
 
-<span class="n">X</span> <span class="o">=</span> <span class="n">df_obs</span><span class="p">[</span><span class="n">features</span><span class="p">]</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s1">&#39;medication&#39;</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">as_matrix</span><span class="p">()</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">df_obs</span><span class="p">[</span><span class="s1">&#39;medication&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">df_obs</span><span class="p">[</span><span class="n">features</span><span class="p">]</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s1">'medication'</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">as_matrix</span><span class="p">()</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">df_obs</span><span class="p">[</span><span class="s1">'medication'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
 <span class="bp">cls</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 </pre></div>
 
@@ -800,9 +738,9 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 <p>We can see that the propensity scores of our patients in the randomized trial vary a lot as&nbsp;expected.</p>
 <div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">distplot</span><span class="p">(</span><span class="n">propensity</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Propensity scores of nonrandomized trial&quot;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;propensity scores&quot;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;density&#39;</span><span class="p">);</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Propensity scores of nonrandomized trial"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"propensity scores"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'density'</span><span class="p">);</span>
 </pre></div>
 
 
@@ -810,15 +748,15 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 <img class="noZoom" src="/images/cips_propensity_scores_no_random.png">
 </p>
 
-<p>Only for comparison we can also plot the propensity scores of the randomized trail and check if the propensity score is <span class="math">\(\frac{1}{2}\)</span> as&nbsp;expected.</p>
-<div class="highlight"><pre><span></span><span class="n">X</span> <span class="o">=</span> <span class="n">df_rnd</span><span class="p">[</span><span class="n">features</span><span class="p">]</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s1">&#39;medication&#39;</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">as_matrix</span><span class="p">()</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">df_rnd</span><span class="p">[</span><span class="s1">&#39;medication&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+<p>Only for comparison we can also plot the propensity scores of the randomized trail and check if the propensity score&nbsp;is <span class="math">\(\frac{1}{2}\)</span> as&nbsp;expected.</p>
+<div class="highlight"><pre><span></span><span class="n">X</span> <span class="o">=</span> <span class="n">df_rnd</span><span class="p">[</span><span class="n">features</span><span class="p">]</span><span class="o">.</span><span class="n">drop</span><span class="p">([</span><span class="s1">'medication'</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">as_matrix</span><span class="p">()</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">df_rnd</span><span class="p">[</span><span class="s1">'medication'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
 <span class="bp">cls</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 <span class="n">ax</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">distplot</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X</span><span class="p">)[:,</span><span class="mi">1</span><span class="p">]);</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Propensity scores of randomized trial&quot;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;propensity scores&quot;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;density&#39;</span><span class="p">);</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Propensity scores of randomized trial"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"propensity scores"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'density'</span><span class="p">);</span>
 </pre></div>
 
 
@@ -827,10 +765,10 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 </p>
 
 <p>We now calculate at this point the inverse probability of treatment weights (IPTWs) with the help of the propensity scores of the nonrandomized&nbsp;trial.</p>
-<div class="highlight"><pre><span></span><span class="c1"># DataFrame&#39;s lookup method extracts the column index </span>
-<span class="c1"># provided by df2[&#39;medication&#39;] for each row</span>
-<span class="n">df_obs</span><span class="p">[</span><span class="s1">&#39;iptw&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.</span> <span class="o">/</span> <span class="n">propensity</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span>
-   <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">propensity</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">df_obs</span><span class="p">[</span><span class="s1">&#39;medication&#39;</span><span class="p">])</span>
+<div class="highlight"><pre><span></span><span class="c1"># DataFrame's lookup method extracts the column index </span>
+<span class="c1"># provided by df2['medication'] for each row</span>
+<span class="n">df_obs</span><span class="p">[</span><span class="s1">'iptw'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.</span> <span class="o">/</span> <span class="n">propensity</span><span class="o">.</span><span class="n">lookup</span><span class="p">(</span>
+   <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">propensity</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">df_obs</span><span class="p">[</span><span class="s1">'medication'</span><span class="p">])</span>
 
 <span class="n">df_obs</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
 </pre></div>
@@ -933,9 +871,9 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 </tbody>
 </table>
 <p>The poisson regression benefits from using the IPTWs as weights since the Z-scores of the coefficients&nbsp;increase.</p>
-<div class="highlight"><pre><span></span><span class="n">glm</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">GLM</span><span class="p">(</span><span class="n">df_obs</span><span class="p">[</span><span class="s1">&#39;recovery&#39;</span><span class="p">],</span> <span class="n">df_obs</span><span class="p">[</span><span class="n">features</span><span class="p">],</span> 
+<div class="highlight"><pre><span></span><span class="n">glm</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">GLM</span><span class="p">(</span><span class="n">df_obs</span><span class="p">[</span><span class="s1">'recovery'</span><span class="p">],</span> <span class="n">df_obs</span><span class="p">[</span><span class="n">features</span><span class="p">],</span> 
              <span class="n">family</span><span class="o">=</span><span class="n">sm</span><span class="o">.</span><span class="n">families</span><span class="o">.</span><span class="n">Poisson</span><span class="p">(),</span>
-             <span class="n">freq_weights</span><span class="o">=</span><span class="n">df_obs</span><span class="p">[</span><span class="s1">&#39;iptw&#39;</span><span class="p">])</span>
+             <span class="n">freq_weights</span><span class="o">=</span><span class="n">df_obs</span><span class="p">[</span><span class="s1">'iptw'</span><span class="p">])</span>
 <span class="n">res</span> <span class="o">=</span> <span class="n">glm</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <span class="n">res</span><span class="o">.</span><span class="n">summary</span><span class="p">()</span>
 </pre></div>
@@ -993,8 +931,8 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 <p>Let&#8217;s check how our random forest does with the help of&nbsp;IPTWs.</p>
 <div class="highlight"><pre><span></span><span class="n">reg</span> <span class="o">=</span> <span class="n">RandomForestRegressor</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
 <span class="n">X</span> <span class="o">=</span> <span class="n">df_obs</span><span class="p">[</span><span class="n">features</span><span class="p">]</span><span class="o">.</span><span class="n">as_matrix</span><span class="p">()</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">df_obs</span><span class="p">[</span><span class="s1">&#39;recovery&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
-<span class="n">reg</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">sample_weight</span><span class="o">=</span><span class="n">df_obs</span><span class="p">[</span><span class="s1">&#39;iptw&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">df_obs</span><span class="p">[</span><span class="s1">'recovery'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+<span class="n">reg</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">sample_weight</span><span class="o">=</span><span class="n">df_obs</span><span class="p">[</span><span class="s1">'iptw'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
 </pre></div>
 
 
@@ -1013,17 +951,17 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 </div>
 
 <div class="highlight"><pre><span></span><span class="n">X_neg</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
-<span class="n">X_neg</span><span class="p">[:,</span> <span class="n">df_obs</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="s1">&#39;medication&#39;</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">X_neg</span><span class="p">[:,</span> <span class="n">df_obs</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="s1">'medication'</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="n">X_pos</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
-<span class="n">X_pos</span><span class="p">[:,</span> <span class="n">df_obs</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="s1">&#39;medication&#39;</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">X_pos</span><span class="p">[:,</span> <span class="n">df_obs</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">get_loc</span><span class="p">(</span><span class="s1">'medication'</span><span class="p">)]</span> <span class="o">=</span> <span class="mi">1</span>
 
 <span class="n">preds_propensity</span> <span class="o">=</span> <span class="n">reg</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_pos</span><span class="p">)</span> <span class="o">/</span> <span class="n">reg</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_neg</span><span class="p">)</span>
 
 <span class="n">ax</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">distplot</span><span class="p">(</span><span class="n">preds_propensity</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;treatment effect&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;density&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">preds_propensity</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;mean&#39;</span><span class="p">)</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;r&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;truth&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'treatment effect'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'density'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">preds_propensity</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s1">'mean'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="s1">'r'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'truth'</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span>
 </pre></div>
 
@@ -1034,11 +972,11 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 
 <p>After taking a brief look at the distribution we see that using <span class="caps">IPTW</span> drastically improved the estimation of the treatment&#8217;s causal effect. On second glance though, it can also be seen that for a few samples we have over-estimation beyond 1. Looking at those patients it can be seen that all of them are female. This indicates that the causal effect for these cases could not be captured maybe due to the bagging approach in random forests. For most of the patients the estimation of the causal effect is improved&nbsp;though.</p>
 <p>A direct comparison is given below, showing the estimations of treatment effects for the <em>randomized</em> trail, the <em>non-randomized</em> trail and the <em>non-randomized with <span class="caps">IPTW</span></em>&nbsp;application.</p>
-<div class="highlight"><pre><span></span><span class="n">sns</span><span class="o">.</span><span class="n">distplot</span><span class="p">(</span><span class="n">preds_rnd</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;randomized&#39;</span><span class="p">)</span>
-<span class="n">sns</span><span class="o">.</span><span class="n">distplot</span><span class="p">(</span><span class="n">preds_no_rnd</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;non-randomized&#39;</span><span class="p">)</span>
-<span class="n">ax</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">distplot</span><span class="p">(</span><span class="n">preds_propensity</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;non-randomized with IPTW&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;treatment effect&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;density&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><span class="n">sns</span><span class="o">.</span><span class="n">distplot</span><span class="p">(</span><span class="n">preds_rnd</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'randomized'</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">distplot</span><span class="p">(</span><span class="n">preds_no_rnd</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'non-randomized'</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">distplot</span><span class="p">(</span><span class="n">preds_propensity</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'non-randomized with IPTW'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'treatment effect'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'density'</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">();</span>
 </pre></div>
 
@@ -1048,7 +986,7 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 </p>
 
 <p>The actual trick of <span class="caps">IPTW</span> is that sample weights are chosen in such a way that the correlation of other covariates and the medication is decreased. With the help of a weighted correlation this can also be illustrated. Remarkably enough, neither Numpy, Scipy, Pandas nor StatsModels seem to directly provide a weigthed correlation function, only weighted covariance, which we use to define a weighted&nbsp;correlation.</p>
-<div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">weighted_corr</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">weighted_corr</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">w</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">w</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">w</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
     <span class="n">cov</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">rowvar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">aweights</span><span class="o">=</span><span class="n">w</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
@@ -1058,7 +996,7 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 
 
 <p>Here is the original correlation of the nonrandomized trial again by setting all weights to&nbsp;1.</p>
-<div class="highlight"><pre><span></span><span class="n">sel_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">col</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">df_obs</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">col</span> <span class="o">!=</span> <span class="s1">&#39;iptw&#39;</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><span class="n">sel_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">col</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">df_obs</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">col</span> <span class="o">!=</span> <span class="s1">'iptw'</span><span class="p">]</span>
 <span class="n">orig_corr</span> <span class="o">=</span> <span class="n">weighted_corr</span><span class="p">(</span><span class="n">df_obs</span><span class="p">[</span><span class="n">sel_cols</span><span class="p">]</span><span class="o">.</span><span class="n">as_matrix</span><span class="p">(),</span> <span class="n">w</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">df_obs</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
 <span class="n">orig_corr</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">orig_corr</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">sel_cols</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">sel_cols</span><span class="p">)</span>
 <span class="n">orig_corr</span>
@@ -1143,7 +1081,7 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 </p>
 
 <p>Using the IPTWs the correlation reduces quite a&nbsp;bit.</p>
-<div class="highlight"><pre><span></span><span class="n">iptw_corr</span> <span class="o">=</span> <span class="n">weighted_corr</span><span class="p">(</span><span class="n">df_obs</span><span class="p">[</span><span class="n">sel_cols</span><span class="p">]</span><span class="o">.</span><span class="n">as_matrix</span><span class="p">(),</span> <span class="n">w</span><span class="o">=</span><span class="n">df_obs</span><span class="p">[</span><span class="s1">&#39;iptw&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><span class="n">iptw_corr</span> <span class="o">=</span> <span class="n">weighted_corr</span><span class="p">(</span><span class="n">df_obs</span><span class="p">[</span><span class="n">sel_cols</span><span class="p">]</span><span class="o">.</span><span class="n">as_matrix</span><span class="p">(),</span> <span class="n">w</span><span class="o">=</span><span class="n">df_obs</span><span class="p">[</span><span class="s1">'iptw'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
 <span class="n">iptw_corr</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">iptw_corr</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">sel_cols</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">sel_cols</span><span class="p">)</span>
 <span class="n">iptw_corr</span>
 </pre></div>
@@ -1228,17 +1166,11 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
 
 <h2>Final&nbsp;notes</h2>
 <p>“With great power comes great responsibility” so they say, and <span class="caps">IPTW</span> is surely a weapon of math destruction that needs to be handled carefully. Keep in mind that a controlled randomized experiment remains the gold standard by which to  estimate a causal effect and should always be preferred. But when reality hits us hard and we have just the data, i.e. no influence on the experiment generating it, we saw that <span class="caps">IPTW</span> improves causal inference to some&nbsp;extent. </p>
-<p>Furthermore, the demonstrated technique relies on several things. First, <span class="math">\(X\)</span> needs to be <em>admissible</em> — which cannot be practically checked. But we <em>can</em> investigate how the treatment was assigned in our data. In our campaign example, that would mean asking the marketing department about their former strategy when sending vouchers to customers. Then we could verify that the data includes all factors on which their strategy relied. Second, we need an accurate method of estimating the propensity scores for this approach to work. For the sake of simplicity, our demonstration did not check the prediction quality of our machine learning models on a test set, which would be advisable in a real application. The application of machine learning models should always encompass training, validation, test splits and a proper cost&nbsp;functional.</p>
+<p>Furthermore, the demonstrated technique relies on several things.&nbsp;First, <span class="math">\(X\)</span> needs to be <em>admissible</em> — which cannot be practically checked. But we <em>can</em> investigate how the treatment was assigned in our data. In our campaign example, that would mean asking the marketing department about their former strategy when sending vouchers to customers. Then we could verify that the data includes all factors on which their strategy relied. Second, we need an accurate method of estimating the propensity scores for this approach to work. For the sake of simplicity, our demonstration did not check the prediction quality of our machine learning models on a test set, which would be advisable in a real application. The application of machine learning models should always encompass training, validation, test splits and a proper cost&nbsp;functional.</p>
 <p>That said, propensity score techniques like <span class="caps">IPTW</span> can be very useful. Results can be improved further by first using only the covariates to estimate the recovery time, followed by a residual training with the treatment and the sample weighting to further guide the machine learning algorithm by isolating the causal effect of the treatment — but this is beyond the scope of this post. An overview of other propensity score methods like propensity score matching, stratification on the propensity score and covariate adjustment using the propensity score are well explained in the <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3144483/">propensity score methods introduction</a> by Peter Austin<sup id="fnref2:austin"><a class="footnote-ref" href="#fn:austin">5</a></sup>.</p>
 <h2>PyData meetup&nbsp;talk</h2>
 <p>A talk about this blog post was presented at PyData meetup in Berlin, April&nbsp;19th:</p>
-<p><span class="videobox">
-                    <iframe width="800" height="500"
-                        src='https://www.youtube.com/embed/tUq4esYY6CY'
-                        frameborder='0' webkitAllowFullScreen
-                        mozallowfullscreen allowFullScreen>
-                    </iframe>
-                </span></p>
+<p><span class="embed embed--video" data-embed-src="https://www.youtube-nocookie.com/embed/tUq4esYY6CY?autoplay=1" data-embed-title="YouTube video"><button type="button" class="embed__load"><span class="embed__label">Play video</span><span class="embed__note">This loads the video from YouTube, a service of Google.</span></button></span><span class="embed__link"><a href="https://www.youtube.com/watch?v=tUq4esYY6CY">Watch on YouTube</a></span></p>
 <h2>References</h2>
 <div class="footnote">
 <hr>
@@ -1274,7 +1206,7 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
     var mathjaxscript = document.createElement('script');
     mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
     mathjaxscript.type = 'text/javascript';
-    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-MML-AM_CHTML';
+    mathjaxscript.src = '/theme/mathjax/MathJax.js?config=TeX-MML-AM_CHTML';
 
     var configscript = document.createElement('script');
     configscript.type = 'text/x-mathjax-config';
@@ -1286,8 +1218,8 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
         "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
         "    displayAlign: '"+ align +"'," +
         "    displayIndent: '"+ indent +"'," +
-        "    showMathMenu: true," +
-        "    messageStyle: 'normal'," +
+        "    showMathMenu: false," +
+        "    messageStyle: 'none'," +
         "    tex2jax: { " +
         "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
         "        displayMath: [ ['$$','$$'] ]," +
@@ -1322,245 +1254,29 @@ Furthermore, we will assume a Poisson distribution in order to generate some syn
     (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
 }
 </script>
-            </div>
-            <!-- /.entry-content -->
-<section class="well" id="related-posts">
-    <h4>Related Posts:</h4>
-    <ul>
-        <li><a href="https://florianwilhelm.info/2014/07/extending_scikit-learn_with_your_own_regressor/">Extending Scikit-Learn with your own&nbsp;regressor</a></li>
-        <li><a href="https://florianwilhelm.info/2016/03/explaining_the_idea_behind_ard/">Explaining the Idea behind <span class="caps">ARD</span> and Bayesian&nbsp;Interpolation</a></li>
-        <li><a href="https://florianwilhelm.info/2013/10/handling_big_data_with_python/">Handling Big Data with&nbsp;Python</a></li>
-        <li><a href="https://florianwilhelm.info/2019/10/uncertainty_quantification_in_ai/">Are you sure about that?! Uncertainty Quantification in <span class="caps">AI</span></a></li>
-        <li><a href="https://florianwilhelm.info/2018/10/performance_evalution_of_gans_in_a_semi-supervised_ocr_use_case/">Performance evaluation of GANs in a semi-supervised <span class="caps">OCR</span> use&nbsp;case</a></li>
-    </ul>
-</section>
-    <hr/>
-    <section class="comments" id="comments">
-        <h2>Comments</h2>
-
-        <div id="disqus_thread"></div>
-        <script type="text/javascript">
-            /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
-            var disqus_shortname = 'florianwilhelmblog'; // required: replace example with your forum shortname
-
-            var disqus_config = function () {
-                this.language = "en";
-
-                        this.page.identifier = '2017-04-15-causal_inference_propensity_score';
-                        this.page.url = 'https://florianwilhelm.info/2017/04/causal_inference_propensity_score/';
-            };
-
-            /* * * DON'T EDIT BELOW THIS LINE * * */
-            (function () {
-                var dsq = document.createElement('script');
-                dsq.type = 'text/javascript';
-                dsq.async = true;
-                dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-                (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-            })();
-        </script>
-        <noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by
-            Disqus.</a></noscript>
-        <a href="http://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
-
+  </div>
+  <footer class="article__footer">
+    <nav class="neighbors" aria-label="More articles">
+<a class="neighbors__older" href="https://florianwilhelm.info/2016/10/python_udf_in_hive/"><span>Older</span>Hive UDFs and UDAFs with&nbsp;Python</a><a class="neighbors__newer" href="https://florianwilhelm.info/2017/07/which_car_fits_my_life/"><span>Newer</span>“Which car fits my life?” - mobile.de’s approach to&nbsp;recommendations</a>    </nav>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">Related articles</h2>
+      <ul><li><a href="https://florianwilhelm.info/2014/07/extending_scikit-learn_with_your_own_regressor/">Extending Scikit-Learn with your own&nbsp;regressor</a></li><li><a href="https://florianwilhelm.info/2016/03/explaining_the_idea_behind_ard/">Explaining the Idea behind <span class="caps">ARD</span> and Bayesian&nbsp;Interpolation</a></li><li><a href="https://florianwilhelm.info/2013/10/handling_big_data_with_python/">Handling Big Data with&nbsp;Python</a></li><li><a href="https://florianwilhelm.info/2019/10/uncertainty_quantification_in_ai/">Are you sure about that?! Uncertainty Quantification in <span class="caps">AI</span></a></li><li><a href="https://florianwilhelm.info/2018/10/performance_evalution_of_gans_in_a_semi-supervised_ocr_use_case/">Performance evaluation of GANs in a semi-supervised <span class="caps">OCR</span> use&nbsp;case</a></li></ul>
     </section>
-        </article>
-    </section>
+    <p class="discuss">
+      <span data-lang="en">Questions or thoughts? <a href="https://linkedin.com/in/florianwilhelm">Write me on LinkedIn.</a></span>
+      <span data-lang="de" lang="de" hidden>Fragen oder Gedanken? <a href="https://linkedin.com/in/florianwilhelm">Schreiben Sie mir auf LinkedIn.</a></span>
+    </p>
+  </footer>
+</article>
+  </main>
 
-        </div>
-        <div class="col-sm-3" id="sidebar">
-            <aside>
-<!-- Sidebar -->
-<section class="well well-sm">
-  <ul class="list-group list-group-flush">
-
-<!-- Sidebar/Social -->
-<li class="list-group-item">
-  <h4><i class="fa fa-home fa-lg"></i><span class="icon-label">Social</span></h4>
-  <ul class="list-group" id="social">
-    <li class="list-group-item"><a href="https://linkedin.com/in/florianwilhelm"><i class="fa fa-linkedin-square fa-lg"></i> LinkedIn</a></li>
-    <li class="list-group-item"><a href="https://github.com/FlorianWilhelm"><i class="fa fa-github-square fa-lg"></i> GitHub</a></li>
-  </ul>
-</li>
-<!-- End Sidebar/Social -->
-
-<!-- Sidebar/Tag Cloud -->
-<li class="list-group-item">
-  <a href="https://florianwilhelm.info/"><h4><i class="fa fa-tags fa-lg"></i><span class="icon-label">Tags</span></h4></a>
-  <ul class="list-group list-inline tagcloud" id="tags">
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/ai/">ai</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/airbyte/">airbyte</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/asynchronous/">asynchronous</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/asyncio/">asyncio</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/bayesian/">bayesian</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/big-data/">big data</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/bokeh/">bokeh</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/causal-inference/">causal inference</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/conference/">conference</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/configuration/">configuration</a>
-    </li>
-    <li class="list-group-item tag-1">
-      <a href="https://florianwilhelm.info/tag/data-science/">data science</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/dbt/">dbt</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/deep-learning/">deep learning</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/event-driven/">event-driven</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/gans/">GANs</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/google-hangouts/">google hangouts</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/gps/">gps</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/hadoop/">hadoop</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/hive/">hive</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/integer-programming/">integer programming</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/jupyter/">jupyter</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/kalman-filter/">kalman filter</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/lightdash/">lightdash</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/machine-learning/">machine-learning</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/mathematics/">mathematics</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/ml/">ml</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/nlp/">nlp</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/predictive-analytics/">predictive analytics</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/production/">production</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/programming/">programming</a>
-    </li>
-    <li class="list-group-item tag-1">
-      <a href="https://florianwilhelm.info/tag/python/">python</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/recommender-systems/">recommender systems</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/scikit-learn/">scikit-learn</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/scipy/">scipy</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/semi-supervised/">semi-supervised</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/snowflake/">snowflake</a>
-    </li>
-    <li class="list-group-item tag-2">
-      <a href="https://florianwilhelm.info/tag/spark/">spark</a>
-    </li>
-    <li class="list-group-item tag-3">
-      <a href="https://florianwilhelm.info/tag/template/">template</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/typing/">typing</a>
-    </li>
-    <li class="list-group-item tag-4">
-      <a href="https://florianwilhelm.info/tag/uncertainty-quantification/">uncertainty quantification</a>
-    </li>
-  </ul>
-</li>
-<!-- End Sidebar/Tag Cloud -->
-  </ul>
-</section>
-<!-- End Sidebar -->            </aside>
-        </div>
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__name">&copy; 2026 Florian Wilhelm</p>
+      <ul class="site-footer__links">
+<li><a href="https://linkedin.com/in/florianwilhelm" rel="me">LinkedIn</a></li><li><a href="https://github.com/FlorianWilhelm" rel="me">GitHub</a></li><li><a href="https://florianwilhelm.info/feed/index.html">RSS feed</a></li><li><a href="https://florianwilhelm.info/impressum/">Legal notice</a></li><li><a href="https://florianwilhelm.info/privacy/">Privacy</a></li>      </ul>
+      <p class="site-footer__credit">Built with <a href="https://getpelican.com/">Pelican</a>. Set in IBM Plex Sans Condensed and Source Serif 4.</p>
     </div>
-</div>
-<!-- End Content Container -->
-
-<footer>
-   <div class="container">
-      <hr>
-      <div class="row">
-         <div class="col-xs-10">&copy; 2026 Florian Wilhelm
-            &middot; Powered by <a href="https://github.com/getpelican/pelican-themes/tree/master/pelican-bootstrap3" target="_blank">pelican-bootstrap3</a>,
-            <a href="http://docs.getpelican.com/" target="_blank">Pelican</a>,
-            <a href="http://getbootstrap.com" target="_blank">Bootstrap</a>         </div>
-         <div class="col-xs-2"><p class="pull-right"><i class="fa fa-arrow-up"></i> <a href="#">Back to top</a></p></div>
-      </div>
-   </div>
-</footer>
-<script src="https://florianwilhelm.info/theme/js/jquery.min.js"></script>
-
-<!-- Include all compiled plugins (below), or include individual files as needed -->
-<script src="https://florianwilhelm.info/theme/js/bootstrap.min.js"></script>
-
-<!-- Enable responsive features in IE8 with Respond.js (https://github.com/scottjehl/Respond) -->
-<script src="https://florianwilhelm.info/theme/js/respond.min.js"></script>
-
-
-    <!-- Disqus -->
-    <script type="text/javascript">
-        /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
-        var disqus_shortname = 'florianwilhelmblog'; // required: replace example with your forum shortname
-
-        /* * * DON'T EDIT BELOW THIS LINE * * */
-        (function () {
-            var s = document.createElement('script');
-            s.async = true;
-            s.type = 'text/javascript';
-            s.src = '//' + disqus_shortname + '.disqus.com/count.js';
-            (document.getElementsByTagName('HEAD')[0] || document.getElementsByTagName('BODY')[0]).appendChild(s);
-        }());
-    </script>
-    <!-- End Disqus Code -->
-
-
-<script>
-   $(document).ready(function () {
-      $("table").attr("class","table table-condensed table-bordered");
-   });
-</script>
+  </footer>
 </body>
 </html>

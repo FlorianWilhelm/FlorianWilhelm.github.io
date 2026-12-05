@@ -23,7 +23,7 @@
   --grid-strong: #173f66;
   --code-bg: #e9eef0;
   --signal: #f08a3e;        /* orange: favicon, index contours, selection; used sparingly */
-  --contour-signal: #e9a678;
+  --contour-signal: #f1c6a5;
 
   --display: "Plex Condensed", "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
   --text: "Source Serif", "Source Serif 4", Georgia, serif;
@@ -90,8 +90,8 @@ a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
 }
 .hero__inner { position: relative; z-index: 1; padding-block: clamp(3.5rem, 8vw, 6rem) clamp(3rem, 6vw, 4.5rem); }
 .hero__title {
-  font: 700 clamp(3.4rem, 9.5vw, 7.75rem)/.92 var(--display);
-  letter-spacing: -.012em; margin: 0 0 1.4rem; max-width: 9ch;
+  font: 700 clamp(2.9rem, 6.6vw, 5.5rem)/.95 var(--display);
+  letter-spacing: -.01em; margin: 0 0 1.3rem;
 }
 .hero__role { font: 600 clamp(1.25rem, 2.4vw, 1.6rem)/1.25 var(--display); margin: 0 0 1rem; max-width: 30ch; }
 .hero__text { font-size: clamp(1.15rem, 1.9vw, 1.35rem); line-height: 1.5; max-width: 36ch; margin: 0 0 2rem; color: var(--graphite); }

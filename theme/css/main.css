@@ -207,6 +207,7 @@ a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
 
 @media (max-width: 40rem) {
   .entry { grid-template-columns: 1fr; padding-block: 1.25rem; }
+  .entries--compact .entry { grid-template-columns: 1fr; gap: .15rem; }
   .entry__meta { display: flex; gap: .7rem; align-items: center; padding-top: 0; }
   .entry__kind { margin-top: 0; }
   .hero::after { background: color-mix(in srgb, var(--paper) 72%, transparent); }

@@ -5,7 +5,7 @@
   <title>Topics | Florian Wilhelm</title>
   <meta name="author" content="Florian Wilhelm">
   <meta name="description" content="Florian Wilhelm on software defined defence, sovereign software, data and AI, mathematics and Python.">
-  <meta property="og:site_name" content="Florian Wilhelm">
+<link rel="canonical" href="https://florianwilhelm.info/tags.html">  <meta property="og:site_name" content="Florian Wilhelm">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Florian Wilhelm">
   <meta property="og:url" content="https://florianwilhelm.info/">
@@ -19,9 +19,26 @@
   <link rel="apple-touch-icon" href="https://florianwilhelm.info/theme/apple-touch-icon.png">
   <link rel="preload" href="https://florianwilhelm.info/theme/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://florianwilhelm.info/theme/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=82efee729e">
-  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=82efee729e">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=5d46c8a515">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=5d46c8a515">
 <link href="https://florianwilhelm.info/feed.xml" type="application/rss+xml" rel="alternate" title="Florian Wilhelm">  <script data-goatcounter="https://florianwilhelm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="alternate" hreflang="en" href="https://florianwilhelm.info/tags.html">
+  <link rel="alternate" hreflang="de" href="https://florianwilhelm.info/de/tags.html">
+  <link rel="alternate" hreflang="x-default" href="https://florianwilhelm.info/tags.html">
+  <script>
+    /* First visit with a German browser: show the German version of this page.
+       An explicit choice via the language switch is remembered and always wins. */
+    (function () {
+      try {
+        var pref = localStorage.getItem('lang');
+        if (!pref) {
+          var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+          pref = l.toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
+        }
+        if (pref === 'de') location.replace('https://florianwilhelm.info/de/tags.html' + location.hash);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body class="">
   <a class="skip" href="#main">Skip to content</a>
@@ -35,6 +52,9 @@
           <li><a href="https://florianwilhelm.info/about/">About me</a></li>
         </ul>
       </nav>
+      <nav class="lang-switch" aria-label="Language">
+<a href="https://florianwilhelm.info/de/tags.html" hreflang="de" lang="de" title="Deutsch" data-lang="de">DE</a><span aria-current="true" lang="en">EN</span>
+      </nav>
       </div>
     </div>
   </header>
@@ -42,7 +62,7 @@
   <main id="main">
 <section class="wrap listing">
   <h1 class="page-title">Topics</h1>
-  <ul class="topic-index">
+  <ul class="topic-index" lang="en">
     <li><a href="https://florianwilhelm.info/tag/ai/">ai</a> <span class="count">2</span></li>
     <li><a href="https://florianwilhelm.info/tag/airbyte/">airbyte</a> <span class="count">1</span></li>
     <li><a href="https://florianwilhelm.info/tag/asynchronous/">asynchronous</a> <span class="count">1</span></li>
@@ -95,5 +115,10 @@
       <p class="site-footer__credit">Built with <a href="https://getpelican.com/">Pelican</a>. Set in IBM Plex Sans Condensed and Source Serif 4.</p>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll('.lang-switch a[data-lang]').forEach(function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem('lang', a.dataset.lang); } catch (e) {} });
+    });
+  </script>
 </body>
 </html>

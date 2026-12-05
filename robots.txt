@@ -1,1 +1,2 @@
-Sitemap: /sitemap.xml
+Sitemap: https://florianwilhelm.info/sitemap.xml
+Sitemap: https://florianwilhelm.info/agademie/sitemap.xml

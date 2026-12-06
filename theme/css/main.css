@@ -74,10 +74,11 @@ a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
 .site-header { border-bottom: 1px solid var(--rule); }
 .site-header__inner { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.1rem; }
 .brand { font: 700 1.3rem/1 var(--display); color: var(--ink); text-decoration: none; letter-spacing: .005em; }
-.brand:hover { color: var(--ink); }
+.brand { padding-block: .3rem; }
+.brand:hover, .brand[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--signal); }
 .site-nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
 .site-nav a { font: 500 1.05rem/1 var(--display); color: var(--graphite); text-decoration: none; padding-block: .3rem; }
-.site-nav a:hover, .site-nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--grid); }
+.site-nav a:hover, .site-nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--signal); }
 
 /* Hero: contour field as the single bold element */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); }

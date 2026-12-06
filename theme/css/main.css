@@ -164,9 +164,11 @@ a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5em 0; }
 .prose hr + h2, .prose hr + h3 { margin-top: 0; }
 .prose blockquote { margin-inline: 0; padding-left: 1.2em; border-left: 3px solid var(--grid); color: var(--graphite); font-style: italic; }
-.prose img { height: auto; display: block; margin-inline: auto; }
+.prose img { height: auto; display: block; margin-inline: 0; }
+/* figures sit flush left with the text; old align="center" markup in articles is overridden */
+.prose [align="center"] { text-align: left; }
 .prose figure { margin: 2em 0; }
-.prose figcaption { font: 500 .95rem/1.4 var(--display); color: var(--graphite); margin-top: .6em; text-align: center; }
+.prose figcaption { font: 500 .95rem/1.4 var(--display); color: var(--graphite); margin-top: .6em; text-align: left; max-width: var(--measure); }
 .prose iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; margin-block: 1.6em; }
 .prose code, .prose kbd { font: .86em/1 var(--mono); background: var(--code-bg); padding: .12em .32em; border-radius: 3px; }
 .prose pre, .prose .highlight { font-size: 1rem; }

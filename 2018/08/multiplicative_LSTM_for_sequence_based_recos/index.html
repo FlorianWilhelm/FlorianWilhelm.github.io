@@ -185,7 +185,7 @@ to core <a href="https://www.tensorflow.org/">TensorFlow</a> and <a href="https:
 <p>For our task, we gonna need&nbsp;an <code>mLSTM</code> module and luckily PyTorch&nbsp;provides <code>RNNBase</code>, a base class for custom RNNs.
 So all we have to do is to write a module that inherits&nbsp;from <code>RNNBase</code>, defines additional parameters and implements
 the mLSTM equations inside&nbsp;of <code>forward</code>: </p>
-<div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parameter</span>
@@ -229,8 +229,7 @@ the mLSTM equations inside&nbsp;of <code>forward</code>: </p>
             <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cx</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 
         <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">(</span><span class="n">steps</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-</pre></div>
-
+</code></pre></div>
 
 <p>The code is pretty much self-explanatory. We inherit&nbsp;from <code>RNNBase</code> and initialize the additional parameters we need for the calculation&nbsp;of <span class="math">\(m_t\)</span>
 in <code>__init__</code>.&nbsp;In <code>forward</code> we use those parameters to&nbsp;calculate <span class="math">\(m_t = (W_{im} x_t + b_{im}) \odot{} ( W_{hm} h_{t-1} + b_{hm})\)</span> with the help&nbsp;of <code>F.linear</code> and pass it to an&nbsp;ordinary <code>LSTMCell</code>. We collect the results for each timestep
@@ -273,83 +272,83 @@ The performance of the models is measured with the help of the <a href="https://
 <table>
 <thead>
 <tr>
-<th align="right">dataset</th>
-<th align="right">type</th>
-<th align="right">validation</th>
-<th align="right">test</th>
-<th align="right">learn_rate</th>
-<th align="right">batch_size</th>
-<th align="right">embedding_dim</th>
-<th align="right">l2</th>
-<th align="right">n_iter</th>
+<th style="text-align: right;">dataset</th>
+<th style="text-align: right;">type</th>
+<th style="text-align: right;">validation</th>
+<th style="text-align: right;">test</th>
+<th style="text-align: right;">learn_rate</th>
+<th style="text-align: right;">batch_size</th>
+<th style="text-align: right;">embedding_dim</th>
+<th style="text-align: right;">l2</th>
+<th style="text-align: right;">n_iter</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td align="right">Movielens 1m</td>
-<td align="right"><span class="caps">LSTM</span></td>
-<td align="right">0.1199</td>
-<td align="right">0.1317</td>
-<td align="right">1.93e-2</td>
-<td align="right">208</td>
-<td align="right">112</td>
-<td align="right">6.01e-06</td>
-<td align="right">50</td>
+<td style="text-align: right;">Movielens 1m</td>
+<td style="text-align: right;"><span class="caps">LSTM</span></td>
+<td style="text-align: right;">0.1199</td>
+<td style="text-align: right;">0.1317</td>
+<td style="text-align: right;">1.93e-2</td>
+<td style="text-align: right;">208</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">6.01e-06</td>
+<td style="text-align: right;">50</td>
 </tr>
 <tr>
-<td align="right">Movielens 1m</td>
-<td align="right">mLSTM</td>
-<td align="right">0.1275</td>
-<td align="right">0.1386</td>
-<td align="right">1.25e-2</td>
-<td align="right">240</td>
-<td align="right">120</td>
-<td align="right">5.90e-06</td>
-<td align="right">40</td>
+<td style="text-align: right;">Movielens 1m</td>
+<td style="text-align: right;">mLSTM</td>
+<td style="text-align: right;">0.1275</td>
+<td style="text-align: right;">0.1386</td>
+<td style="text-align: right;">1.25e-2</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">5.90e-06</td>
+<td style="text-align: right;">40</td>
 </tr>
 <tr>
-<td align="right">Movielens 10m</td>
-<td align="right"><span class="caps">LSTM</span></td>
-<td align="right">0.1090</td>
-<td align="right">0.1033</td>
-<td align="right">4.19e-3</td>
-<td align="right">224</td>
-<td align="right">120</td>
-<td align="right">2.43e-07</td>
-<td align="right">50</td>
+<td style="text-align: right;">Movielens 10m</td>
+<td style="text-align: right;"><span class="caps">LSTM</span></td>
+<td style="text-align: right;">0.1090</td>
+<td style="text-align: right;">0.1033</td>
+<td style="text-align: right;">4.19e-3</td>
+<td style="text-align: right;">224</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">2.43e-07</td>
+<td style="text-align: right;">50</td>
 </tr>
 <tr>
-<td align="right">Movielens 10m</td>
-<td align="right">mLSTM</td>
-<td align="right">0.1142</td>
-<td align="right">0.1115</td>
-<td align="right">4.50e-3</td>
-<td align="right">224</td>
-<td align="right">128</td>
-<td align="right">1.12e-06</td>
-<td align="right">45</td>
+<td style="text-align: right;">Movielens 10m</td>
+<td style="text-align: right;">mLSTM</td>
+<td style="text-align: right;">0.1142</td>
+<td style="text-align: right;">0.1115</td>
+<td style="text-align: right;">4.50e-3</td>
+<td style="text-align: right;">224</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">1.12e-06</td>
+<td style="text-align: right;">45</td>
 </tr>
 <tr>
-<td align="right">Amazon</td>
-<td align="right"><span class="caps">LSTM</span></td>
-<td align="right">0.2629</td>
-<td align="right">0.2642</td>
-<td align="right">2.85e-3</td>
-<td align="right">224</td>
-<td align="right">128</td>
-<td align="right">2.42e-11</td>
-<td align="right">50</td>
+<td style="text-align: right;">Amazon</td>
+<td style="text-align: right;"><span class="caps">LSTM</span></td>
+<td style="text-align: right;">0.2629</td>
+<td style="text-align: right;">0.2642</td>
+<td style="text-align: right;">2.85e-3</td>
+<td style="text-align: right;">224</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">2.42e-11</td>
+<td style="text-align: right;">50</td>
 </tr>
 <tr>
-<td align="right">Amazon</td>
-<td align="right">mLSTM</td>
-<td align="right">0.3061</td>
-<td align="right">0.3123</td>
-<td align="right">2.48e-3</td>
-<td align="right">144</td>
-<td align="right">120</td>
-<td align="right">4.53e-11</td>
-<td align="right">50</td>
+<td style="text-align: right;">Amazon</td>
+<td style="text-align: right;">mLSTM</td>
+<td style="text-align: right;">0.3061</td>
+<td style="text-align: right;">0.3123</td>
+<td style="text-align: right;">2.48e-3</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">120</td>
+<td style="text-align: right;">4.53e-11</td>
+<td style="text-align: right;">50</td>
 </tr>
 </tbody>
 </table>

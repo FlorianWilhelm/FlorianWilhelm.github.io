@@ -133,20 +133,17 @@ Hold your breath, there is no reason to&nbsp;be.</p>
 <h3>PyScaffold</h3>
 <p>Luckily there is one tool to rule them all, <a href="http://pyscaffold.org/">PyScaffold</a>, which provides a proper Python 
 package within a second. It is installed easily&nbsp;with</p>
-<div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>pyscaffold
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>pyscaffold
+</code></pre></div>
 
 <p>or </p>
-<div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>pyscaffold
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>pyscaffold
+</code></pre></div>
 
 <p>if you prefer <a href="https://conda.io/">conda</a> over <a href="https://pip.pypa.io/">pip</a>. Generating now a&nbsp;project <code>Scikit-AI</code> with a&nbsp;package <code>skai</code> is just 
 a matter of typing a single&nbsp;command:</p>
-<div class="highlight"><pre><span></span>putup<span class="w"> </span>Scikit-AI<span class="w"> </span>-p<span class="w"> </span>skai
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>putup<span class="w"> </span>Scikit-AI<span class="w"> </span>-p<span class="w"> </span>skai
+</code></pre></div>
 
 <p>This will create a git&nbsp;repository <code>Scikit-AI</code> including a fully&nbsp;configured <code>setup.py</code> that can be configured easily
 and in a descriptive way by&nbsp;modifying <code>setup.cfg</code>. The typical Python package structure is provided including
@@ -155,9 +152,8 @@ subfolder including the actual Python&nbsp;package <code>skai</code>. Also <a hr
 and other features can be activates optionally like support for <a href="https://travis-ci.org/">Travis</a>, <a href="https://gitlab.com/">Gitlab</a>, <a href="https://tox.readthedocs.io/">tox</a>, <a href="http://pre-commit.com/">pre-commit</a>
 and many&nbsp;more.</p>
 <p>An example of a more advanced usage of PyScaffold&nbsp;is</p>
-<div class="highlight"><pre><span></span>putup<span class="w"> </span>Scikit-AI<span class="w"> </span>-p<span class="w"> </span>skai<span class="w"> </span>--travis<span class="w"> </span>--tox<span class="w"> </span>-d<span class="w"> </span><span class="s2">"Scientific AI library with a twist"</span><span class="w"> </span>-u<span class="w"> </span><span class="s2">"http://sky.net/"</span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code>putup<span class="w"> </span>Scikit-AI<span class="w"> </span>-p<span class="w"> </span>skai<span class="w"> </span>--travis<span class="w"> </span>--tox<span class="w"> </span>-d<span class="w"> </span><span class="s2">"Scientific AI library with a twist"</span><span class="w"> </span>-u<span class="w"> </span><span class="s2">"http://sky.net/"</span>
+</code></pre></div>
 
 <p>where also example configuration files for Travis and tox will be created. The additionally provided short description
 with the&nbsp;flag <code>-d</code> is used where appropriate as is the url passed&nbsp;by <code>-u</code>. As usual with shell&nbsp;commands,

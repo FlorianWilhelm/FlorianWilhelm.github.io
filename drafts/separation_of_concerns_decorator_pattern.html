@@ -79,7 +79,7 @@
 Separation of Concerns führt zu loser Kopplung und hoher Kohäsion
 Python besser als R weil produktiver etc. mehr Fokus auf guten Code.
 aspect-oriented programming (<span class="caps">AOP</span>)&nbsp;https://de.wikipedia.org/wiki/Aspektorientierte_Programmierung</p>
-<div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pretty_timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="p">):</span>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">pretty_timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Converts timedelta in seconds to human-readable string</span>
 
 <span class="sd">    Caution: Taken from https://gist.github.com/thatalextaylor/7408395</span>
@@ -130,10 +130,9 @@ aspect-oriented programming (<span class="caps">AOP</span>)&nbsp;https://de.wiki
             <span class="k">return</span> <span class="n">resp</span>
         <span class="k">return</span> <span class="n">wrapper</span>
     <span class="k">return</span> <span class="n">wraps</span> 
-</pre></div>
+</code></pre></div>
 
-
-<div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">throttle</span><span class="p">(</span><span class="n">calls</span><span class="p">,</span> <span class="n">seconds</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">throttle</span><span class="p">(</span><span class="n">calls</span><span class="p">,</span> <span class="n">seconds</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Decorator for throttling a function to number of calls per seconds</span>
 
 <span class="sd">    Args:</span>
@@ -171,12 +170,11 @@ aspect-oriented programming (<span class="caps">AOP</span>)&nbsp;https://de.wiki
         <span class="k">return</span> <span class="n">wrapper</span>
 
     <span class="k">return</span> <span class="n">wraps</span>
-</pre></div>
-
+</code></pre></div>
 
 <p>def make_batches(iterable, size):
     &#8220;&#8221;&#8220;Iterate over batches of given size instead of single items in&nbsp;iterator</p>
-<div class="highlight"><pre><span></span>Args:
+<div class="highlight"><pre><span></span><code>Args:
     iterable: iterator or iterable structure
     size: size of batch, use -1 for no batch at all
 
@@ -194,7 +192,7 @@ else:
         except StopIteration:
             return
         yield itertools.chain((first_el,), chunk_it)
-</pre></div>
+</code></pre></div>
   </div>
   <footer class="article__footer">
     <section class="related" aria-labelledby="related-title">

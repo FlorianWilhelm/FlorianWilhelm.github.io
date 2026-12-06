@@ -152,9 +152,10 @@ a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
 
 .prose { max-width: 60rem; }
 .prose > * { max-width: var(--measure); }
-.prose > .highlight, .prose > pre, .prose > table, .prose > figure, .prose > iframe, .prose > div.MathJax_Display { max-width: 100%; }
-/* opt-in: a figure no wider than the running text */
-.prose > figure.fit-text { max-width: var(--measure); }
+/* Everything sits in the text column. Code blocks and tables start there and only grow,
+   up to the full content width, when a long line or a wide table needs the room. */
+.prose > .highlight { width: max-content; min-width: min(100%, var(--measure)); max-width: 100%; }
+.prose > table { max-width: 100%; }
 .prose > * + * { margin-top: 1.1em; }
 .prose p, .prose ul, .prose ol { margin-block: 0; }
 .prose > * + p, .prose > * + ul, .prose > * + ol { margin-top: 1.1em; }
@@ -173,10 +174,9 @@ a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
 .prose figcaption { font: 500 .95rem/1.4 var(--display); color: var(--graphite); margin-top: .6em; text-align: left; max-width: var(--measure); }
 .prose iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; margin-block: 1.6em; }
 .prose code, .prose kbd { font: .86em/1 var(--mono); background: var(--code-bg); padding: .12em .32em; border-radius: 3px; }
-.prose pre, .prose .highlight { font-size: 1rem; }
 .prose pre { font: .86rem/1.55 var(--mono); background: var(--code-bg); padding: 1rem 1.2rem; border-radius: 4px; overflow-x: auto; }
 .prose pre code { background: none; padding: 0; font-size: inherit; line-height: inherit; }
-.prose .highlight { margin-block: 1.4em; }
+.prose .highlight { margin-block: 1.4rem; }
 .prose table { border-collapse: collapse; width: max-content; max-width: 100%; font: 400 1rem/1.4 var(--display); font-variant-numeric: tabular-nums; display: block; overflow-x: auto; }
 /* pandas DataFrame tables (border="1"): light grid instead of the browser's frame, numbers right-aligned */
 .prose table[border] { border: 0; }

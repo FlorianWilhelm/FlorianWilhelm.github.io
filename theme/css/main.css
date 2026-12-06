@@ -122,7 +122,7 @@ a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
 .entry__kind { display: block; font: 600 .95rem/1.4 var(--display); color: var(--grid); }
 .entry__title { font: 600 clamp(1.35rem, 2.2vw, 1.6rem)/1.2 var(--display); margin: 0 0 .45rem; max-width: 40ch; }
 .entries--compact .entry { grid-template-columns: 8.5rem minmax(0, 1fr); align-items: baseline; }
-.entries--compact .entry__meta { display: flex; flex-wrap: wrap; column-gap: .8rem; padding-top: 0; }
+.entries--compact .entry__meta { padding-top: 0; }
 .entry__meta time, .entry__kind { white-space: nowrap; }
 .entries--compact .entry__title { font-size: 1.25rem; margin: 0; max-width: 60ch; }
 .entry__title a { color: var(--ink); text-decoration: none; }

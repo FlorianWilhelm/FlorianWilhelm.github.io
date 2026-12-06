@@ -153,6 +153,8 @@ a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
 .prose { max-width: 60rem; }
 .prose > * { max-width: var(--measure); }
 .prose > .highlight, .prose > pre, .prose > table, .prose > figure, .prose > iframe, .prose > div.MathJax_Display { max-width: 100%; }
+/* opt-in: a figure no wider than the running text */
+.prose > figure.fit-text { max-width: var(--measure); }
 .prose > * + * { margin-top: 1.1em; }
 .prose p, .prose ul, .prose ol { margin-block: 0; }
 .prose > * + p, .prose > * + ul, .prose > * + ol { margin-top: 1.1em; }

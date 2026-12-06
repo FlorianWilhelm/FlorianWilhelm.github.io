@@ -173,7 +173,12 @@ a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
 .prose pre { font: .86rem/1.55 var(--mono); background: var(--code-bg); padding: 1rem 1.2rem; border-radius: 4px; overflow-x: auto; }
 .prose pre code { background: none; padding: 0; font-size: inherit; line-height: inherit; }
 .prose .highlight { margin-block: 1.4em; }
-.prose table { border-collapse: collapse; width: 100%; font: 400 1rem/1.4 var(--display); font-variant-numeric: tabular-nums; display: block; overflow-x: auto; }
+.prose table { border-collapse: collapse; width: max-content; max-width: 100%; font: 400 1rem/1.4 var(--display); font-variant-numeric: tabular-nums; display: block; overflow-x: auto; }
+/* pandas DataFrame tables (border="1"): light grid instead of the browser's frame, numbers right-aligned */
+.prose table[border] { border: 0; }
+.prose table[border] th, .prose table[border] td { border: 1px solid var(--rule); }
+.prose table[border] thead tr:last-child th { border-bottom: 1.5px solid var(--ink); }
+.prose table.dataframe td { text-align: right; }
 .prose th, .prose td { padding: .5rem .8rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .prose th { font-weight: 600; border-bottom: 1.5px solid var(--ink); }
 .prose .MathJax_Display, .prose mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }

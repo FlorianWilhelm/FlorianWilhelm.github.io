@@ -5,105 +5,112 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://florianwilhelm.info/</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/archives.html</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/tags.html</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/de/index.html</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/de/archives.html</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/de/tags.html</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/404-not-found/</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/410-gone/</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/500-error/</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/about/</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/impressum/</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/privacy/</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/de/about/</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/de/impressum/</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/de/privacy/</loc>
-<lastmod>2026-12-06T11:18:47-00:00</lastmod>
+<lastmod>2026-12-06T11:43:33-00:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://florianwilhelm.info/2026/12/agademie/</loc>
+<lastmod>2026-12-06T09:00:00+01:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
@@ -123,6 +130,20 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 </url>
 
 <url>
+<loc>https://florianwilhelm.info/2026/06/ultimate_notion/</loc>
+<lastmod>2026-12-06T08:00:00+01:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://florianwilhelm.info/2025/08/pyomo_highs_euroscipy_2025/</loc>
+<lastmod>2025-08-21T08:00:00+02:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
 <loc>https://florianwilhelm.info/2025/05/gender_bias/</loc>
 <lastmod>2025-05-22T08:00:00+02:00</lastmod>
 <changefreq>monthly</changefreq>
@@ -131,7 +152,14 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://florianwilhelm.info/2025/04/evolution_of_goto/</loc>
-<lastmod>2025-04-23T08:00:00+02:00</lastmod>
+<lastmod>2026-12-06T09:30:00+01:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://florianwilhelm.info/2024/06/chatbots_fernuni_hagen_2024/</loc>
+<lastmod>2024-06-04T08:00:00+02:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
@@ -152,7 +180,7 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://florianwilhelm.info/2023/09/unlocking_the_power_of_integer_programming/</loc>
-<lastmod>2023-09-14T08:00:00+02:00</lastmod>
+<lastmod>2026-12-06T09:30:00+01:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
@@ -165,6 +193,13 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 </url>
 
 <url>
+<loc>https://florianwilhelm.info/2023/05/highlights_pyconde_pydata_2023_meetup/</loc>
+<lastmod>2023-05-23T08:00:00+02:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
 <loc>https://florianwilhelm.info/2023/03/pyconde_pydata_2023_conference_programme_with_pretalx_and_pytanis/</loc>
 <lastmod>2023-03-10T08:00:00+01:00</lastmod>
 <changefreq>monthly</changefreq>
@@ -172,8 +207,29 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 </url>
 
 <url>
+<loc>https://florianwilhelm.info/2022/11/podcast_init_pyscaffold/</loc>
+<lastmod>2022-11-07T08:00:00+01:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
 <loc>https://florianwilhelm.info/2022/10/forget_about_ai_and_do_mathematical_modelling_instead/</loc>
-<lastmod>2022-10-16T08:00:00+02:00</lastmod>
+<lastmod>2026-12-06T09:30:00+01:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://florianwilhelm.info/2022/05/interpretable_cf_extended_lda_flairs_2022/</loc>
+<lastmod>2022-05-16T08:00:00+02:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://florianwilhelm.info/2022/03/digital_future_podcast_ml_vs_mathematical_modelling/</loc>
+<lastmod>2022-03-25T08:00:00+01:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
@@ -186,8 +242,15 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 </url>
 
 <url>
+<loc>https://florianwilhelm.info/2021/11/industrial_ai_podcast_mathematical_modelling/</loc>
+<lastmod>2021-11-18T08:00:00+01:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
 <loc>https://florianwilhelm.info/2021/09/mf_for_collaborative_filtering_is_just_solving_an_adjoint_lda_model/</loc>
-<lastmod>2021-09-24T17:00:00+02:00</lastmod>
+<lastmod>2026-12-06T09:30:00+01:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
@@ -207,6 +270,13 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 </url>
 
 <url>
+<loc>https://florianwilhelm.info/2021/06/service_meister_krohne_2021/</loc>
+<lastmod>2021-06-17T08:00:00+02:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
 <loc>https://florianwilhelm.info/2021/05/polars_pandas_comparison_notebook/</loc>
 <lastmod>2021-05-24T08:00:00+02:00</lastmod>
 <changefreq>monthly</changefreq>
@@ -214,8 +284,15 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 </url>
 
 <url>
+<loc>https://florianwilhelm.info/2021/04/interactive_data_science_spark_closer_2021/</loc>
+<lastmod>2021-04-30T08:00:00+02:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
 <loc>https://florianwilhelm.info/2020/10/bayesian_hierarchical_modelling_at_scale/</loc>
-<lastmod>2020-10-01T08:00:00+02:00</lastmod>
+<lastmod>2026-12-06T09:30:00+01:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
@@ -229,7 +306,7 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://florianwilhelm.info/2019/10/uncertainty_quantification_in_ai/</loc>
-<lastmod>2019-12-20T18:00:00+01:00</lastmod>
+<lastmod>2026-12-06T09:30:00+01:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
@@ -244,6 +321,13 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://florianwilhelm.info/2019/01/querying_nosql_with_deep_learning_to_answer_natural_language_questions/</loc>
 <lastmod>2019-01-29T11:30:00+01:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://florianwilhelm.info/2018/11/configupdater/</loc>
+<lastmod>2026-12-06T08:30:00+01:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
@@ -271,7 +355,7 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://florianwilhelm.info/2018/07/bridging_the_gap_from_ds_to_prod/</loc>
-<lastmod>2018-07-25T18:00:00+02:00</lastmod>
+<lastmod>2026-12-06T09:30:00+01:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
@@ -286,6 +370,13 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://florianwilhelm.info/2018/03/isolated_environments_with_pyspark/</loc>
 <lastmod>2018-03-08T15:10:00+01:00</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://florianwilhelm.info/2018/03/deep_learning_recos_mobilede_2018/</loc>
+<lastmod>2018-03-01T08:00:00+01:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
@@ -403,64 +494,71 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 </url>
 
 <url>
-<loc>https://florianwilhelm.info/tag/python/</loc>
-<lastmod>2026-10-22T08:00:00+00:09</lastmod>
+<loc>https://florianwilhelm.info/tag/ai/</loc>
+<lastmod>2026-12-06T09:30:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/tag/programming/</loc>
-<lastmod>2026-10-22T08:00:00+00:09</lastmod>
-<changefreq>daily</changefreq>
-<priority>0.5</priority>
-</url>
-
-<url>
-<loc>https://florianwilhelm.info/tag/talk/</loc>
-<lastmod>2026-10-22T08:00:00+00:09</lastmod>
-<changefreq>daily</changefreq>
-<priority>0.5</priority>
-</url>
-
-<url>
-<loc>https://florianwilhelm.info/tag/ai/</loc>
-<lastmod>2026-10-05T08:00:00+00:09</lastmod>
+<lastmod>2026-12-06T09:30:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/tag/project/</loc>
-<lastmod>2026-10-05T08:00:00+00:09</lastmod>
+<lastmod>2026-12-06T09:00:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
-<loc>https://florianwilhelm.info/tag/data-science/</loc>
-<lastmod>2025-05-22T08:00:00+00:09</lastmod>
+<loc>https://florianwilhelm.info/tag/python/</loc>
+<lastmod>2026-12-06T09:30:00+00:09</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://florianwilhelm.info/tag/talk/</loc>
+<lastmod>2026-12-06T09:30:00+00:09</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://florianwilhelm.info/tag/article/</loc>
+<lastmod>2026-12-06T09:30:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/tag/mathematics/</loc>
-<lastmod>2025-05-22T08:00:00+00:09</lastmod>
+<lastmod>2026-12-06T09:30:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/tag/optimization/</loc>
-<lastmod>2025-05-22T08:00:00+00:09</lastmod>
+<lastmod>2026-12-06T09:30:00+00:09</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://florianwilhelm.info/tag/data-science/</loc>
+<lastmod>2026-12-06T09:30:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/tag/machine-learning/</loc>
-<lastmod>2024-09-25T08:00:00+00:09</lastmod>
+<lastmod>2026-12-06T09:30:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
@@ -474,7 +572,7 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://florianwilhelm.info/tag/tooling/</loc>
-<lastmod>2024-09-25T08:00:00+00:09</lastmod>
+<lastmod>2026-12-06T08:30:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
@@ -487,29 +585,43 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 </url>
 
 <url>
-<loc>https://florianwilhelm.info/tag/production/</loc>
-<lastmod>2022-01-27T10:00:00+00:09</lastmod>
+<loc>https://florianwilhelm.info/tag/podcast/</loc>
+<lastmod>2022-11-07T08:00:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/tag/recommender-systems/</loc>
-<lastmod>2021-09-24T17:00:00+00:09</lastmod>
+<lastmod>2026-12-06T09:30:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
-<loc>https://florianwilhelm.info/tag/statistics/</loc>
-<lastmod>2020-10-01T08:00:00+00:09</lastmod>
+<loc>https://florianwilhelm.info/tag/production/</loc>
+<lastmod>2026-12-06T09:30:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/tag/spark/</loc>
-<lastmod>2019-04-19T12:30:00+00:09</lastmod>
+<lastmod>2021-04-30T08:00:00+00:09</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://florianwilhelm.info/tag/jupyter/</loc>
+<lastmod>2021-04-30T08:00:00+00:09</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://florianwilhelm.info/tag/statistics/</loc>
+<lastmod>2026-12-06T09:30:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
@@ -522,22 +634,8 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 </url>
 
 <url>
-<loc>https://florianwilhelm.info/tag/jupyter/</loc>
-<lastmod>2018-11-08T14:00:00+00:09</lastmod>
-<changefreq>daily</changefreq>
-<priority>0.5</priority>
-</url>
-
-<url>
 <loc>https://florianwilhelm.info/tag/scikit-learn/</loc>
 <lastmod>2017-06-17T18:00:00+00:09</lastmod>
-<changefreq>daily</changefreq>
-<priority>0.5</priority>
-</url>
-
-<url>
-<loc>https://florianwilhelm.info/tag/podcast/</loc>
-<lastmod>2016-01-10T19:30:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>

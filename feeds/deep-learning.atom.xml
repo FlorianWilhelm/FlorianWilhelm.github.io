@@ -354,4 +354,21 @@ know if you liked this post and comment&amp;nbsp;below.&lt;/p&gt;
     (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
     (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
 }
-&lt;/script&gt;</content><category term="post"/><category term="python"/><category term="data science"/><category term="deep learning"/><category term="recommender systems"/></entry></feed>
+&lt;/script&gt;</content><category term="post"/><category term="python"/><category term="data science"/><category term="deep learning"/><category term="recommender systems"/><category term="article"/></entry><entry><title>Deep Learning-based Recommendations for Germany’s Biggest Online Vehicle Marketplace</title><link href="https://florianwilhelm.info/2018/03/deep_learning_recos_mobilede_2018/" rel="alternate"/><published>2018-03-01T08:00:00+01:00</published><updated>2018-03-01T08:00:00+01:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2018-03-01:/2018/03/deep_learning_recos_mobilede_2018/</id><summary type="html">&lt;p&gt;How mobile.de moved from collaborative filtering and content-based recommendations to a deep learning recommender that ranks vehicles by how likely a user is to consider them&amp;nbsp;next.&lt;/p&gt;</summary><content type="html">&lt;p&gt;Recommendations help the users of &lt;a href="https://www.mobile.de/"&gt;mobile.de&lt;/a&gt;, Germany&amp;#8217;s biggest online vehicle marketplace, to find the car that
+fits their life. Together with Arnab Dutta from mobile.de, I presented how we use deep learning for these
+recommendations at the Bigdata.&lt;span class="caps"&gt;AI&lt;/span&gt; Summit in Hanau. A few days later, I gave the talk again at the Data Science Meetup
+in Düsseldorf. The work behind it was done together with my inovex colleague Marcel&amp;nbsp;Kurovski.&lt;/p&gt;
+&lt;p&gt;Recommendations show up at several places along the conversion funnel of mobile.de: on the home page as an
+alternative entry point, on the page of a vehicle to present alternatives, and on the wishlist. The talk starts with
+the traditional approaches. Collaborative filtering relies on the collective behaviour of users, but suffers from the
+cold-start problem for new listings and from sparse interaction data. Content-based filtering works even without
+other users, but struggles with new users and tends to recommend more of the same. A hybrid recommender combines&amp;nbsp;both.&lt;/p&gt;
+&lt;p&gt;Deep learning promises to capture nonlinear relations in a holistic approach with less feature engineering. Our deep
+recommender combines the user&amp;#8217;s car preferences, the attributes of the vehicles and the interactions of other
+users, and answers the question: &lt;em&gt;Which car would the user most likely consider next?&lt;/em&gt; User and item embeddings
+feed a ranking network, while an approximate nearest neighbour index with Annoy generates the candidates. Compared
+to collaborative filtering and the traditional hybrid recommender, the deep recommender improved the mean average
+precision&amp;nbsp;considerably.&lt;/p&gt;
+&lt;p&gt;The slides of both talks are available on SlideShare, from the &lt;a href="https://www.slideshare.net/slideshow/deep-learningbased-recommendations-for-germanys-biggest-online-vehicle-marketplace/89358074"&gt;Bigdata.&lt;span class="caps"&gt;AI&lt;/span&gt; Summit&lt;/a&gt; and the
+&lt;a href="https://www.slideshare.net/slideshow/deep-learningbased-recommendations-for-germanys-biggest-online-vehicle-marketplace-90541406/90541406"&gt;Data Science Meetup Düsseldorf&lt;/a&gt;. More on recommendations at mobile.de can be found in my talk
+&lt;a href="https://florianwilhelm.info/2017/07/which_car_fits_my_life/"&gt;Which car fits my life?&lt;/a&gt; and in the post about &lt;a href="https://florianwilhelm.info/2018/08/multiplicative_LSTM_for_sequence_based_recos/"&gt;multiplicative LSTMs for sequence-based recommenders&lt;/a&gt;.&lt;/p&gt;</content><category term="post"/><category term="data science"/><category term="deep learning"/><category term="recommender systems"/><category term="talk"/></entry></feed>

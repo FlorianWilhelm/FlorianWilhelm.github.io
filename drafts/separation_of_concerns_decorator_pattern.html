@@ -4,13 +4,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Separation of Concerns and the Decorator Pattern | Florian Wilhelm</title>
   <meta name="author" content="Florian Wilhelm">
-<meta name="keywords" content="python,programming"><meta name="description" content="Data scientists are the proclaimed unicorns of the 21st century because of the many skills an ideal, and thus rare, representative of its genus should have. A data scientist should excel in mathematics and statistics, tell the most beautiful stories about data, is at the same time a profound domain …"><link rel="canonical" href="https://florianwilhelm.info/drafts/separation_of_concerns_decorator_pattern.html">  <meta property="og:site_name" content="Florian Wilhelm">
+<meta name="keywords" content="python,programming,article"><meta name="description" content="Data scientists are the proclaimed unicorns of the 21st century because of the many skills an ideal, and thus rare, representative of its genus should have. A data scientist should excel in mathematics and statistics, tell the most beautiful stories about data, is at the same time a profound domain …"><link rel="canonical" href="https://florianwilhelm.info/drafts/separation_of_concerns_decorator_pattern.html">  <meta property="og:site_name" content="Florian Wilhelm">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Separation of Concerns and the Decorator Pattern">
   <meta property="og:url" content="https://florianwilhelm.info/drafts/separation_of_concerns_decorator_pattern.html">
   <meta property="og:description" content="Data scientists are the proclaimed unicorns of the 21st century because of the many skills an ideal, and thus rare, representative of its genus should have. A data scientist should excel in mathematics and statistics, tell the most beautiful stories about data, is at the same time a profound domain …">
   <meta property="article:published_time" content="2017-04-15">
-<meta property="article:tag" content="python"><meta property="article:tag" content="programming">  <meta property="article:author" content="Florian Wilhelm">
+<meta property="article:tag" content="python"><meta property="article:tag" content="programming"><meta property="article:tag" content="article">  <meta property="article:author" content="Florian Wilhelm">
 <meta property="og:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@FlorianWilhelm"><meta name="twitter:creator" content="@FlorianWilhelm"><meta name="twitter:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f4f6f6" media="(prefers-color-scheme: light)">
@@ -20,8 +20,8 @@
   <link rel="apple-touch-icon" href="https://florianwilhelm.info/theme/apple-touch-icon.png">
   <link rel="preload" href="https://florianwilhelm.info/theme/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://florianwilhelm.info/theme/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=a9e1dded61">
-  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=a9e1dded61">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=a800b75143">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=a800b75143">
 <link href="https://florianwilhelm.info/feed.xml" type="application/rss+xml" rel="alternate" title="Florian Wilhelm">  <script data-goatcounter="https://florianwilhelm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
   /* Articles are English; only the closing note follows the reader's language. */
@@ -70,7 +70,7 @@
   <header class="article__header">
     <p class="article__meta">
       <time datetime="2017-04-15T18:00:00+02:00">April 15, 2017</time>
-    </p>
+<a class="entry__kind" href="https://florianwilhelm.info/tag/article/">Article</a>    </p>
     <h1 class="article__title">Separation of Concerns and the Decorator&nbsp;Pattern</h1>
 <ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/python/">python</a></li><li><a href="https://florianwilhelm.info/tag/programming/">programming</a></li></ul>  </header>
   <div class="prose">
@@ -197,7 +197,7 @@ else:
   <footer class="article__footer">
     <section class="related" aria-labelledby="related-title">
       <h2 id="related-title">Related articles</h2>
-      <ul><li><a href="https://florianwilhelm.info/2026/10/sentinel_values/">Much Ado About None: Sentinel Values in&nbsp;Python</a></li><li><a href="https://florianwilhelm.info/2025/04/evolution_of_goto/">Why Exceptions Are Just Sophisticated Gotos - and How to Move&nbsp;Beyond</a></li><li><a href="https://florianwilhelm.info/2024/04/streamlining_python_development/">Streamlining Python Development: A Guide to a Modern Project&nbsp;Setup</a></li><li><a href="https://florianwilhelm.info/2021/05/polars_pandas_comparison_notebook/">A Practical Comparison of Polars and&nbsp;Pandas</a></li><li><a href="https://florianwilhelm.info/2017/07/declarative_thinking_and_programming/">Declarative Thinking and&nbsp;Programming</a></li></ul>
+      <ul><li><a href="https://florianwilhelm.info/2021/05/polars_pandas_comparison_notebook/">A Practical Comparison of Polars and&nbsp;Pandas</a></li><li><a href="https://florianwilhelm.info/2017/07/declarative_thinking_and_programming/">Declarative Thinking and&nbsp;Programming</a></li><li><a href="https://florianwilhelm.info/2026/10/sentinel_values/">Much Ado About None: Sentinel Values in&nbsp;Python</a></li><li><a href="https://florianwilhelm.info/2026/06/ultimate_notion/">Ultimate Notion: A Pythonic Client for the Notion <span class="caps">API</span></a></li><li><a href="https://florianwilhelm.info/2025/04/evolution_of_goto/">Why Exceptions Are Just Sophisticated Gotos - and How to Move&nbsp;Beyond</a></li></ul>
     </section>
     <p class="discuss">
       <span data-lang="en">Questions or thoughts? <a href="https://linkedin.com/in/florianwilhelm">Write me on LinkedIn.</a></span>

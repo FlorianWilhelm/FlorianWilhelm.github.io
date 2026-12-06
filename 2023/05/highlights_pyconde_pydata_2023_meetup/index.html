@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Highlights and Trends of the PyConDE & PyData Berlin 2023 | Florian Wilhelm</title>
+  <meta name="author" content="Florian Wilhelm">
+<meta name="keywords" content="python,data science,talk"><meta name="description" content="My personal highlights and the main trends of the PyConDE &amp; PyData Berlin 2023, from Pandas 2.0 and Polars to packaging tools, Rust and large language models."><link rel="canonical" href="https://florianwilhelm.info/2023/05/highlights_pyconde_pydata_2023_meetup/">  <meta property="og:site_name" content="Florian Wilhelm">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Highlights and Trends of the PyConDE &amp; PyData Berlin 2023">
+  <meta property="og:url" content="https://florianwilhelm.info/2023/05/highlights_pyconde_pydata_2023_meetup/">
+  <meta property="og:description" content="My personal highlights and the main trends of the PyConDE &amp; PyData Berlin 2023, from Pandas 2.0 and Polars to packaging tools, Rust and large language models.">
+  <meta property="article:published_time" content="2023-05-23">
+<meta property="article:tag" content="python"><meta property="article:tag" content="data science"><meta property="article:tag" content="talk">  <meta property="article:author" content="Florian Wilhelm">
+<meta property="og:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FlorianWilhelm"><meta name="twitter:creator" content="@FlorianWilhelm"><meta name="twitter:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10171e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="https://florianwilhelm.info/favicon.ico" sizes="48x48">
+  <link rel="icon" href="https://florianwilhelm.info/theme/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="https://florianwilhelm.info/theme/apple-touch-icon.png">
+  <link rel="preload" href="https://florianwilhelm.info/theme/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://florianwilhelm.info/theme/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=a800b75143">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=a800b75143">
+<link href="https://florianwilhelm.info/feed.xml" type="application/rss+xml" rel="alternate" title="Florian Wilhelm">  <script data-goatcounter="https://florianwilhelm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+  /* Articles are English; only the closing note follows the reader's language. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var pref = 'en';
+    try {
+      pref = localStorage.getItem('lang') ||
+        (((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en');
+    } catch (e) {}
+    document.querySelectorAll('.discuss [data-lang]').forEach(function (el) { el.hidden = el.dataset.lang !== pref; });
+  });
+  /* Embedded third-party content loads only after a click. */
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.embed__load');
+    if (!btn) return;
+    var box = btn.closest('.embed');
+    var frame = document.createElement('iframe');
+    frame.src = box.dataset.embedSrc;
+    frame.title = box.dataset.embedTitle;
+    frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+    box.classList.add('embed--loaded');
+    frame.focus();
+  });
+</script>
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="https://florianwilhelm.info/">Florian Wilhelm</a>
+      <div class="site-header__tools">
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="https://florianwilhelm.info/archives.html">Articles</a></li>
+          <li><a href="https://florianwilhelm.info/about/">About me</a></li>
+        </ul>
+      </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+<article class="wrap article">
+  <header class="article__header">
+    <p class="article__meta">
+      <time datetime="2023-05-23T08:00:00+02:00">May 23, 2023</time>
+<a class="entry__kind" href="https://florianwilhelm.info/tag/talk/">Talk</a>    </p>
+    <h1 class="article__title">Highlights and Trends of the PyConDE <span class="amp">&amp;</span> PyData Berlin&nbsp;2023</h1>
+<ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/python/">python</a></li><li><a href="https://florianwilhelm.info/tag/data-science/">data science</a></li></ul>  </header>
+  <div class="prose">
+    <p>A few weeks after the <a href="https://florianwilhelm.info/2023/03/pyconde_pydata_2023_conference_programme_with_pretalx_and_pytanis/">PyConDE <span class="amp">&amp;</span> PyData Berlin 2023</a>, I summarized the highlights and trends of the
+conference at the <a href="https://www.meetup.com/inovex-meetup-berlin/events/293319902/">inovex Meetup Berlin</a> in the Beta House. The talk is for everyone who could not attend,
+or who did attend but could not see all the talks running in&nbsp;parallel.</p>
+<p>After some facts about the conference, which had 427 proposals, a 27% acceptance rate, about 1,300 attendees on site
+and more than 100 speakers from about 20 countries, I went through the topics that stood out to&nbsp;me:</p>
+<ul>
+<li><strong>Pandas 2.0 and beyond</strong>: Joris Van den Bossche and Patrick Hoefler presented the new release with indexes for all
+  numerical NumPy dtypes, non-nanosecond datetime resolutions, consistent datetime parsing and, still experimental,
+  Copy-on-Write and Arrow-backed&nbsp;DataFrames.</li>
+<li><strong>Pandas <span class="amp">&amp;</span> Polars</strong>: Two great talks on Polars, which is not only much faster but also scales to all your cores,
+  supports lazy evaluation and streaming and comes with a very expressive&nbsp;syntax.</li>
+<li><strong>Packaging</strong>: My colleague Anna-Lena Popkes gave an unbiased evaluation of the many tools for environment
+  management and&nbsp;packaging.</li>
+<li><strong>Bias in data products</strong>: how to prevent, detect and mitigate biases, and how to integrate this into <span class="caps">CRISP</span>-<span class="caps">DM</span>.</li>
+<li><strong>Rust ❤ Python</strong>: several talks on using Rust in data projects, as libraries like Polars use Rust for fast&nbsp;implementations.</li>
+<li><strong><span class="caps">NLP</span> <span class="amp">&amp;</span> chatbots</strong>: large language models such as <span class="caps">GPT</span>-3 were suddenly a big&nbsp;thing.</li>
+<li><strong>Software engineering</strong>: talks on clean code, mutation testing and design patterns for data science, and
+  getting things into&nbsp;production.</li>
+</ul>
+<p>The <a href="https://www.inovex.de/wp-content/uploads/Highlights_and_Trends_PyCon_Pydata_2023_Florian_Wilhelm_Meetup_Berlin_23.05.2023.pdf">slides</a> are available from inovex. The recordings of the conference talks are on
+<a href="https://vimeo.com/user171811262">Vimeo</a>. If you want to know how the programme of the conference came together, read
+<a href="https://florianwilhelm.info/2023/03/pyconde_pydata_2023_conference_programme_with_pretalx_and_pytanis/">The Programme of the PyConDE / PyData 2023 in Berlin</a>.</p>
+  </div>
+  <footer class="article__footer">
+    <nav class="neighbors" aria-label="More articles">
+<a class="neighbors__older" href="https://florianwilhelm.info/2023/03/pyconde_pydata_2023_conference_programme_with_pretalx_and_pytanis/"><span class="neighbors__label">Older</span>The Programme of the PyConDE / PyData 2023 in&nbsp;Berlin</a><a class="neighbors__newer" href="https://florianwilhelm.info/2023/06/waldstack/"><span class="neighbors__label">Newer</span><span class="caps">WALD</span>: A Modern <span class="amp">&amp;</span> Sustainable Analytics&nbsp;Stack</a>    </nav>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">Related articles</h2>
+      <ul><li><a href="https://florianwilhelm.info/2020/05/honey_i_shrunk_the_target_variable/">Honey, I shrunk the target&nbsp;variable</a></li><li><a href="https://florianwilhelm.info/2019/10/uncertainty_quantification_in_ai/">Are you sure about that?! Uncertainty Quantification in <span class="caps">AI</span></a></li><li><a href="https://florianwilhelm.info/2018/07/bridging_the_gap_from_ds_to_prod/">Bridging the Gap: from Data Science to&nbsp;Production</a></li><li><a href="https://florianwilhelm.info/2018/07/how_mobilede_brings_ds_to_prod_for_a_personalized_web_experience/">How mobile.de brings Data Science to Production for a Personalized Web&nbsp;Experience</a></li><li><a href="https://florianwilhelm.info/2016/02/introduction_to_the_python_data_science_stack/">Introduction to the Python Data Science&nbsp;Stack</a></li></ul>
+    </section>
+    <p class="discuss">
+      <span data-lang="en">Questions or thoughts? <a href="https://linkedin.com/in/florianwilhelm">Write me on LinkedIn.</a></span>
+      <span data-lang="de" lang="de" hidden>Fragen oder Gedanken? <a href="https://linkedin.com/in/florianwilhelm">Schreiben Sie mir auf LinkedIn.</a></span>
+    </p>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__name">&copy; 2026 Florian Wilhelm</p>
+      <ul class="site-footer__links">
+<li><a href="https://linkedin.com/in/florianwilhelm" rel="me">LinkedIn</a></li><li><a href="https://github.com/FlorianWilhelm" rel="me">GitHub</a></li><li><a href="https://florianwilhelm.info/feed.xml" type="application/rss+xml">RSS feed</a></li><li><a href="https://florianwilhelm.info/impressum/">Legal notice</a></li><li><a href="https://florianwilhelm.info/privacy/">Privacy</a></li>      </ul>
+      <p class="site-footer__credit">Built with <a href="https://getpelican.com/">Pelican</a>. Set in IBM Plex Sans Condensed and Source Serif 4.</p>
+    </div>
+  </footer>
+</body>
+</html>

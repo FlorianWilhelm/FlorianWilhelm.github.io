@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solving Hard Optimization Problems with Pyomo and HiGHS | Florian Wilhelm</title>
+  <meta name="author" content="Florian Wilhelm">
+<meta name="keywords" content="python,mathematics,optimization,talk"><meta name="description" content="A practical introduction to mixed-integer programming in Python with the modelling language Pyomo and the open-source solver HiGHS, using conference scheduling as an example."><link rel="canonical" href="https://florianwilhelm.info/2025/08/pyomo_highs_euroscipy_2025/">  <meta property="og:site_name" content="Florian Wilhelm">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Solving Hard Optimization Problems with Pyomo and HiGHS">
+  <meta property="og:url" content="https://florianwilhelm.info/2025/08/pyomo_highs_euroscipy_2025/">
+  <meta property="og:description" content="A practical introduction to mixed-integer programming in Python with the modelling language Pyomo and the open-source solver HiGHS, using conference scheduling as an example.">
+  <meta property="article:published_time" content="2025-08-21">
+<meta property="article:tag" content="python"><meta property="article:tag" content="mathematics"><meta property="article:tag" content="optimization"><meta property="article:tag" content="talk">  <meta property="article:author" content="Florian Wilhelm">
+<meta property="og:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FlorianWilhelm"><meta name="twitter:creator" content="@FlorianWilhelm"><meta name="twitter:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10171e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="https://florianwilhelm.info/favicon.ico" sizes="48x48">
+  <link rel="icon" href="https://florianwilhelm.info/theme/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="https://florianwilhelm.info/theme/apple-touch-icon.png">
+  <link rel="preload" href="https://florianwilhelm.info/theme/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://florianwilhelm.info/theme/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=a800b75143">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=a800b75143">
+<link href="https://florianwilhelm.info/feed.xml" type="application/rss+xml" rel="alternate" title="Florian Wilhelm">  <script data-goatcounter="https://florianwilhelm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+  /* Articles are English; only the closing note follows the reader's language. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var pref = 'en';
+    try {
+      pref = localStorage.getItem('lang') ||
+        (((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en');
+    } catch (e) {}
+    document.querySelectorAll('.discuss [data-lang]').forEach(function (el) { el.hidden = el.dataset.lang !== pref; });
+  });
+  /* Embedded third-party content loads only after a click. */
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.embed__load');
+    if (!btn) return;
+    var box = btn.closest('.embed');
+    var frame = document.createElement('iframe');
+    frame.src = box.dataset.embedSrc;
+    frame.title = box.dataset.embedTitle;
+    frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+    box.classList.add('embed--loaded');
+    frame.focus();
+  });
+</script>
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="https://florianwilhelm.info/">Florian Wilhelm</a>
+      <div class="site-header__tools">
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="https://florianwilhelm.info/archives.html">Articles</a></li>
+          <li><a href="https://florianwilhelm.info/about/">About me</a></li>
+        </ul>
+      </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+<article class="wrap article">
+  <header class="article__header">
+    <p class="article__meta">
+      <time datetime="2025-08-21T08:00:00+02:00">August 21, 2025</time>
+<a class="entry__kind" href="https://florianwilhelm.info/tag/talk/">Talk</a>    </p>
+    <h1 class="article__title">Solving Hard Optimization Problems with Pyomo and&nbsp;HiGHS</h1>
+<ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/python/">python</a></li><li><a href="https://florianwilhelm.info/tag/mathematics/">mathematics</a></li><li><a href="https://florianwilhelm.info/tag/optimization/">optimization</a></li></ul>  </header>
+  <div class="prose">
+    <p>At <a href="https://euroscipy.org/2025/">EuroSciPy 2025</a> in Kraków, I gave a <a href="https://pretalx.com/euroscipy-2025/talk/ZRA3GV/">practical introduction</a> to solving hard optimization problems
+in Python with the modelling language <a href="https://www.pyomo.org/">Pyomo</a> and the open-source solver <a href="https://highs.dev/">HiGHS</a>.</p>
+<p>Mixed-integer programming (<span class="caps">MIP</span>) is a fundamental technique for real-world optimization problems in logistics,
+scheduling and resource allocation, like assignment, transportation, shortest path or maximum flow problems.
+While a linear program can be solved efficiently, requiring some variables to be integers makes the problem <span class="caps">NP</span>-hard:
+the number of possible solutions explodes, and brute-force search is out of the question. The talk explains how
+solvers still find optimal solutions, by solving the linear relaxation of the problem and then adding cutting planes
+or splitting it into subproblems with branch and bound, which are usually combined as branch and&nbsp;cut.</p>
+<p>As a practical example, I used the scheduling of the <a href="https://florianwilhelm.info/2023/03/pyconde_pydata_2023_conference_programme_with_pretalx_and_pytanis/">PyConDE <span class="amp">&amp;</span> PyData</a> conference. Each talk must be assigned
+exactly once, each room and time slot can hold at most one talk, the length of a slot must match the length of the
+talk, and two-part tutorials need consecutive slots. On top of these constraints, the objective considers, in order
+of precedence, the preferred days and times of some speakers like keynotes, room capacities that reflect the
+popularity of a talk, avoiding parallel talks that attract the same audience, and sessions that stick to the same
+main track and sub&nbsp;track.</p>
+<p>In Python, this splits into two parts: a framework like Pyomo or PuLP to formulate the problem, and a solver like
+HiGHS, <span class="caps">CBC</span> or <span class="caps">IPOPT</span> to solve the canonical problem. I walked through the index sets, parameters, variables,
+constraints and the objective of the Pyomo model. The full source code is available as a <a href="https://github.com/PioneersHub/pytanis/blob/main/notebooks/pyconde-pydata-darmstadt-2025/40_scheduling_v1.ipynb">notebook</a> in
+<a href="https://github.com/PioneersHub/pytanis">Pytanis</a>, our tool for running conferences with&nbsp;Pretalx.</p>
+<p>Check out the <a href="https://florianwilhelm.info/documents/euro_scipy_talk_2025.pdf">slides</a> of my talk. If you are new to integer programming, my earlier talk
+<a href="https://florianwilhelm.info/2023/09/unlocking_the_power_of_integer_programming/">Unlocking the Power of Integer Programming</a> is a more gentle introduction to the same use&nbsp;case.</p>
+  </div>
+  <footer class="article__footer">
+    <nav class="neighbors" aria-label="More articles">
+<a class="neighbors__older" href="https://florianwilhelm.info/2025/05/gender_bias/"><span class="neighbors__label">Older</span>Modeling and Mitigating Gender Bias in Matching Problems: A Simulation-Based Approach with Quota&nbsp;Constraints</a><a class="neighbors__newer" href="https://florianwilhelm.info/2026/06/ultimate_notion/"><span class="neighbors__label">Newer</span>Ultimate Notion: A Pythonic Client for the Notion <span class="caps">API</span></a>    </nav>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">Related articles</h2>
+      <ul><li><a href="https://florianwilhelm.info/2023/09/unlocking_the_power_of_integer_programming/">Unlocking the Power of Integer Programming: A Beginner’s Guide to Conference&nbsp;Scheduling</a></li><li><a href="https://florianwilhelm.info/2020/05/honey_i_shrunk_the_target_variable/">Honey, I shrunk the target&nbsp;variable</a></li><li><a href="https://florianwilhelm.info/2025/05/gender_bias/">Modeling and Mitigating Gender Bias in Matching Problems: A Simulation-Based Approach with Quota&nbsp;Constraints</a></li><li><a href="https://florianwilhelm.info/2026/10/sentinel_values/">Much Ado About None: Sentinel Values in&nbsp;Python</a></li><li><a href="https://florianwilhelm.info/2025/04/evolution_of_goto/">Why Exceptions Are Just Sophisticated Gotos - and How to Move&nbsp;Beyond</a></li></ul>
+    </section>
+    <p class="discuss">
+      <span data-lang="en">Questions or thoughts? <a href="https://linkedin.com/in/florianwilhelm">Write me on LinkedIn.</a></span>
+      <span data-lang="de" lang="de" hidden>Fragen oder Gedanken? <a href="https://linkedin.com/in/florianwilhelm">Schreiben Sie mir auf LinkedIn.</a></span>
+    </p>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__name">&copy; 2026 Florian Wilhelm</p>
+      <ul class="site-footer__links">
+<li><a href="https://linkedin.com/in/florianwilhelm" rel="me">LinkedIn</a></li><li><a href="https://github.com/FlorianWilhelm" rel="me">GitHub</a></li><li><a href="https://florianwilhelm.info/feed.xml" type="application/rss+xml">RSS feed</a></li><li><a href="https://florianwilhelm.info/impressum/">Legal notice</a></li><li><a href="https://florianwilhelm.info/privacy/">Privacy</a></li>      </ul>
+      <p class="site-footer__credit">Built with <a href="https://getpelican.com/">Pelican</a>. Set in IBM Plex Sans Condensed and Source Serif 4.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ultimate Notion: A Pythonic Client for the Notion API | Florian Wilhelm</title>
+  <meta name="author" content="Florian Wilhelm">
+<meta name="keywords" content="python,programming,project"><meta name="description" content="Ultimate Notion is a Python client for Notion with a clean, typed API for pages, databases and blocks, exports to Markdown, HTML, pandas and Polars, and a command line interface."><link rel="canonical" href="https://florianwilhelm.info/2026/06/ultimate_notion/">  <meta property="og:site_name" content="Florian Wilhelm">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ultimate Notion: A Pythonic Client for the Notion API">
+  <meta property="og:url" content="https://florianwilhelm.info/2026/06/ultimate_notion/">
+  <meta property="og:description" content="Ultimate Notion is a Python client for Notion with a clean, typed API for pages, databases and blocks, exports to Markdown, HTML, pandas and Polars, and a command line interface.">
+  <meta property="article:published_time" content="2026-06-27">
+<meta property="article:tag" content="python"><meta property="article:tag" content="programming"><meta property="article:tag" content="project">  <meta property="article:author" content="Florian Wilhelm">
+<meta property="og:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FlorianWilhelm"><meta name="twitter:creator" content="@FlorianWilhelm"><meta name="twitter:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10171e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="https://florianwilhelm.info/favicon.ico" sizes="48x48">
+  <link rel="icon" href="https://florianwilhelm.info/theme/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="https://florianwilhelm.info/theme/apple-touch-icon.png">
+  <link rel="preload" href="https://florianwilhelm.info/theme/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://florianwilhelm.info/theme/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=a800b75143">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=a800b75143">
+<link href="https://florianwilhelm.info/feed.xml" type="application/rss+xml" rel="alternate" title="Florian Wilhelm">  <script data-goatcounter="https://florianwilhelm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+  /* Articles are English; only the closing note follows the reader's language. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var pref = 'en';
+    try {
+      pref = localStorage.getItem('lang') ||
+        (((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en');
+    } catch (e) {}
+    document.querySelectorAll('.discuss [data-lang]').forEach(function (el) { el.hidden = el.dataset.lang !== pref; });
+  });
+  /* Embedded third-party content loads only after a click. */
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.embed__load');
+    if (!btn) return;
+    var box = btn.closest('.embed');
+    var frame = document.createElement('iframe');
+    frame.src = box.dataset.embedSrc;
+    frame.title = box.dataset.embedTitle;
+    frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+    box.classList.add('embed--loaded');
+    frame.focus();
+  });
+</script>
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="https://florianwilhelm.info/">Florian Wilhelm</a>
+      <div class="site-header__tools">
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="https://florianwilhelm.info/archives.html">Articles</a></li>
+          <li><a href="https://florianwilhelm.info/about/">About me</a></li>
+        </ul>
+      </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+<article class="wrap article">
+  <header class="article__header">
+    <p class="article__meta">
+      <time datetime="2026-06-27T23:30:00+02:00">June 27, 2026</time>
+<a class="entry__kind" href="https://florianwilhelm.info/tag/project/">Project</a>    </p>
+    <h1 class="article__title">Ultimate Notion: A Pythonic Client for the Notion <span class="caps">API</span></h1>
+<ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/python/">python</a></li><li><a href="https://florianwilhelm.info/tag/programming/">programming</a></li></ul>  </header>
+  <div class="prose">
+    <p>Sooner or later, many users of <a href="https://www.notion.com/">Notion</a> want to automate something in it: create pages from a template, sync
+tasks from another service or analyse a database with pandas. The official Notion <span class="caps">API</span> makes this possible, but it
+is quite low-level, and the popular <a href="https://github.com/ramnes/notion-sdk-py">notion-sdk-py</a> client mostly hands you nested dictionaries of <span class="caps">JSON</span>. In 2022,
+I started <a href="https://ultimate-notion.com/">Ultimate Notion</a>, a Python client that builds on notion-sdk-py and wraps it in a clean, Pythonic <span class="caps">API</span>
+with robust type annotations. Version 0.10, released in June 2026, moved to the Notion <span class="caps">API</span> version 2025-09-03
+and covered practically all of its features at the&nbsp;time.</p>
+<p>With Ultimate Notion you can create, read, update and delete pages, databases and blocks, query databases with
+filters and sorting, upload files and work with users and comments. Database schemas can be defined as Python
+classes, pages can be exported to Markdown and <span class="caps">HTML</span>, and databases to pandas and Polars data frames. There is also
+a command line interface for quick operations and scripts, and an adapter to synchronize Google Tasks with a Notion
+database. Getting started takes only a few lines once the environment&nbsp;variable <code>NOTION_TOKEN</code> holds your
+integration&nbsp;token:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">ultimate_notion</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">uno</span>
+
+<span class="k">with</span> <span class="n">uno</span><span class="o">.</span><span class="n">Session</span><span class="p">()</span> <span class="k">as</span> <span class="n">notion</span><span class="p">:</span>
+    <span class="n">page</span> <span class="o">=</span> <span class="n">notion</span><span class="o">.</span><span class="n">search_page</span><span class="p">(</span><span class="s1">'Getting Started'</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+    <span class="n">page</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+
+<p>Ultimate Notion is <span class="caps">MIT</span> licensed and available on <a href="https://pypi.org/project/ultimate-notion/">PyPI</a>&nbsp;via <code>pip install ultimate-notion</code>. Check out the
+<a href="https://ultimate-notion.com/">documentation</a> with many examples and the source code on <a href="https://github.com/ultimate-notion/ultimate-notion">GitHub</a>. Feedback and contributions
+are very&nbsp;welcome!</p>
+  </div>
+  <footer class="article__footer">
+    <nav class="neighbors" aria-label="More articles">
+<a class="neighbors__older" href="https://florianwilhelm.info/2025/08/pyomo_highs_euroscipy_2025/"><span class="neighbors__label">Older</span>Solving Hard Optimization Problems with Pyomo and&nbsp;HiGHS</a><a class="neighbors__newer" href="https://florianwilhelm.info/2026/10/popcorn/"><span class="neighbors__label">Newer</span>Who&#8217;s Next? Building <span class="caps">POPCORN</span> with <span class="caps">AI</span> Coding&nbsp;Agents</a>    </nav>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">Related articles</h2>
+      <ul><li><a href="https://florianwilhelm.info/2024/04/streamlining_python_development/">Streamlining Python Development: A Guide to a Modern Project&nbsp;Setup</a></li><li><a href="https://florianwilhelm.info/2026/10/sentinel_values/">Much Ado About None: Sentinel Values in&nbsp;Python</a></li><li><a href="https://florianwilhelm.info/2025/04/evolution_of_goto/">Why Exceptions Are Just Sophisticated Gotos - and How to Move&nbsp;Beyond</a></li><li><a href="https://florianwilhelm.info/2024/05/snowinstructor/">Showcasing Snowflake&#8217;s Cortex <span class="caps">AI</span> capabilities with the Arctic <span class="caps">LLM</span></a></li><li><a href="https://florianwilhelm.info/2023/03/pyconde_pydata_2023_conference_programme_with_pretalx_and_pytanis/">The Programme of the PyConDE / PyData 2023 in&nbsp;Berlin</a></li></ul>
+    </section>
+    <p class="discuss">
+      <span data-lang="en">Questions or thoughts? <a href="https://linkedin.com/in/florianwilhelm">Write me on LinkedIn.</a></span>
+      <span data-lang="de" lang="de" hidden>Fragen oder Gedanken? <a href="https://linkedin.com/in/florianwilhelm">Schreiben Sie mir auf LinkedIn.</a></span>
+    </p>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__name">&copy; 2026 Florian Wilhelm</p>
+      <ul class="site-footer__links">
+<li><a href="https://linkedin.com/in/florianwilhelm" rel="me">LinkedIn</a></li><li><a href="https://github.com/FlorianWilhelm" rel="me">GitHub</a></li><li><a href="https://florianwilhelm.info/feed.xml" type="application/rss+xml">RSS feed</a></li><li><a href="https://florianwilhelm.info/impressum/">Legal notice</a></li><li><a href="https://florianwilhelm.info/privacy/">Privacy</a></li>      </ul>
+      <p class="site-footer__credit">Built with <a href="https://getpelican.com/">Pelican</a>. Set in IBM Plex Sans Condensed and Source Serif 4.</p>
+    </div>
+  </footer>
+</body>
+</html>

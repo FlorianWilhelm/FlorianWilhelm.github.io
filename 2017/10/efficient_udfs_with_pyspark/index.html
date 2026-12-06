@@ -4,13 +4,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Efficient UD(A)Fs with PySpark | Florian Wilhelm</title>
   <meta name="author" content="Florian Wilhelm">
-<meta name="keywords" content="python,data engineering,spark"><meta name="description" content="Nowadays, Spark surely is one of the most prevalent technologies in the fields of data science and big data. Luckily, even though it is developed in Scala and runs in the Java Virtual Machine (JVM), it comes with Python bindings also known as PySpark, whose API was heavily influenced by …"><link rel="canonical" href="https://florianwilhelm.info/2017/10/efficient_udfs_with_pyspark/">  <meta property="og:site_name" content="Florian Wilhelm">
+<meta name="keywords" content="python,data engineering,spark,article"><meta name="description" content="Nowadays, Spark surely is one of the most prevalent technologies in the fields of data science and big data. Luckily, even though it is developed in Scala and runs in the Java Virtual Machine (JVM), it comes with Python bindings also known as PySpark, whose API was heavily influenced by …"><link rel="canonical" href="https://florianwilhelm.info/2017/10/efficient_udfs_with_pyspark/">  <meta property="og:site_name" content="Florian Wilhelm">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Efficient UD(A)Fs with PySpark">
   <meta property="og:url" content="https://florianwilhelm.info/2017/10/efficient_udfs_with_pyspark/">
   <meta property="og:description" content="Nowadays, Spark surely is one of the most prevalent technologies in the fields of data science and big data. Luckily, even though it is developed in Scala and runs in the Java Virtual Machine (JVM), it comes with Python bindings also known as PySpark, whose API was heavily influenced by …">
   <meta property="article:published_time" content="2017-10-11">
-<meta property="article:tag" content="python"><meta property="article:tag" content="data engineering"><meta property="article:tag" content="spark">  <meta property="article:author" content="Florian Wilhelm">
+<meta property="article:tag" content="python"><meta property="article:tag" content="data engineering"><meta property="article:tag" content="spark"><meta property="article:tag" content="article">  <meta property="article:author" content="Florian Wilhelm">
 <meta property="og:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@FlorianWilhelm"><meta name="twitter:creator" content="@FlorianWilhelm"><meta name="twitter:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f4f6f6" media="(prefers-color-scheme: light)">
@@ -20,8 +20,8 @@
   <link rel="apple-touch-icon" href="https://florianwilhelm.info/theme/apple-touch-icon.png">
   <link rel="preload" href="https://florianwilhelm.info/theme/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://florianwilhelm.info/theme/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=a9e1dded61">
-  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=a9e1dded61">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=a800b75143">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=a800b75143">
 <link href="https://florianwilhelm.info/feed.xml" type="application/rss+xml" rel="alternate" title="Florian Wilhelm">  <script data-goatcounter="https://florianwilhelm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
   /* Articles are English; only the closing note follows the reader's language. */
@@ -70,7 +70,7 @@
   <header class="article__header">
     <p class="article__meta">
       <time datetime="2017-10-11T12:30:00+02:00">October 11, 2017</time>
-    </p>
+<a class="entry__kind" href="https://florianwilhelm.info/tag/article/">Article</a>    </p>
     <h1 class="article__title">Efficient <span class="caps">UD</span>(A)Fs with&nbsp;PySpark</h1>
 <ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/python/">python</a></li><li><a href="https://florianwilhelm.info/tag/data-engineering/">data engineering</a></li><li><a href="https://florianwilhelm.info/tag/spark/">spark</a></li></ul>  </header>
   <div class="prose">
@@ -395,7 +395,7 @@ In this respect we are really looking forward to closer integration of <a href="
 <a class="neighbors__older" href="https://florianwilhelm.info/2017/07/declarative_thinking_and_programming/"><span class="neighbors__label">Older</span>Declarative Thinking and&nbsp;Programming</a><a class="neighbors__newer" href="https://florianwilhelm.info/2018/01/ds_in_prod_packaging_ci/"><span class="neighbors__label">Newer</span>Data Science in Production: Packaging, Versioning and Continuous&nbsp;Integration</a>    </nav>
     <section class="related" aria-labelledby="related-title">
       <h2 id="related-title">Related articles</h2>
-      <ul><li><a href="https://florianwilhelm.info/2019/04/more_efficient_udfs_with_pyspark/">More Efficient <span class="caps">UD</span>(A)Fs with&nbsp;PySpark</a></li><li><a href="https://florianwilhelm.info/2018/07/how_mobilede_brings_ds_to_prod_for_a_personalized_web_experience/">How mobile.de brings Data Science to Production for a Personalized Web&nbsp;Experience</a></li><li><a href="https://florianwilhelm.info/2023/06/waldstack/"><span class="caps">WALD</span>: A Modern <span class="amp">&amp;</span> Sustainable Analytics&nbsp;Stack</a></li><li><a href="https://florianwilhelm.info/2021/08/using_bigquery_with_programmatic_sql/">Using Google BigQuery with Programmatic <span class="caps">SQL</span></a></li><li><a href="https://florianwilhelm.info/2018/03/isolated_environments_with_pyspark/">Managing isolated Environments with&nbsp;PySpark</a></li></ul>
+      <ul><li><a href="https://florianwilhelm.info/2019/04/more_efficient_udfs_with_pyspark/">More Efficient <span class="caps">UD</span>(A)Fs with&nbsp;PySpark</a></li><li><a href="https://florianwilhelm.info/2021/08/using_bigquery_with_programmatic_sql/">Using Google BigQuery with Programmatic <span class="caps">SQL</span></a></li><li><a href="https://florianwilhelm.info/2018/07/how_mobilede_brings_ds_to_prod_for_a_personalized_web_experience/">How mobile.de brings Data Science to Production for a Personalized Web&nbsp;Experience</a></li><li><a href="https://florianwilhelm.info/2018/03/isolated_environments_with_pyspark/">Managing isolated Environments with&nbsp;PySpark</a></li><li><a href="https://florianwilhelm.info/2016/10/python_udf_in_hive/">Hive UDFs and UDAFs with&nbsp;Python</a></li></ul>
     </section>
     <p class="discuss">
       <span data-lang="en">Questions or thoughts? <a href="https://linkedin.com/in/florianwilhelm">Write me on LinkedIn.</a></span>

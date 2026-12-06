@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Platform for Interactive Data Science with Apache Spark for On-premises Infrastructure | Florian Wilhelm</title>
+  <meta name="author" content="Florian Wilhelm">
+<meta name="keywords" content="data engineering,spark,jupyter,talk"><meta name="description" content="An open-source platform that gives data scientists on on-premises clusters what cloud providers offer out of the box, notebooks with Apache Spark, custom kernels and resource monitoring in one place."><link rel="canonical" href="https://florianwilhelm.info/2021/04/interactive_data_science_spark_closer_2021/">  <meta property="og:site_name" content="Florian Wilhelm">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A Platform for Interactive Data Science with Apache Spark for On-premises Infrastructure">
+  <meta property="og:url" content="https://florianwilhelm.info/2021/04/interactive_data_science_spark_closer_2021/">
+  <meta property="og:description" content="An open-source platform that gives data scientists on on-premises clusters what cloud providers offer out of the box, notebooks with Apache Spark, custom kernels and resource monitoring in one place.">
+  <meta property="article:published_time" content="2021-04-30">
+<meta property="article:tag" content="data engineering"><meta property="article:tag" content="spark"><meta property="article:tag" content="jupyter"><meta property="article:tag" content="talk">  <meta property="article:author" content="Florian Wilhelm">
+<meta property="og:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FlorianWilhelm"><meta name="twitter:creator" content="@FlorianWilhelm"><meta name="twitter:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10171e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="https://florianwilhelm.info/favicon.ico" sizes="48x48">
+  <link rel="icon" href="https://florianwilhelm.info/theme/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="https://florianwilhelm.info/theme/apple-touch-icon.png">
+  <link rel="preload" href="https://florianwilhelm.info/theme/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://florianwilhelm.info/theme/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=a800b75143">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=a800b75143">
+<link href="https://florianwilhelm.info/feed.xml" type="application/rss+xml" rel="alternate" title="Florian Wilhelm">  <script data-goatcounter="https://florianwilhelm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+  /* Articles are English; only the closing note follows the reader's language. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var pref = 'en';
+    try {
+      pref = localStorage.getItem('lang') ||
+        (((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase().indexOf('de') === 0 ? 'de' : 'en');
+    } catch (e) {}
+    document.querySelectorAll('.discuss [data-lang]').forEach(function (el) { el.hidden = el.dataset.lang !== pref; });
+  });
+  /* Embedded third-party content loads only after a click. */
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('.embed__load');
+    if (!btn) return;
+    var box = btn.closest('.embed');
+    var frame = document.createElement('iframe');
+    frame.src = box.dataset.embedSrc;
+    frame.title = box.dataset.embedTitle;
+    frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+    box.classList.add('embed--loaded');
+    frame.focus();
+  });
+</script>
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="https://florianwilhelm.info/">Florian Wilhelm</a>
+      <div class="site-header__tools">
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="https://florianwilhelm.info/archives.html">Articles</a></li>
+          <li><a href="https://florianwilhelm.info/about/">About me</a></li>
+        </ul>
+      </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+<article class="wrap article">
+  <header class="article__header">
+    <p class="article__meta">
+      <time datetime="2021-04-30T08:00:00+02:00">April 30, 2021</time>
+<a class="entry__kind" href="https://florianwilhelm.info/tag/talk/">Talk</a>    </p>
+    <h1 class="article__title">A Platform for Interactive Data Science with Apache Spark for On-premises&nbsp;Infrastructure</h1>
+<ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/data-engineering/">data engineering</a></li><li><a href="https://florianwilhelm.info/tag/spark/">spark</a></li><li><a href="https://florianwilhelm.info/tag/jupyter/">jupyter</a></li></ul>  </header>
+  <div class="prose">
+    <p>Cloud providers offer integrated platforms for interactive development in notebooks to process and analyse big data
+on large compute clusters. They make it easy to use frameworks like Apache Spark and to manage cluster resources.
+Data scientists and engineers working with on-premises infrastructure, however, lack such a holistic solution.
+In particular, there is no central place to access the notebook <span class="caps">UI</span>, manage notebook kernels, allocate resources for
+Apache Spark or monitor the workloads on the&nbsp;cluster.</p>
+<p>In our <a href="https://www.scitepress.org/Papers/2021/104475/">paper</a>, Rafal Lokuciejewski, Dominik Schüssele, Sven Groppe and I propose a cross-cluster architecture
+for such a platform, resulting from an extensive requirements engineering process. Based on open-source components,
+it provides an intuitive web <span class="caps">UI</span> to access notebooks, manage custom kernel environments and monitor cluster
+resources and workloads. An admin panel allows restricting users, and the platform isolates user workloads and
+scales by design. We evaluated it against prior solutions for on-premises infrastructure and from the user&#8217;s
+perspective with the User Experience Questionnaire, an independent benchmark for interactive&nbsp;products.</p>
+<p>Dominik Schüssele and I presented the paper at the 11th International Conference on Cloud Computing and Services
+Science (<a href="https://www.inovex.de/de/news-events/events/closer-2021/"><span class="caps">CLOSER</span> 2021</a>), which took place&nbsp;online.</p>
+  </div>
+  <footer class="article__footer">
+    <nav class="neighbors" aria-label="More articles">
+<a class="neighbors__older" href="https://florianwilhelm.info/2020/10/bayesian_hierarchical_modelling_at_scale/"><span class="neighbors__label">Older</span>Finally! Bayesian Hierarchical Modelling at&nbsp;Scale</a><a class="neighbors__newer" href="https://florianwilhelm.info/2021/05/polars_pandas_comparison_notebook/"><span class="neighbors__label">Newer</span>A Practical Comparison of Polars and&nbsp;Pandas</a>    </nav>
+    <section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">Related articles</h2>
+      <ul><li><a href="https://florianwilhelm.info/2018/07/how_mobilede_brings_ds_to_prod_for_a_personalized_web_experience/">How mobile.de brings Data Science to Production for a Personalized Web&nbsp;Experience</a></li><li><a href="https://florianwilhelm.info/2023/06/waldstack/"><span class="caps">WALD</span>: A Modern <span class="amp">&amp;</span> Sustainable Analytics&nbsp;Stack</a></li><li><a href="https://florianwilhelm.info/2019/04/more_efficient_udfs_with_pyspark/">More Efficient <span class="caps">UD</span>(A)Fs with&nbsp;PySpark</a></li><li><a href="https://florianwilhelm.info/2017/10/efficient_udfs_with_pyspark/">Efficient <span class="caps">UD</span>(A)Fs with&nbsp;PySpark</a></li><li><a href="https://florianwilhelm.info/2013/10/handling_big_data_with_python/">Handling Big Data with&nbsp;Python</a></li></ul>
+    </section>
+    <p class="discuss">
+      <span data-lang="en">Questions or thoughts? <a href="https://linkedin.com/in/florianwilhelm">Write me on LinkedIn.</a></span>
+      <span data-lang="de" lang="de" hidden>Fragen oder Gedanken? <a href="https://linkedin.com/in/florianwilhelm">Schreiben Sie mir auf LinkedIn.</a></span>
+    </p>
+  </footer>
+</article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p class="site-footer__name">&copy; 2026 Florian Wilhelm</p>
+      <ul class="site-footer__links">
+<li><a href="https://linkedin.com/in/florianwilhelm" rel="me">LinkedIn</a></li><li><a href="https://github.com/FlorianWilhelm" rel="me">GitHub</a></li><li><a href="https://florianwilhelm.info/feed.xml" type="application/rss+xml">RSS feed</a></li><li><a href="https://florianwilhelm.info/impressum/">Legal notice</a></li><li><a href="https://florianwilhelm.info/privacy/">Privacy</a></li>      </ul>
+      <p class="site-footer__credit">Built with <a href="https://getpelican.com/">Pelican</a>. Set in IBM Plex Sans Condensed and Source Serif 4.</p>
+    </div>
+  </footer>
+</body>
+</html>

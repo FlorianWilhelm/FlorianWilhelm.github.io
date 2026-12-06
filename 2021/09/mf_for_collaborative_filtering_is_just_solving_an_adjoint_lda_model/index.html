@@ -20,8 +20,8 @@
   <link rel="apple-touch-icon" href="https://florianwilhelm.info/theme/apple-touch-icon.png">
   <link rel="preload" href="https://florianwilhelm.info/theme/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://florianwilhelm.info/theme/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=a9e1dded61">
-  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=a9e1dded61">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=a800b75143">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=a800b75143">
 <link href="https://florianwilhelm.info/feed.xml" type="application/rss+xml" rel="alternate" title="Florian Wilhelm">  <script data-goatcounter="https://florianwilhelm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
   /* Articles are English; only the closing note follows the reader's language. */
@@ -70,9 +70,9 @@
   <header class="article__header">
     <p class="article__meta">
       <time datetime="2021-09-24T17:00:00+02:00">September 24, 2021</time>
-<span class="entry__kind">Talk</span>    </p>
+<a class="entry__kind" href="https://florianwilhelm.info/tag/talk/">Talk</a>    </p>
     <h1 class="article__title">Matrix Factorization for Collaborative Filtering Is Just Solving an Adjoint Latent Dirichlet Allocation Model After&nbsp;All</h1>
-<ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/data-science/">data science</a></li><li><a href="https://florianwilhelm.info/tag/recommender-systems/">recommender systems</a></li><li><a href="https://florianwilhelm.info/tag/talk/">talk</a></li></ul>  </header>
+<ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/data-science/">data science</a></li><li><a href="https://florianwilhelm.info/tag/recommender-systems/">recommender systems</a></li></ul>  </header>
   <div class="prose">
     <p><a href="https://en.wikipedia.org/wiki/Matrix_factorization_(recommender_systems)">Matrix factorization-based methods</a> are among the most popular methods for collaborative filtering tasks with <a href="https://en.wikipedia.org/wiki/Relevance_feedback">implicit feedback</a>. 
 The most effective of these methods do not apply sign constraints, such as non-negativity, to their factors. 
@@ -84,15 +84,16 @@ Our experiments indicate that this novel approach represents the unknown process
 the real world much better than unconstrained matrix factorization while being&nbsp;interpretable.</p>
 <p>This paper was presented at the 15th <span class="caps">ACM</span> Conference on Recommender Systems (<a href="https://recsys.acm.org/recsys21/">RecSys 2021</a>) in Amsterdam. 
 A <a href="https://dl.acm.org/doi/fullHtml/10.1145/3460231.3474266#">pre-recorded video of my presentation</a> is generously provided by <span class="caps">ACM</span> and also the <a href="https://www.slideshare.net/FlorianWilhelm2/matrix-factorization-for-collaborative-filtering-is-just-solving-an-adjoint-latent-dirichlet-allocation-model-after-all">slides</a> are available. 
+The source code is available on <a href="https://github.com/FlorianWilhelm/lda4rec">GitHub</a>, and our follow-up paper on an <a href="https://florianwilhelm.info/2022/05/interpretable_cf_extended_lda_flairs_2022/">interpretable model for collaborative filtering</a> was presented at <span class="caps">FLAIRS</span>-35 in 2022. 
 The recording of the presentation at RecSys22 is available&nbsp;here:</p>
 <p><span class="embed embed--video" data-embed-src="https://www.youtube-nocookie.com/embed/b0HKLfKKDpo?autoplay=1" data-embed-title="YouTube video"><button type="button" class="embed__load"><span class="embed__label">Play video</span><span class="embed__note">This loads the video from YouTube, a service of Google.</span></button></span><span class="embed__link"><a href="https://www.youtube.com/watch?v=b0HKLfKKDpo">Watch on YouTube</a></span></p>
   </div>
   <footer class="article__footer">
     <nav class="neighbors" aria-label="More articles">
-<a class="neighbors__older" href="https://florianwilhelm.info/2021/09/Handling_Anaconda_without_getting_constricted/"><span class="neighbors__label">Older</span>Handling Anaconda without getting&nbsp;Constricted</a><a class="neighbors__newer" href="https://florianwilhelm.info/2022/01/configuration_via_yaml_and_cli_with_hydra/"><span class="neighbors__label">Newer</span>Effective and Consistent Configuration via <span class="caps">YAML</span> <span class="amp">&amp;</span> <span class="caps">CLI</span> with&nbsp;Hydra</a>    </nav>
+<a class="neighbors__older" href="https://florianwilhelm.info/2021/09/Handling_Anaconda_without_getting_constricted/"><span class="neighbors__label">Older</span>Handling Anaconda without getting&nbsp;Constricted</a><a class="neighbors__newer" href="https://florianwilhelm.info/2021/11/industrial_ai_podcast_mathematical_modelling/"><span class="neighbors__label">Newer</span>Podcast about <span class="caps">AI</span> in Industry and the Future of Mathematical&nbsp;Modelling</a>    </nav>
     <section class="related" aria-labelledby="related-title">
       <h2 id="related-title">Related articles</h2>
-      <ul><li><a href="https://florianwilhelm.info/2025/05/gender_bias/">Modeling and Mitigating Gender Bias in Matching Problems: A Simulation-Based Approach with Quota&nbsp;Constraints</a></li><li><a href="https://florianwilhelm.info/2022/10/forget_about_ai_and_do_mathematical_modelling_instead/">Forget about <span class="caps">AI</span> and do Mathematical Modelling&nbsp;instead!</a></li><li><a href="https://florianwilhelm.info/2020/05/honey_i_shrunk_the_target_variable/">Honey, I shrunk the target&nbsp;variable</a></li><li><a href="https://florianwilhelm.info/2019/10/uncertainty_quantification_in_ai/">Are you sure about that?! Uncertainty Quantification in <span class="caps">AI</span></a></li><li><a href="https://florianwilhelm.info/2019/01/querying_nosql_with_deep_learning_to_answer_natural_language_questions/">Querying NoSQL with Deep Learning to Answer Natural Language&nbsp;Questions</a></li></ul>
+      <ul><li><a href="https://florianwilhelm.info/2022/05/interpretable_cf_extended_lda_flairs_2022/">An Interpretable Model for Collaborative Filtering Using an Extended Latent Dirichlet Allocation&nbsp;Approach</a></li><li><a href="https://florianwilhelm.info/2018/03/deep_learning_recos_mobilede_2018/">Deep Learning-based Recommendations for Germany&#8217;s Biggest Online Vehicle&nbsp;Marketplace</a></li><li><a href="https://florianwilhelm.info/2025/05/gender_bias/">Modeling and Mitigating Gender Bias in Matching Problems: A Simulation-Based Approach with Quota&nbsp;Constraints</a></li><li><a href="https://florianwilhelm.info/2023/05/highlights_pyconde_pydata_2023_meetup/">Highlights and Trends of the PyConDE <span class="amp">&amp;</span> PyData Berlin&nbsp;2023</a></li><li><a href="https://florianwilhelm.info/2022/10/forget_about_ai_and_do_mathematical_modelling_instead/">Forget about <span class="caps">AI</span> and do Mathematical Modelling&nbsp;instead!</a></li></ul>
     </section>
     <p class="discuss">
       <span data-lang="en">Questions or thoughts? <a href="https://linkedin.com/in/florianwilhelm">Write me on LinkedIn.</a></span>

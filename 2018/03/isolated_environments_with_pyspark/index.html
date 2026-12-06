@@ -4,13 +4,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Managing isolated Environments with PySpark | Florian Wilhelm</title>
   <meta name="author" content="Florian Wilhelm">
-<meta name="keywords" content="python,spark,production"><meta name="description" content="The Spark data processing platform becomes more and more important for data scientists using Python. PySpark - the official Python API for Spark - makes it easy to get started but managing applications and their dependencies in isolated environments is no easy task."><link rel="canonical" href="https://florianwilhelm.info/2018/03/isolated_environments_with_pyspark/">  <meta property="og:site_name" content="Florian Wilhelm">
+<meta name="keywords" content="python,spark,production,article"><meta name="description" content="The Spark data processing platform becomes more and more important for data scientists using Python. PySpark - the official Python API for Spark - makes it easy to get started but managing applications and their dependencies in isolated environments is no easy task."><link rel="canonical" href="https://florianwilhelm.info/2018/03/isolated_environments_with_pyspark/">  <meta property="og:site_name" content="Florian Wilhelm">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Managing isolated Environments with PySpark">
   <meta property="og:url" content="https://florianwilhelm.info/2018/03/isolated_environments_with_pyspark/">
   <meta property="og:description" content="The Spark data processing platform becomes more and more important for data scientists using Python. PySpark - the official Python API for Spark - makes it easy to get started but managing applications and their dependencies in isolated environments is no easy task.">
   <meta property="article:published_time" content="2018-03-08">
-<meta property="article:tag" content="python"><meta property="article:tag" content="spark"><meta property="article:tag" content="production">  <meta property="article:author" content="Florian Wilhelm">
+<meta property="article:tag" content="python"><meta property="article:tag" content="spark"><meta property="article:tag" content="production"><meta property="article:tag" content="article">  <meta property="article:author" content="Florian Wilhelm">
 <meta property="og:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@FlorianWilhelm"><meta name="twitter:creator" content="@FlorianWilhelm"><meta name="twitter:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f4f6f6" media="(prefers-color-scheme: light)">
@@ -20,8 +20,8 @@
   <link rel="apple-touch-icon" href="https://florianwilhelm.info/theme/apple-touch-icon.png">
   <link rel="preload" href="https://florianwilhelm.info/theme/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://florianwilhelm.info/theme/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=a9e1dded61">
-  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=a9e1dded61">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=a800b75143">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=a800b75143">
 <link href="https://florianwilhelm.info/feed.xml" type="application/rss+xml" rel="alternate" title="Florian Wilhelm">  <script data-goatcounter="https://florianwilhelm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
   /* Articles are English; only the closing note follows the reader's language. */
@@ -70,7 +70,7 @@
   <header class="article__header">
     <p class="article__meta">
       <time datetime="2018-03-08T15:10:00+01:00">March 8, 2018</time>
-    </p>
+<a class="entry__kind" href="https://florianwilhelm.info/tag/article/">Article</a>    </p>
     <h1 class="article__title">Managing isolated Environments with&nbsp;PySpark</h1>
 <ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/python/">python</a></li><li><a href="https://florianwilhelm.info/tag/spark/">spark</a></li><li><a href="https://florianwilhelm.info/tag/production/">production</a></li></ul>  </header>
   <div class="prose">
@@ -207,10 +207,10 @@ activate_env.py<span class="w"> </span>/my_venvs/venv
   </div>
   <footer class="article__footer">
     <nav class="neighbors" aria-label="More articles">
-<a class="neighbors__older" href="https://florianwilhelm.info/2018/01/ds_in_prod_packaging_ci/"><span class="neighbors__label">Older</span>Data Science in Production: Packaging, Versioning and Continuous&nbsp;Integration</a><a class="neighbors__newer" href="https://florianwilhelm.info/2018/07/how_mobilede_brings_ds_to_prod_for_a_personalized_web_experience/"><span class="neighbors__label">Newer</span>How mobile.de brings Data Science to Production for a Personalized Web&nbsp;Experience</a>    </nav>
+<a class="neighbors__older" href="https://florianwilhelm.info/2018/03/deep_learning_recos_mobilede_2018/"><span class="neighbors__label">Older</span>Deep Learning-based Recommendations for Germany&#8217;s Biggest Online Vehicle&nbsp;Marketplace</a><a class="neighbors__newer" href="https://florianwilhelm.info/2018/07/how_mobilede_brings_ds_to_prod_for_a_personalized_web_experience/"><span class="neighbors__label">Newer</span>How mobile.de brings Data Science to Production for a Personalized Web&nbsp;Experience</a>    </nav>
     <section class="related" aria-labelledby="related-title">
       <h2 id="related-title">Related articles</h2>
-      <ul><li><a href="https://florianwilhelm.info/2018/07/how_mobilede_brings_ds_to_prod_for_a_personalized_web_experience/">How mobile.de brings Data Science to Production for a Personalized Web&nbsp;Experience</a></li><li><a href="https://florianwilhelm.info/2022/01/configuration_via_yaml_and_cli_with_hydra/">Effective and Consistent Configuration via <span class="caps">YAML</span> <span class="amp">&amp;</span> <span class="caps">CLI</span> with&nbsp;Hydra</a></li><li><a href="https://florianwilhelm.info/2021/09/Handling_Anaconda_without_getting_constricted/">Handling Anaconda without getting&nbsp;Constricted</a></li><li><a href="https://florianwilhelm.info/2021/08/using_bigquery_with_programmatic_sql/">Using Google BigQuery with Programmatic <span class="caps">SQL</span></a></li><li><a href="https://florianwilhelm.info/2020/10/bayesian_hierarchical_modelling_at_scale/">Finally! Bayesian Hierarchical Modelling at&nbsp;Scale</a></li></ul>
+      <ul><li><a href="https://florianwilhelm.info/2022/01/configuration_via_yaml_and_cli_with_hydra/">Effective and Consistent Configuration via <span class="caps">YAML</span> <span class="amp">&amp;</span> <span class="caps">CLI</span> with&nbsp;Hydra</a></li><li><a href="https://florianwilhelm.info/2021/09/Handling_Anaconda_without_getting_constricted/">Handling Anaconda without getting&nbsp;Constricted</a></li><li><a href="https://florianwilhelm.info/2021/08/using_bigquery_with_programmatic_sql/">Using Google BigQuery with Programmatic <span class="caps">SQL</span></a></li><li><a href="https://florianwilhelm.info/2020/10/bayesian_hierarchical_modelling_at_scale/">Finally! Bayesian Hierarchical Modelling at&nbsp;Scale</a></li><li><a href="https://florianwilhelm.info/2019/04/more_efficient_udfs_with_pyspark/">More Efficient <span class="caps">UD</span>(A)Fs with&nbsp;PySpark</a></li></ul>
     </section>
     <p class="discuss">
       <span data-lang="en">Questions or thoughts? <a href="https://linkedin.com/in/florianwilhelm">Write me on LinkedIn.</a></span>

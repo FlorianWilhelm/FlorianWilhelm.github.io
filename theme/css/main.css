@@ -264,3 +264,9 @@ a:hover { color: var(--grid-strong); text-decoration-thickness: 2px; }
 /* Line breaking: balanced headings and short intros, no lone last words in body text */
 h1, h2, h3, .entry__title, .hero__role, .hero__text { text-wrap: balance; }
 .prose p, .prose li, .entry__summary { text-wrap: pretty; }
+
+/* Transparent images (marked by plugins/image_transparency): in dark mode they
+   get a light, slightly dimmed backing so dark lines stay visible. */
+@media (prefers-color-scheme: dark) {
+  .prose img.is-transparent { background: rgb(233 238 240 / .94); padding: .75rem; border-radius: 4px; }
+}

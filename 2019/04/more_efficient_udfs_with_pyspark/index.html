@@ -20,8 +20,8 @@
   <link rel="apple-touch-icon" href="https://florianwilhelm.info/theme/apple-touch-icon.png">
   <link rel="preload" href="https://florianwilhelm.info/theme/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://florianwilhelm.info/theme/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=91d5ee2efc">
-  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=91d5ee2efc">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=e6d172666b">
+  <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=e6d172666b">
 <link href="https://florianwilhelm.info/feed.xml" type="application/rss+xml" rel="alternate" title="Florian Wilhelm">  <script data-goatcounter="https://florianwilhelm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
   /* Articles are English; only the closing note follows the reader's language. */
@@ -114,7 +114,7 @@
 <p>Our workaround will be quite simple. We make use of the <a href="https://spark.apache.org/docs/latest/api/python/reference/api/pyspark.sql.functions.to_json.html">to_json</a> function and convert all columns with complex data types to <span class="caps">JSON</span> strings. Since Arrow can easily handle strings, we are able to use the <a href="http://spark.apache.org/docs/latest/api/python/pyspark.sql.html#pyspark.sql.functions.pandas_udf">pandas_udf</a> decorator. Within our <span class="caps">UDF</span>, we convert these columns back to their original types and do our actual work. If we want to return columns with complex types, we just do everything the other way around. That means we convert those columns to <span class="caps">JSON</span> within our <span class="caps">UDF</span>, return the Pandas dataframe and convert eventually the corresponding columns in the Spark dataframe from <span class="caps">JSON</span> to complex types with <a href="https://spark.apache.org/docs/latest/api/python/reference/api/pyspark.sql.functions.from_json.html">from_json</a>. The following figure illustrates the&nbsp;process.</p>
 <figure>
 <p align="center">
-<img class="noZoom" src="/images/pandas_udf_complex.png" alt="Converting complex data types to JSON before applying the UDF">
+<img class="noZoom is-transparent" src="/images/pandas_udf_complex.png" alt="Converting complex data types to JSON before applying the UDF">
 </p>
 </figure>
 

@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Florian Wilhelm - tooling</title><link href="https://florianwilhelm.info/" rel="alternate"/><link href="https://florianwilhelm.info/feeds/tooling.atom.xml" rel="self"/><id>https://florianwilhelm.info/</id><updated>2024-09-25T08:00:00+02:00</updated><subtitle>Florian Wilhelm on software defined defence, sovereign software, data and AI, mathematics and Python.</subtitle><entry><title>Streamlining Python Development: A Guide to a Modern Project Setup</title><link href="https://florianwilhelm.info/2024/04/streamlining_python_development/" rel="alternate"/><published>2024-04-22T08:00:00+02:00</published><updated>2024-09-25T08:00:00+02:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2024-04-22:/2024/04/streamlining_python_development/</id><summary type="html">&lt;p&gt;In this blogpost, we&amp;#8217;ll explore tools like Hatch, mypy, and ruff, and dive into efficient project setups. Perfect for Python&amp;nbsp;beginners!&lt;/p&gt;</summary><content type="html">&lt;p&gt;In the dynamic world of Python programming, an efficient project setup is key to success. Although our beloved Python emphasizes &lt;em&gt;There should be one&amp;#8212; and preferably only one &amp;#8212;obvious way to do it.&lt;/em&gt; in its Zen, we all know that it&amp;#8217;s rather Perl&amp;#8217;s &lt;em&gt;There Is More Than One Way To Do It!&lt;/em&gt; when it comes to the nuts and bolts of a Python Package, like packaging, environment &lt;span class="amp"&gt;&amp;amp;&lt;/span&gt; dependency management, etc.
+In my talk, which was presented at &lt;a href="https://pretalx.com/pyconde-pydata-2024/talk/CBVTEG/"&gt;PyConDE/PyData Berlin 2024&lt;/a&gt;, I demystify the process of setting up a Python project with clarity and efficiency. I&amp;#8217;ll introduce &lt;a href="https://hatch.pypa.io/"&gt;Hatch&lt;/a&gt;, a cutting-edge tool that simplifies project management. We&amp;#8217;ll delve into the functionalities and benefits of using pyproject.toml, a cornerstone in modern Python development for its streamlined approach to project&amp;nbsp;configuration.&lt;/p&gt;
+&lt;p&gt;The talk will also cover effective strategies for organizing your project&amp;#8217;s directory structure, ensuring a clean and manageable workspace. Understanding the importance of testing, we&amp;#8217;ll discuss unit testing techniques for enhancing code reliability. Additionally, the presentation will feature mypy for type checking, an essential practice for catching errors early and improving code quality. Finally, we&amp;#8217;ll explore the use of ruff, a modern linter, to keep your code clean and in line with Python&amp;nbsp;standards.&lt;/p&gt;
+&lt;p&gt;By the end of this presentation, you will have gained a comprehensive understanding of the tools and methodologies necessary for a modern Python project setup, empowering them to create well-structured, high-quality Python&amp;nbsp;applications.&lt;/p&gt;
+&lt;p&gt;Check out the &lt;a href="https://www.youtube.com/watch?v=Qwu11p41YF0"&gt;video of the presentation&lt;/a&gt;, as well as the &lt;a href="https://florianwilhelm.info/documents/slides_streamlining_python_development.pdf"&gt;slides&lt;/a&gt; and the Cookiecutter template &lt;a href="https://github.com/FlorianWilhelm/the-hatchlor"&gt;The Hatchlor&lt;/a&gt; that sets up a Python project just like presented in this&amp;nbsp;talk!&lt;/p&gt;</content><category term="post"/><category term="python"/><category term="programming"/><category term="tooling"/><category term="talk"/><category term="project"/></entry><entry><title>Effective and Consistent Configuration via YAML &amp; CLI with Hydra</title><link href="https://florianwilhelm.info/2022/01/configuration_via_yaml_and_cli_with_hydra/" rel="alternate"/><published>2022-01-27T10:00:00+01:00</published><updated>2022-01-27T10:00:00+01:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2022-01-27:/2022/01/configuration_via_yaml_and_cli_with_hydra/</id><summary type="html">&lt;p&gt;Hydra allows you to have consistent configuration of Python applications via a command-line interface and &lt;span class="caps"&gt;YAML&lt;/span&gt;&amp;nbsp;files.&lt;/p&gt;</summary><content type="html">&lt;p&gt;A frequent requirement for productive Python application is that they are configurable via configuration files and/or
+the command-line-interface (&lt;span class="caps"&gt;CLI&lt;/span&gt;). This allows you to change the behavior of your application without touching the source code, e.g. configuring
+another database &lt;span class="caps"&gt;URL&lt;/span&gt; or the logging verbosity. For the &lt;span class="caps"&gt;CLI&lt;/span&gt;-part, &lt;a href="https://docs.python.org/3/library/argparse.html"&gt;argparse&lt;/a&gt; or &lt;a href="https://click.palletsprojects.com/"&gt;click&lt;/a&gt; is often used and with &lt;a href="https://pyyaml.org/"&gt;PyYAML&lt;/a&gt; configuration files
+can be easily read, so where is the&amp;nbsp;problem?&lt;/p&gt;
+&lt;p&gt;Configuration of a Python application by &lt;span class="caps"&gt;CLI&lt;/span&gt; or a &lt;span class="caps"&gt;YAML&lt;/span&gt; file have many things in common, i.e.,&amp;nbsp;both&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;configure the runtime behaviour of your&amp;nbsp;application,&lt;/li&gt;
+&lt;li&gt;need to implement validations, e.g. is the port an integer above&amp;nbsp;1024,&lt;/li&gt;
+&lt;li&gt;need to be consistent and mergeable, i.e. a &lt;span class="caps"&gt;CLI&lt;/span&gt; flag should be named like the &lt;span class="caps"&gt;YAML&lt;/span&gt; key and if both are passed the &lt;span class="caps"&gt;CLI&lt;/span&gt;
+   overwrites the &lt;span class="caps"&gt;YAML&lt;/span&gt;&amp;nbsp;configuration.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Thus implementing configuration by a &lt;span class="caps"&gt;CLI&lt;/span&gt; and a &lt;span class="caps"&gt;YAML&lt;/span&gt; file separately, leads often to code duplication
+and inconsistent behavior, not to mention the enormous amount of work that must be done to get this&amp;nbsp;right.&lt;/p&gt;
+&lt;p&gt;With this in mind, Facebook implemented the &lt;a href="https://hydra.cc/"&gt;Hydra&lt;/a&gt; library, which allows you to do hierarchical configuration by
+composition of config files and overrides via the command line. In this blog post, we demonstrate in an example project
+the most important features of &lt;a href="https://hydra.cc/"&gt;Hydra&lt;/a&gt; and how it can be used in conjunction with &lt;a href="https://pydantic-docs.helpmanual.io/"&gt;pydantic&lt;/a&gt;,
+which extends its validation capabilities. To follow along, check out  this &lt;a href="https://github.com/FlorianWilhelm/hydra-example-project"&gt;repository&lt;/a&gt; that serves as a demonstration, but also as a playground for&amp;nbsp;you.&lt;/p&gt;
+&lt;h3&gt;Ok, so give me the gist of how Hydra&amp;nbsp;works&lt;/h3&gt;
+&lt;p&gt;Sure, just take a look into &lt;a href="https://github.com/FlorianWilhelm/hydra-example-project/blob/master/src/my_pkg/cli.py"&gt;cli.py&lt;/a&gt; and &lt;a href="https://github.com/FlorianWilhelm/hydra-example-project/blob/master/src/my_pkg/config.py"&gt;config.py&lt;/a&gt; first as these are the only files we added,
+roughly 70 lines of code. The hierarchical configuration can be found in the &lt;a href="https://github.com/FlorianWilhelm/hydra-example-project/tree/master/configs"&gt;configs&lt;/a&gt; folder and look like&amp;nbsp;this:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;├── configs
+│   ├── main.yaml             &amp;lt;- entry point for configuration
+│   ├── db                    &amp;lt;- database configuration group
+│   │   ├── mysql.yaml        &amp;lt;- configuration for MySQL
+│   │   └── postgresql.yaml   &amp;lt;- configuration for PostgreSQL
+│   └── experiment            &amp;lt;- experiment configuration group
+│       ├── exp1.yaml         &amp;lt;- configuration for experiment 1
+│       ├── exp2.yaml         &amp;lt;- configuration for experiment 2
+│       ├── missing_key.yaml  &amp;lt;- wrong configuration with missing key
+│       └── wrong_type.yaml   &amp;lt;- wrong configuration with wrong type
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Basically, this structure allows you to mix and match your configuration by choosing for instance the configuration for
+the MySQL database with the configuration for experiment 2. Hydra creates for you one consistent configuration object,
+some kind of nested dictionary of dictionaries, where each configuration group is an&amp;nbsp;attribute.&lt;/p&gt;
+&lt;p&gt;In the &lt;a href="https://github.com/FlorianWilhelm/hydra-example-project"&gt;repository&lt;/a&gt; of our example project, we defined the &lt;span class="caps"&gt;CLI&lt;/span&gt;&amp;nbsp;command &lt;code&gt;hydra-test&lt;/code&gt; by changing&amp;nbsp;in &lt;code&gt;setup.cfg&lt;/code&gt; the following&amp;nbsp;lines:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# Add here console scripts like:&lt;/span&gt;
+&lt;span class="na"&gt;console_scripts&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;
+&lt;span class="w"&gt;     &lt;/span&gt;&lt;span class="na"&gt;hydra-test&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;my_pkg.cli:main&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;We can thus invoke our application with the console&amp;nbsp;command &lt;code&gt;hydra-test&lt;/code&gt; and this will execute&amp;nbsp;the &lt;code&gt;main&lt;/code&gt; function&amp;nbsp;in &lt;code&gt;cli.py&lt;/code&gt;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nd"&gt;@hydra&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;config_path&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="kc"&gt;None&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;config_name&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;"main"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;main&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;cfg&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;Config&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;-&amp;gt;&lt;/span&gt; &lt;span class="kc"&gt;None&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+    &lt;span class="c1"&gt;# this line actually runs the checks of pydantic&lt;/span&gt;
+    &lt;span class="n"&gt;OmegaConf&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;to_object&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;cfg&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+    &lt;span class="c1"&gt;# log to console and into the `outputs` folder per default&lt;/span&gt;
+    &lt;span class="n"&gt;log&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;info&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="sa"&gt;f&lt;/span&gt;&lt;span class="s2"&gt;"&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="si"&gt;{&lt;/span&gt;&lt;span class="n"&gt;OmegaConf&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;to_yaml&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;cfg&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="s2"&gt;"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+    &lt;span class="c1"&gt;# note that IDEs allow auto-complete for accessing the attributes!&lt;/span&gt;
+    &lt;span class="n"&gt;time&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;sleep&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;cfg&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;sleep&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Looking at the actual code, we see that we only trigger some &lt;a href="https://pydantic-docs.helpmanual.io/"&gt;pydantic&lt;/a&gt; checks to see if the configuration and &lt;span class="caps"&gt;CLI&lt;/span&gt; parameters are correct,
+then we log the current configuration and sleep for the time defined in the&amp;nbsp;configuration.&lt;/p&gt;
+&lt;p&gt;So executing&amp;nbsp;just &lt;code&gt;hydra-test&lt;/code&gt; results&amp;nbsp;in:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;Cannot find primary config 'main'. Check that it's in your config search path.
+
+Config search path:
+    provider=hydra, path=pkg://hydra.conf
+    provider=main, path=pkg://my_pkg
+    provider=schema, path=structured://
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;This is due to the fact that we&amp;nbsp;set &lt;code&gt;config_path=None&lt;/code&gt;, which is desirable for a productive application. The application
+itself doesn&amp;#8217;t know where it is going to be installed and thus defining a path to the configuration files doesn&amp;#8217;t make any sense.
+For this reason we pass the configuration at execution time&amp;nbsp;with &lt;code&gt;-cd&lt;/code&gt;, short form&amp;nbsp;of &lt;code&gt;--config-dir&lt;/code&gt;:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;hydra-test&lt;span class="w"&gt; &lt;/span&gt;-cd&lt;span class="w"&gt; &lt;/span&gt;configs
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;This results in the&amp;nbsp;error:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;Error executing job with overrides: []
+Traceback (most recent call last):
+  File ".../hydra-example-project/src/my_pkg/cli.py", line 11, in main
+    OmegaConf.to_object(cfg)
+omegaconf.errors.MissingMandatoryValue: Structured config of type `Config` has missing mandatory value: experiment
+    full_key: experiment
+    object_type=Config
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;This behavior is exactly as we want it, because a look into &lt;a href="https://github.com/FlorianWilhelm/hydra-example-project/blob/master/src/my_pkg/config.py"&gt;config.py&lt;/a&gt; shows us that the schema of the main configuration&amp;nbsp;is:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nd"&gt;@dataclass&lt;/span&gt;
+&lt;span class="k"&gt;class&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nc"&gt;Config&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+    &lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;Main&lt;/span&gt;
+    &lt;span class="n"&gt;db&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;DataBase&lt;/span&gt;
+    &lt;span class="n"&gt;neptune&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;Neptune&lt;/span&gt;
+    &lt;span class="n"&gt;experiment&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="n"&gt;Experiment&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;MISSING&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;and the experiment is defined&amp;nbsp;as &lt;code&gt;MISSING&lt;/code&gt;. Therefore, experiment is a mandatory parameter that the user needs to provide via the &lt;span class="caps"&gt;CLI&lt;/span&gt;. 
+Consequently, we&amp;nbsp;add &lt;code&gt;+experiment=exp1&lt;/code&gt; to select the configuration&amp;nbsp;from &lt;code&gt;exp1.yaml&lt;/code&gt; and finally get what we would&amp;nbsp;expect:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;❯ hydra-test -cd configs +experiment=exp1
+[2022-01-27 08:14:34,257][my_pkg.cli][INFO] -
+main:
+  sleep: 3
+neptune:
+  project: florian.wilhelm/my_expriments
+  api_token: ~/.neptune_api_token
+  tags:
+  - run-1
+  description: Experiment run on GCP
+  mode: async
+db:
+  driver: mysql
+  host: server_string
+  port: ${oc.env:MYSQL_PORT,1028}
+  username: myself
+  password: secret
+experiment:
+  model: XGBoost
+  l2: 0.01
+  n_steps: 1000
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Note the plus sign in the&amp;nbsp;flag &lt;code&gt;+experiment&lt;/code&gt;. This is needed since we &lt;em&gt;add&lt;/em&gt; the mandatory experiment parameter. Conveniently, 
+Hydra has also set up the logging for us and besides logging to the terminal, all output will also be collected in&amp;nbsp;the &lt;code&gt;./outputs&lt;/code&gt;
+folder.&lt;/p&gt;
+&lt;p&gt;So the&amp;nbsp;section &lt;code&gt;main&lt;/code&gt; and &lt;code&gt;neptune&lt;/code&gt; are directly defined&amp;nbsp;in &lt;code&gt;main.yaml&lt;/code&gt;, but why did Hydra now choose the MySQL database?
+This is due to fact that&amp;nbsp;in &lt;code&gt;main.yaml&lt;/code&gt;, we defined some&amp;nbsp;defaults:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# hydra section to build up the config hierarchy with defaults&lt;/span&gt;
+&lt;span class="nt"&gt;defaults&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="p p-Indicator"&gt;-&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;_self_&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="p p-Indicator"&gt;-&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;base_config&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="p p-Indicator"&gt;-&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;db&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;mysql.yaml&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="c1"&gt;# experiment: is not mentioned here but in config.py to have a mandatory setting&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Taking a look into &lt;a href="https://github.com/FlorianWilhelm/hydra-example-project/blob/master/configs/db/mysql.yaml"&gt;mysql.yaml&lt;/a&gt;, we see that Hydra also allows accessing environment variables easily to help with 
+configuration. As an example, we defined the database port to be whatever the environment&amp;nbsp;variable &lt;code&gt;MYSQL_PORT&lt;/code&gt; is set
+to or 1028 if undefined. So Hydra does not only unify the configuration via &lt;span class="caps"&gt;YAML&lt;/span&gt; and &lt;span class="caps"&gt;CLI&lt;/span&gt; but also via environment&amp;nbsp;variables.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nt"&gt;driver&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;mysql&lt;/span&gt;
+&lt;span class="nt"&gt;host&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;server_string&lt;/span&gt;
+&lt;span class="nt"&gt;port&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;${oc.env:MYSQL_PORT,1028}&lt;/span&gt;
+&lt;span class="nt"&gt;username&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;myself&lt;/span&gt;
+&lt;span class="nt"&gt;password&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l l-Scalar l-Scalar-Plain"&gt;secret&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;We can also override the default database by adding the&amp;nbsp;flag &lt;code&gt;db=postgresql&lt;/code&gt;. This time the flag has&amp;nbsp;no &lt;code&gt;+&lt;/code&gt; as we override a&amp;nbsp;default:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;❯ hydra-test -cd configs +experiment=exp1 db=postgresql
+Error executing job with overrides: ['+experiment=exp1', 'db=postgresql']
+Traceback (most recent call last):
+  File ".../hydra-example-project/src/my_pkg/cli.py", line 11, in main
+    OmegaConf.to_object(cfg)
+pydantic.error_wrappers.ValidationError: 1 validation error for DataBase
+port
+  Choose a non-privileged port! (type=value_error)
+
+Set the environment variable HYDRA_FULL_ERROR=1 for a complete stack trace.
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Nice! This works just as expected by telling us that our port configuration is actually wrong as we chose a privileged port!
+This is the magic of &lt;a href="https://pydantic-docs.helpmanual.io/"&gt;pydantic&lt;/a&gt; doing its validation work. Taking a look&amp;nbsp;into &lt;code&gt;config.py&lt;/code&gt;, we see the check that assures
+a port not smaller than&amp;nbsp;1024.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nd"&gt;@dataclass&lt;/span&gt;
+&lt;span class="k"&gt;class&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nc"&gt;DataBase&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+    &lt;span class="n"&gt;driver&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;
+    &lt;span class="n"&gt;host&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;
+    &lt;span class="nd"&gt;@validator&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"port"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+    &lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;check_non_privileged_port&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="bp"&gt;cls&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;port&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;int&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="o"&gt;-&amp;gt;&lt;/span&gt; &lt;span class="nb"&gt;int&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+        &lt;span class="k"&gt;if&lt;/span&gt; &lt;span class="n"&gt;port&lt;/span&gt; &lt;span class="o"&gt;&amp;lt;&lt;/span&gt; &lt;span class="mi"&gt;1024&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+            &lt;span class="k"&gt;raise&lt;/span&gt; &lt;span class="ne"&gt;ValueError&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"Choose a non-privileged port!"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+        &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;port&lt;/span&gt;
+    &lt;span class="n"&gt;port&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;int&lt;/span&gt;
+    &lt;span class="n"&gt;username&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;
+    &lt;span class="n"&gt;password&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="nb"&gt;str&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Good, we can now fix our configuration file or just pass an extra parameter if we are in a hurry,&amp;nbsp;i.e.:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;❯ hydra-test -cd configs +experiment=exp1 db=postgresql db.port=1832
+[2022-01-27 08:13:52,148][my_pkg.cli][INFO] -
+main:
+  sleep: 3
+neptune:
+  project: florian.wilhelm/my_expriments
+  api_token: ~/.neptune_api_token
+  tags:
+  - run-1
+  description: Experiment run on GCP
+  mode: async
+db:
+  driver: postgreqsql
+  host: server_string
+  port: 1832
+  username: me
+  password: birthday
+experiment:
+  model: XGBoost
+  l2: 0.01
+  n_steps: 1000
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;And this works! So much flexibility and robustness in just 70 lines of code, awesome! While you are at it, you can also&amp;nbsp;run &lt;code&gt;hydra-test -cd configs +experiment=missing_key&lt;/code&gt; and &lt;code&gt;hydra-test -cd configs +experiment=wrong_type&lt;/code&gt; to see some
+nice errors from pydantic telling you about a missing key and a wrong type of the configuration value, respectively.
+By the way, also passing the port parameter wrong, e.g.&amp;nbsp;with &lt;code&gt;db.port=72&lt;/code&gt;, would have triggered the same exception, so 
+the configuration via the &lt;span class="caps"&gt;CLI&lt;/span&gt; and &lt;span class="caps"&gt;YAML&lt;/span&gt; share the same checks and validations. &lt;a href="https://hydra.cc/"&gt;Hydra&lt;/a&gt; and &lt;a href="https://pydantic-docs.helpmanual.io/"&gt;pydantic&lt;/a&gt; work nicely together 
+to make this possible and &lt;a href="https://pydantic-docs.helpmanual.io/"&gt;pydantic&lt;/a&gt; greatly extends the validation capabilities of &lt;a href="https://omegaconf.readthedocs.io/"&gt;OmegaConf&lt;/a&gt;, which Hydra uses
+as default. Just remember to use&amp;nbsp;the &lt;code&gt;dataclass&lt;/code&gt; from &lt;a href="https://pydantic-docs.helpmanual.io/"&gt;pydantic&lt;/a&gt;, not the standard library
+and&amp;nbsp;call &lt;code&gt;OmegaConf.to_object(cfg)&lt;/code&gt; at the start of your application to fail as early as&amp;nbsp;possible.&lt;/p&gt;
+&lt;p&gt;Hydra has many more, really nice features. Imagine you want to run now the&amp;nbsp;experiments &lt;code&gt;exp1&lt;/code&gt; and &lt;code&gt;exp2&lt;/code&gt; consecutively,
+you can just use&amp;nbsp;the &lt;code&gt;--multirun&lt;/code&gt; feature,&amp;nbsp;or &lt;code&gt;-m&lt;/code&gt; for&amp;nbsp;short:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;hydra-test&lt;span class="w"&gt; &lt;/span&gt;-m&lt;span class="w"&gt; &lt;/span&gt;-cd&lt;span class="w"&gt; &lt;/span&gt;configs&lt;span class="w"&gt; &lt;/span&gt;+experiment&lt;span class="o"&gt;=&lt;/span&gt;exp1,exp2
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;Or in case you have hundreds of experiments, you can also use globbing&amp;nbsp;like:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;hydra-test&lt;span class="w"&gt; &lt;/span&gt;-m&lt;span class="w"&gt; &lt;/span&gt;-cd&lt;span class="w"&gt; &lt;/span&gt;configs&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"+experiment=glob(exp*)"&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;There&amp;#8217;s so much more to Hydra and several plugins even for hyperparameter optimization exist. Also note that with the&amp;nbsp;flag &lt;code&gt;--hydra-help&lt;/code&gt;, you can see the hydra-specific parameters of your application. Using&amp;nbsp;just &lt;code&gt;--help&lt;/code&gt; returns some
+automatic generated help according to the configuration of your application. This can of course be customized easily with
+the help of a powerful templating system as described in &lt;a href="https://hydra.cc/docs/1.0/configure_hydra/app_help/"&gt;Customizing Application&amp;#8217;s help docs&lt;/a&gt;. &lt;/p&gt;
+&lt;p&gt;Hydra makes configuration by &lt;span class="caps"&gt;CLI&lt;/span&gt;, &lt;span class="caps"&gt;YAML&lt;/span&gt; and environment variables a bliss and the time for learning Hydra is well invested
+as your application&amp;#8217;s codebase will be more flexible configurable, less complex and therefore more&amp;nbsp;robust.&lt;/p&gt;</content><category term="post"/><category term="python"/><category term="production"/><category term="tooling"/></entry><entry><title>Handling Anaconda without getting Constricted</title><link href="https://florianwilhelm.info/2021/09/Handling_Anaconda_without_getting_constricted/" rel="alternate"/><published>2021-09-01T08:00:00+02:00</published><updated>2021-09-01T08:00:00+02:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2021-09-01:/2021/09/Handling_Anaconda_without_getting_constricted/</id><summary type="html">&lt;p&gt;Miniforge is a Miniconda alternative that allows you to engage in commercial activities without an Anaconda&amp;nbsp;licence.&lt;/p&gt;</summary><content type="html">&lt;h2&gt;Commercial Activities using the Anaconda&amp;nbsp;Repository&lt;/h2&gt;
+&lt;p&gt;In April 2020, &lt;a href="https://www.anaconda.com/"&gt;Anaconda Inc.&lt;/a&gt;, the company behind our beloved Anaconda distribution, started to change their 
+&lt;a href="https://www.anaconda.com/terms-of-service"&gt;Terms of Service&lt;/a&gt; (ToS) in a way that most commercial usage is no longer for free. Peter Wang explained the reasons for
+this change in a &lt;a href="https://www.anaconda.com/blog/sustaining-our-stewardship-of-the-open-source-data-science-community"&gt;blog post&lt;/a&gt;. There was a bit of turmoil in the Anaconda community, also about the interpretation of the 
+ToS at that time. In October 2020, the ToS was updated and some clarifications were given in an official &lt;a href="https://web.archive.org/web/20210811151820/https://www.anaconda.com/blog/anaconda-commercial-edition-faq"&gt;&lt;span class="caps"&gt;FAQ&lt;/span&gt;&lt;/a&gt; by Stephen&amp;nbsp;Nolan. &lt;/p&gt;
+&lt;p&gt;I am no lawyer, so take my words with a grain of salt. My take-way from the ToS is that whenever you are using the Anaconda
+repository in commercial activities as a company, you must purchase a licence. This is fair enough since the employees at 
+Anaconda Inc. do a hell of a great job, and they need to make a living of course. Thus, if you use Anaconda, and it helps you
+as an enterprise, why not just support it? Just do it and stop&amp;nbsp;reading. &lt;/p&gt;
+&lt;p&gt;That being said, there might be cases, let&amp;#8217;s say you are working as a freelancer for another company and want to use 
+&lt;a href="https://docs.conda.io/en/latest/"&gt;conda&lt;/a&gt;, the package manager of Anaconda, as part of your usual tool chain. Surely, you are not gonna ask the company to
+go and buy a license, just because you like to use it in your project. So what legal option do you have besides the obvious
+one of not using it and resorting to some &lt;a href="https://virtualenv.pypa.io/"&gt;virtualenv&lt;/a&gt;/&lt;a href="https://pip.pypa.io/"&gt;pip&lt;/a&gt;-based&amp;nbsp;approach?&lt;/p&gt;
+&lt;h2&gt;Miniconda Alternative for Commercial&amp;nbsp;Activities&lt;/h2&gt;
+&lt;p&gt;As a heavy conda user, you surely know &lt;a href="https://conda-forge.org/"&gt;conda-forge&lt;/a&gt;, a community-led collection of recipes, build infrastructure and 
+distributions for the conda package manager. In most cases, you would download &lt;span class="amp"&gt;&amp;amp;&lt;/span&gt; install &lt;a href="https://docs.conda.io/en/latest/miniconda.html"&gt;Miniconda&lt;/a&gt;, which uses the Anaconda
+repository as &lt;em&gt;defaults&lt;/em&gt; channel, and add conda-forge as an additional channel in case a package is not in the defaults&amp;nbsp;channel.&lt;/p&gt;
+&lt;p&gt;What many users of conda-forge don&amp;#8217;t know, is that it encompasses not only additional packages but also almost all packages
+of the Anaconda repository (aka the &lt;em&gt;defaults&lt;/em&gt; channel) itself. With this in mind and the fact that conda-forge has no restrictions for commercial activities, you can just remove the &lt;em&gt;defaults&lt;/em&gt;
+channel which uses the Anaconda repository (i.e. anaconda.com) from your conda configuration and use only the conda-forge 
+repository (i.e. anaconda.org) instead to be legally on the safe side! More information can be found in 
+the &lt;a href="https://conda-forge.org/blog/posts/2020-11-20-anaconda-tos/"&gt;conda-forge statement about Anaconda&amp;#8217;s ToS&lt;/a&gt;. &lt;/p&gt;
+&lt;p&gt;To make the aforementioned channel configuration even easier, the &lt;a href="https://github.com/conda-forge/miniforge"&gt;Miniforge&lt;/a&gt; project can be used as an drop-in replacement for Miniconda, 
+that automatically has set up everything for you. Nice! And while you are about to make a change to your installation scripts
+anyway, why not directly try &lt;a href="https://github.com/conda-forge/miniforge#mambaforge"&gt;Mambaforge&lt;/a&gt; that comes with &lt;a href="https://github.com/mamba-org/mamba"&gt;mamba&lt;/a&gt;, a faster alternative to &lt;a href="https://docs.conda.io/en/latest/"&gt;conda&lt;/a&gt;, by&amp;nbsp;default.&lt;/p&gt;
+&lt;p&gt;To sum this up. It&amp;#8217;s really not that hard to legally use the power of the conda package manager in commercial activities for&amp;nbsp;free.&lt;/p&gt;</content><category term="post"/><category term="python"/><category term="production"/><category term="tooling"/></entry><entry><title>Data Science in Production: Packaging, Versioning and Continuous Integration</title><link href="https://florianwilhelm.info/2018/01/ds_in_prod_packaging_ci/" rel="alternate"/><published>2018-01-08T12:00:00+01:00</published><updated>2018-01-08T12:00:00+01:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2018-01-08:/2018/01/ds_in_prod_packaging_ci/</id><summary type="html">&lt;p&gt;A common pattern in most data science projects I participated in is that it&amp;#8217;s all fun and games until someone wants to put it into production. All of a sudden the crucial question is how to deploy your model, which version, how can updates be rolled out, which requirements are needed and&amp;nbsp;&amp;#8230;&lt;/p&gt;</summary><content type="html">&lt;h2&gt;Motivation&lt;/h2&gt;
+&lt;p&gt;A common pattern in most data science projects I participated in is that it&amp;#8217;s all 
+fun and games until someone wants to put it into production. From that point in time on
+no one will any longer give you a pat on the back for a high accuracy and smart
+algorithm. All of a sudden the crucial question is how to deploy your model,
+which version, how can updates be rolled out, which requirements are needed and so&amp;nbsp;on.&lt;/p&gt;
+&lt;p&gt;The worst case in such a moment is to realize that up until now the glorious proof of concept
+model is not an application but rather a stew of Python/R scripts which were deployed 
+by cloning a git repo and run by some Jenkins jobs with a dash of&amp;nbsp;Bash.&lt;/p&gt;
+&lt;p&gt;Bringing data science to production is a hot topic right now and there are many facets 
+to it. This is the first in a series of posts about &lt;em&gt;data science in production&lt;/em&gt; and
+focuses on aspects of modern software engineering like &lt;em&gt;packaging&lt;/em&gt;, &lt;em&gt;versioning&lt;/em&gt; as
+well as &lt;em&gt;Continuous Integration&lt;/em&gt; in&amp;nbsp;general.&lt;/p&gt;
+&lt;h2&gt;Packages vs.&amp;nbsp;Scripts&lt;/h2&gt;
+&lt;p&gt;Being a data scientist does not free you from proper software engineering. Of course
+most models start with a simple script or a Jupyter notebook maybe, just the essence
+of your idea to test it quickly. But as your model evolves, the number of lines
+of code grow, it&amp;#8217;s always a good idea to think about the structure of your code and to
+move away from writing simple scripts to proper applications or&amp;nbsp;libraries. &lt;/p&gt;
+&lt;p&gt;In case of a Python model, that means grouping functionality into different modules 
+&lt;a href="https://en.wikipedia.org/wiki/Separation_of_concerns"&gt;separating different concerns&lt;/a&gt; which could be organised in Python packages on a higher
+level. Maybe certain parts of the model are even so general that they could be packaged 
+into an own library for greater reusability also for other projects. In the context
+of Python, a bundle of software to be installed like a library or application is denoted 
+with the term &lt;em&gt;package&lt;/em&gt;. Another synonym is &lt;em&gt;distribution&lt;/em&gt; which is easily to be confused with
+a Linux distribution. Therefore the term package is more commonly used although there is an
+ambiguity with the kind of package you import in your Python source code (i.e. a container of&amp;nbsp;modules).&lt;/p&gt;
+&lt;p&gt;So what is now the key difference between a bunch of Python scripts with some modules 
+and a proper package? A Python package adheres a certain structure and thus can be shipped and 
+installed by others. Simple as it sounds this is a major advantage over having just some Python 
+modules inside a repository. With a package it is possible
+to make distinct code releases with different versions that can be stored for later reference. 
+Dependencies like &lt;em&gt;numpy&lt;/em&gt; and &lt;em&gt;scikit-learn&lt;/em&gt; can be specified and dependency resolution is automated
+by tools like &lt;a href="https://pip.pypa.io/"&gt;pip&lt;/a&gt; and &lt;a href="https://conda.io/"&gt;conda&lt;/a&gt;. Why is this so important? When bugs in production occur 
+it&amp;#8217;s incredibly useful to know which state of your code actually is in production. Is it still
+version 0.9 or already 1.0? Did the bug also occur in the last release? Most debugging starts
+with reproducing the bug locally on your machine. But what if the release is already half a 
+year old and there where major changes in its requirements? Maybe the bug is caused by one of
+its dependencies? If your package also includes its dependencies with pinned versions, 
+restoring the exact same state as in production but inside a local &lt;a href="https://virtualenv.pypa.io/"&gt;virtualenv&lt;/a&gt; or &lt;a href="https://conda.io/"&gt;conda&lt;/a&gt; 
+environment will be a matter of&amp;nbsp;seconds.&lt;/p&gt;
+&lt;h2&gt;Packaging and&amp;nbsp;Versioning&lt;/h2&gt;
+&lt;p&gt;Python&amp;#8217;s history of packaging has had its dark times but nowadays things have pretty much settled 
+and now there is only one obvious tool left to do it, namely &lt;a href="https://setuptools.readthedocs.io/"&gt;setuptools&lt;/a&gt;. 
+An official Python &lt;a href="https://packaging.python.org/tutorials/distributing-packages/"&gt;packaging tutorial&lt;/a&gt; and many user articles like &lt;a href="https://vickiboykis.com/2017/09/26/alice-in-python-projectland/"&gt;Alice in Python projectland&lt;/a&gt; 
+explain the various steps needed to set up a&amp;nbsp;proper &lt;code&gt;setup.py&lt;/code&gt;
+but it takes a long time to really master the subtleties of Python packaging and even then it
+is quite cumbersome. This is the reason many developers refrain from building Python packages.
+Another reason is that even if you have a correct Python package set up, proper versioning is
+still a manual and thus error-prone process. Therefore the tool &lt;a href="https://github.com/pypa/setuptools_scm"&gt;setuptools_scm&lt;/a&gt; exists which
+draws the current version automatically from git so a new release is as simple as creating a new tag.
+Following the famous Unix principle &amp;#8220;Do one thing and do it well&amp;#8221; also a Python package is
+composed of many specialised tools. Besides &lt;a href="https://setuptools.readthedocs.io/"&gt;setuptools&lt;/a&gt; and &lt;a href="https://github.com/pypa/setuptools_scm"&gt;setuptools_scm&lt;/a&gt; there 
+is &lt;a href="http://www.sphinx-doc.org/"&gt;sphinx&lt;/a&gt; for documentation, testing tools like &lt;a href="https://docs.pytest.org/"&gt;pytest&lt;/a&gt; and &lt;a href="https://tox.readthedocs.io/"&gt;tox&lt;/a&gt; as well as many other
+little helpers to consider when setting up a Python package. Already scared off of Python packaging?
+Hold your breath, there is no reason to&amp;nbsp;be.&lt;/p&gt;
+&lt;h3&gt;PyScaffold&lt;/h3&gt;
+&lt;p&gt;Luckily there is one tool to rule them all, &lt;a href="http://pyscaffold.org/"&gt;PyScaffold&lt;/a&gt;, which provides a proper Python 
+package within a second. It is installed easily&amp;nbsp;with&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;pip&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;pyscaffold
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;or &lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;conda&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;-c&lt;span class="w"&gt; &lt;/span&gt;conda-forge&lt;span class="w"&gt; &lt;/span&gt;pyscaffold
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;if you prefer &lt;a href="https://conda.io/"&gt;conda&lt;/a&gt; over &lt;a href="https://pip.pypa.io/"&gt;pip&lt;/a&gt;. Generating now a&amp;nbsp;project &lt;code&gt;Scikit-AI&lt;/code&gt; with a&amp;nbsp;package &lt;code&gt;skai&lt;/code&gt; is just 
+a matter of typing a single&amp;nbsp;command:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;putup&lt;span class="w"&gt; &lt;/span&gt;Scikit-AI&lt;span class="w"&gt; &lt;/span&gt;-p&lt;span class="w"&gt; &lt;/span&gt;skai
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;This will create a git&amp;nbsp;repository &lt;code&gt;Scikit-AI&lt;/code&gt; including a fully&amp;nbsp;configured &lt;code&gt;setup.py&lt;/code&gt; that can be configured easily
+and in a descriptive way by&amp;nbsp;modifying &lt;code&gt;setup.cfg&lt;/code&gt;. The typical Python package structure is provided including
+subfolders such&amp;nbsp;as &lt;code&gt;docs&lt;/code&gt; for &lt;a href="http://www.sphinx-doc.org/"&gt;sphinx&lt;/a&gt;&amp;nbsp;documentation, &lt;code&gt;tests&lt;/code&gt; for unit testing as well as&amp;nbsp;a &lt;code&gt;src&lt;/code&gt;
+subfolder including the actual Python&amp;nbsp;package &lt;code&gt;skai&lt;/code&gt;. Also &lt;a href="https://github.com/pypa/setuptools_scm"&gt;setuptools_scm&lt;/a&gt; is integrated
+and other features can be activates optionally like support for &lt;a href="https://travis-ci.org/"&gt;Travis&lt;/a&gt;, &lt;a href="https://gitlab.com/"&gt;Gitlab&lt;/a&gt;, &lt;a href="https://tox.readthedocs.io/"&gt;tox&lt;/a&gt;, &lt;a href="http://pre-commit.com/"&gt;pre-commit&lt;/a&gt;
+and many&amp;nbsp;more.&lt;/p&gt;
+&lt;p&gt;An example of a more advanced usage of PyScaffold&amp;nbsp;is&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;putup&lt;span class="w"&gt; &lt;/span&gt;Scikit-AI&lt;span class="w"&gt; &lt;/span&gt;-p&lt;span class="w"&gt; &lt;/span&gt;skai&lt;span class="w"&gt; &lt;/span&gt;--travis&lt;span class="w"&gt; &lt;/span&gt;--tox&lt;span class="w"&gt; &lt;/span&gt;-d&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"Scientific AI library with a twist"&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;-u&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"http://sky.net/"&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+&lt;p&gt;where also example configuration files for Travis and tox will be created. The additionally provided short description
+with the&amp;nbsp;flag &lt;code&gt;-d&lt;/code&gt; is used where appropriate as is the url passed&amp;nbsp;by &lt;code&gt;-u&lt;/code&gt;. As usual with shell&amp;nbsp;commands,
+&lt;code&gt;putup --help&lt;/code&gt; provides information about the various&amp;nbsp;arguments.&lt;/p&gt;
+&lt;h3&gt;Versioning&lt;/h3&gt;
+&lt;p&gt;Having a proper Python package already gives us the possibility to ship something that can be installed by others
+easily including its dependencies of course. But if you want to move fast also the deployment of your new model
+package needs to be as much automated as possible. You want to make sure that bug fixes end up in production
+automatically while new features need to be manually&amp;nbsp;approved. &lt;/p&gt;
+&lt;p&gt;For this reason &lt;a href="https://semver.org/"&gt;Semantic Versioning&lt;/a&gt; was developed which basically says that a version number is composed of
+&lt;span class="caps"&gt;MAJOR&lt;/span&gt;.&lt;span class="caps"&gt;MINOR&lt;/span&gt;.&lt;span class="caps"&gt;PATCH&lt;/span&gt; and you increment&amp;nbsp;the:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;span class="caps"&gt;MAJOR&lt;/span&gt; version when you make incompatible &lt;span class="caps"&gt;API&lt;/span&gt;&amp;nbsp;changes,&lt;/li&gt;
+&lt;li&gt;&lt;span class="caps"&gt;MINOR&lt;/span&gt; version when you add functionality in a backwards-compatible manner,&amp;nbsp;and&lt;/li&gt;
+&lt;li&gt;&lt;span class="caps"&gt;PATCH&lt;/span&gt; version when you make backwards-compatible bug&amp;nbsp;fixes.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;This programming language independent concept also made its way into Python&amp;#8217;s official version identification &lt;a href="https://www.python.org/dev/peps/pep-0440/"&gt;&lt;span class="caps"&gt;PEP440&lt;/span&gt;&lt;/a&gt;.
+Besides &lt;span class="caps"&gt;MAJOR&lt;/span&gt;, &lt;span class="caps"&gt;MINOR&lt;/span&gt; and &lt;span class="caps"&gt;PATCH&lt;/span&gt; the version number is also extended by semantics identifying development, post and pre 
+releases. A package that was set up with PyScaffold uses the information from git to generate a &lt;a href="https://www.python.org/dev/peps/pep-0440/"&gt;&lt;span class="caps"&gt;PEP440&lt;/span&gt;&lt;/a&gt; compatible,
+semantic  version identifier. A developer just needs to follow the conventions of &lt;a href="https://semver.org/"&gt;Semantic Versioning&lt;/a&gt; when tagging a
+release with&amp;nbsp;git. &lt;/p&gt;
+&lt;p&gt;Versioning becomes even more important when your company develops many interdependent packages. The effort of sticking
+to the simple conventions of &lt;a href="https://semver.org/"&gt;Semantic Versioning&lt;/a&gt; right from the start is just a small price to pay compared to 
+the myriad of pains in the &lt;a href="https://en.wikipedia.org/wiki/Dependency_hell"&gt;dependency hell&lt;/a&gt; you will otherwise end up in long-term. Believe me on that&amp;nbsp;one.&lt;/p&gt;
+&lt;h2&gt;Continuous&amp;nbsp;Integration&lt;/h2&gt;
+&lt;p&gt;Now that we know about packaging and versioning the next step is to establish an automated Continuous Integration (&lt;span class="caps"&gt;CI&lt;/span&gt;)
+process. For this purpose a common choice is &lt;a href="https://jenkins-ci.org/"&gt;Jenkins&lt;/a&gt; especially for proprietary software since it can be installed
+on&amp;nbsp;premise. &lt;/p&gt;
+&lt;h3&gt;Artefact&amp;nbsp;Store&lt;/h3&gt;
+&lt;p&gt;Besides the &lt;span class="caps"&gt;CI&lt;/span&gt; tool there is also a place needed to store the built packages. The term &lt;em&gt;artefact store&lt;/em&gt; is
+used commonly for a service that offers a way to store and install packages from. In the Python world the 
+Python Package Index (&lt;a href="https://pypi.python.org"&gt;PyPI&lt;/a&gt;) is the official artefact store to publish open source packages. For companies the
+on-premise equivalent is &lt;a href="https://devpi.net/"&gt;devpi&lt;/a&gt;&amp;nbsp;that:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;acts as a PyPI&amp;nbsp;mirror, &lt;/li&gt;
+&lt;li&gt;allows uploading, testing and staging with private&amp;nbsp;indexes,&lt;/li&gt;
+&lt;li&gt;has a nice web interface for&amp;nbsp;searching,&lt;/li&gt;
+&lt;li&gt;allows uploading and browsing the Sphinx documentation of&amp;nbsp;packages,&lt;/li&gt;
+&lt;li&gt;has user management&amp;nbsp;and&lt;/li&gt;
+&lt;li&gt;features Jenkins&amp;nbsp;integration.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If all you care about is Python then devpi is the right artefact store for you. In most companies also Java is used
+and &lt;a href="https://www.sonatype.com/products/sonatype-nexus-repository"&gt;Nexus&lt;/a&gt; often serves thereby already as artefact store. In this case it might be more advantageous to use Nexus also for
+storing Python packages which is available since version 3.0 to avoid the complexity of maintaining another&amp;nbsp;service.&lt;/p&gt;
+&lt;p&gt;In highly polylingual environments with many languages like Python, R, Java and C/C++ this will lead to many different
+artefact stores and various different ways of installing artefacts. A unified approach is provided by &lt;a href="https://conda.io/"&gt;conda&lt;/a&gt; since
+conda packages can be built for &lt;a href="https://docs.conda.io/projects/conda-build/en/latest/user-guide/tutorials/build-pkgs.html"&gt;general code projects&lt;/a&gt;. The on-premise artefact store provided by &lt;a href="https://anaconda.org/"&gt;Anaconda&lt;/a&gt; is
+called &lt;a href="https://web.archive.org/web/20180416155901/https://docs.anaconda.com/anaconda-repository/"&gt;anaconda-repository&lt;/a&gt; and is part of the proprietary enterprise server. Whenever a unified approach to storing and
+installing artefacts of different languages is a major concern, &lt;a href="https://anaconda.org/"&gt;Anaconda&lt;/a&gt; might be a viable&amp;nbsp;solution.&lt;/p&gt;
+&lt;h3&gt;Indices and&amp;nbsp;Channels&lt;/h3&gt;
+&lt;p&gt;Common to all artifact stores is the availability of different &lt;em&gt;indices&lt;/em&gt; (or &lt;em&gt;channels&lt;/em&gt; in conda) to organize artefacts. 
+It is a good practice to have different indices to describe the maturity of the contained packages like &lt;em&gt;unstable&lt;/em&gt;,
+&lt;em&gt;testing&lt;/em&gt; and &lt;em&gt;stable&lt;/em&gt;. This complements the automatic &lt;a href="https://www.python.org/dev/peps/pep-0440/"&gt;&lt;span class="caps"&gt;PEP440&lt;/span&gt;&lt;/a&gt; versioning with &lt;a href="http://pyscaffold.org/"&gt;PyScaffold&lt;/a&gt; since it allows us to 
+tell a development version which passed the unit tests (&lt;em&gt;testing&lt;/em&gt;) from a development version which did not (&lt;em&gt;unstable&lt;/em&gt;).&lt;br&gt;
+Since &lt;a href="https://pip.pypa.io/"&gt;pip&lt;/a&gt; by default installs only stable releases,&amp;nbsp;e.g. &lt;code&gt;1.0&lt;/code&gt; but&amp;nbsp;not &lt;code&gt;1.0b3&lt;/code&gt;, while&amp;nbsp;the &lt;code&gt;--pre&lt;/code&gt; flag 
+is needed to install unstable releases the differentiation between &lt;em&gt;testing&lt;/em&gt; and &lt;em&gt;stable&lt;/em&gt; indices is not absolutely 
+necessary. Still for organisational reasons, having an &lt;em&gt;testing&lt;/em&gt; index as input for &lt;span class="caps"&gt;QA&lt;/span&gt; and a &lt;em&gt;stable&lt;/em&gt; index that really
+only holds releases that passed the whole &lt;span class="caps"&gt;QA&lt;/span&gt; process is a good idea. Also &lt;a href="https://conda.io/"&gt;conda&lt;/a&gt; does not seem to provide an equivalent
+to&amp;nbsp;the &lt;code&gt;--pre&lt;/code&gt; flag and thus different channels need to be&amp;nbsp;used.&lt;/p&gt;
+&lt;p&gt;One should also note that git allows to tag a single commit several times which will lead to different versions of the
+Python package having the same content. This gives means to the following convention: Let&amp;#8217;s say there was a bug in&amp;nbsp;version
+&lt;code&gt;1.2&lt;/code&gt; and after two commits the bug seems to be fixed. The automatically inferred version number by PyScaffold
+will&amp;nbsp;be &lt;code&gt;1.2.post0.pre2-gHASH&lt;/code&gt;. Being happy with her fix the developer tags the commit&amp;nbsp;with &lt;code&gt;1.2.1rc1&lt;/code&gt; (first release
+candidate of version 1.2.1). Since all unit tests pass this patch will end up in the &lt;em&gt;testing&lt;/em&gt; index where &lt;span class="caps"&gt;QA&lt;/span&gt; can put it to the
+acid test. After that, the same commit will be tagged and signed by &lt;span class="caps"&gt;QA&lt;/span&gt; with&amp;nbsp;name &lt;code&gt;1.2.1&lt;/code&gt; which results in a new package
+that can be moved to the &lt;em&gt;stable&lt;/em&gt; index&amp;nbsp;automatically.&lt;/p&gt;
+&lt;h3&gt;Automated &lt;span class="caps"&gt;CI&lt;/span&gt;&amp;nbsp;Process&lt;/h3&gt;
+&lt;p&gt;With this components in mind we can establish an automated &lt;span class="caps"&gt;CI&lt;/span&gt; process. Upon a new commit on a central git repository 
+the &lt;em&gt;packaging&lt;/em&gt; Jenkins job clones the repo and builds the package, e.g.&amp;nbsp;with &lt;code&gt;python setup.py bdist_wheel&lt;/code&gt;. If this is
+successful the package is uploaded to the &lt;em&gt;unstable&lt;/em&gt; index of the artefact store. Upon the successful completion of the
+packaging job a second Jenkins job for &lt;em&gt;testing&lt;/em&gt; is triggered. The reason for packaging and publishing before running
+any kind of unit tests is that already during the packaging can be major flaws that a typical unit test could never
+find. For instance, missing data files that are in the repo but not specified in the package, missing or wrong
+dependencies and so on. Therefore it is important to run unit tests always against the package installed in a clean
+environment and that is exactly what the testing job does. After having set up a fresh environment with &lt;a href="https://virtualenv.pypa.io/"&gt;virtualenv&lt;/a&gt;
+or &lt;a href="https://conda.io/"&gt;conda&lt;/a&gt; the just published package is installed from the artefact store. 
+If this succeeds the git repo is cloned into a subfolder providing
+the unit tests (in&amp;nbsp;the &lt;code&gt;tests&lt;/code&gt; subfolder). These unit tests are then executed and check the installed package. In case
+that all tests pass the package is moved from the &lt;em&gt;unstable&lt;/em&gt; index to the &lt;em&gt;testing&lt;/em&gt; index. In case the commit was
+tagged as a stable release and thus the package&amp;#8217;s version is stable according to &lt;a href="https://www.python.org/dev/peps/pep-0440/"&gt;&lt;span class="caps"&gt;PEP440&lt;/span&gt;&lt;/a&gt; it is moved into the
+ &lt;em&gt;stable&lt;/em&gt; index. Figure 1 illustrates the complete&amp;nbsp;process.&lt;/p&gt;
+&lt;figure&gt;
+&lt;p align="center"&gt;
+&lt;img class="noZoom" src="/images/ci_build_publish.png" alt="Building and publishing a package"&gt;
+&lt;figcaption&gt;&lt;strong&gt;Figure 1:&lt;/strong&gt; The &lt;em&gt;packaging&lt;/em&gt; job clones source code repository, builds the software package and pushes
+it into the &lt;em&gt;unstable&lt;/em&gt; index of the artefact store. If these steps succeed the &lt;em&gt;testing&lt;/em&gt; job
+is triggered which installs the package from the artefact store and its dependencies into a clean environment.
+The source code reposistory is then cloned in order to run the unit tests against the installed package. If all 
+unit tests pass the package is moved into the &lt;em&gt;testing&lt;/em&gt; index of the artefact store or optionally
+to the &lt;em&gt;stable&lt;/em&gt; index if the version is a stable release.&lt;/figcaption&gt;
+&lt;/p&gt;
+&lt;/figure&gt;
+
+&lt;h2&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;It is clear that packaging, versioning and &lt;span class="caps"&gt;CI&lt;/span&gt; are just one aspect of how to bring Data Science in production
+and follow-up posts will shed some light on other aspects.
+Whereas these aspects are quite important, their benefits are often underestimated. We have seen that proper packaging is
+crucial to shipping, installing a package and dealing with its dependencies. Semantic Versioning supports us in automation
+of rolling out patches and in the organisation of deployment. The advantages of Continuous Integration are quite obvious
+and promoted a lot by the DevOps culture in recent years. Also Data Science can learn and benefit from this spirit and
+we have seen that a minimal &lt;span class="caps"&gt;CI&lt;/span&gt; setup is easy to accomplish. All together they build a fundamental corner stone of
+Data Science in production. Bringing data science to production plays a crucial part in many projects at &lt;a href="https://www.inovex.de/en/"&gt;inovex&lt;/a&gt;
+since the added value of data science only shows in&amp;nbsp;production.&lt;/p&gt;
+&lt;p&gt;Some good talks around this topic were held by &lt;a href="https://www.linkedin.com/in/sebastian-neubauer-16626a79/"&gt;Sebastian Neubauer&lt;/a&gt;, one of the acclaimed
+DevOps rock stars of Python in production. His talks &lt;a href="https://www.youtube.com/watch?v=Ad9qSbrfnvk"&gt;A Pythonic Approach to &lt;span class="caps"&gt;CI&lt;/span&gt;&lt;/a&gt; and 
+&lt;a href="https://www.youtube.com/watch?v=hnQKsxKjCUo"&gt;There should be one obvious way to bring Python into production&lt;/a&gt; perfectly complement this post and are even fun 
+to&amp;nbsp;watch.&lt;/p&gt;</content><category term="post"/><category term="python"/><category term="data science"/><category term="production"/><category term="tooling"/></entry><entry><title>How to setup a new Python project</title><link href="https://florianwilhelm.info/2014/07/howto_setup_a_new_python_project/" rel="alternate"/><published>2014-07-23T14:20:00+02:00</published><updated>2015-12-22T19:30:00+01:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2014-07-23:/2014/07/howto_setup_a_new_python_project/</id><summary type="html">&lt;p&gt;In this presentation held at the &lt;a href="https://ep2014.europython.eu/"&gt;EuroPython 2014&lt;/a&gt;
+in Berlin, my colleague Felix Wick demonstrates that setting up a new Python project
+from scratch can be quite complicated. Especially, structuring your files and directories
+the right way in order to build a Python package.
+Thereby, questions are addressed like &amp;#8220;Where …&lt;/p&gt;</summary><content type="html">&lt;p&gt;In this presentation held at the &lt;a href="https://ep2014.europython.eu/"&gt;EuroPython 2014&lt;/a&gt;
+in Berlin, my colleague Felix Wick demonstrates that setting up a new Python project
+from scratch can be quite complicated. Especially, structuring your files and directories
+the right way in order to build a Python package.
+Thereby, questions are addressed like &amp;#8220;Where should my modules, documentation and
+unit tests go?&amp;#8221; and &amp;#8220;How do I configure setup.py, Sphinx and so on?&amp;#8221; with proven answers!
+Finally, the template tool &lt;a href="https://pyscaffold.org/"&gt;PyScaffold&lt;/a&gt; is demonstrated
+that I developed at &lt;a href="https://blueyonder.com/"&gt;Blue Yonder&lt;/a&gt;. PyScaffold extremely
+simplifies the process of setting up a new Python project and is freely available to&amp;nbsp;anyone.&lt;/p&gt;
+&lt;p&gt;&lt;span class="embed embed--video" data-embed-src="https://www.youtube-nocookie.com/embed/r8Rqp2w_kHk?autoplay=1" data-embed-title="YouTube video"&gt;&lt;button type="button" class="embed__load"&gt;&lt;span class="embed__label"&gt;Play video&lt;/span&gt;&lt;span class="embed__note"&gt;This loads the video from YouTube, a service of Google.&lt;/span&gt;&lt;/button&gt;&lt;/span&gt;&lt;span class="embed__link"&gt;&lt;a href="https://www.youtube.com/watch?v=r8Rqp2w_kHk"&gt;Watch on YouTube&lt;/a&gt;&lt;/span&gt;&lt;/p&gt;</content><category term="post"/><category term="python"/><category term="tooling"/><category term="talk"/><category term="project"/></entry></feed>

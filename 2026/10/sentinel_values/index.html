@@ -4,13 +4,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Much Ado About None: Sentinel Values in Python | Florian Wilhelm</title>
   <meta name="author" content="Florian Wilhelm">
-<meta name="keywords" content="python,programming,typing"><meta name="description" content="Why None is often the wrong way to express absence in Python, how sentinel values fill the gap, and how PEP 661 finally made them first-class citizens in Python 3.15."><link rel="canonical" href="https://florianwilhelm.info/2026/10/sentinel_values/">  <meta property="og:site_name" content="Florian Wilhelm">
+<meta name="keywords" content="python,programming,typing,talk"><meta name="description" content="Why None is often the wrong way to express absence in Python, how sentinel values fill the gap, and how PEP 661 finally made them first-class citizens in Python 3.15."><link rel="canonical" href="https://florianwilhelm.info/2026/10/sentinel_values/">  <meta property="og:site_name" content="Florian Wilhelm">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Much Ado About None: Sentinel Values in Python">
   <meta property="og:url" content="https://florianwilhelm.info/2026/10/sentinel_values/">
   <meta property="og:description" content="Why None is often the wrong way to express absence in Python, how sentinel values fill the gap, and how PEP 661 finally made them first-class citizens in Python 3.15.">
   <meta property="article:published_time" content="2026-10-22">
-<meta property="article:tag" content="python"><meta property="article:tag" content="programming"><meta property="article:tag" content="typing">  <meta property="article:author" content="Florian Wilhelm">
+<meta property="article:tag" content="python"><meta property="article:tag" content="programming"><meta property="article:tag" content="typing"><meta property="article:tag" content="talk">  <meta property="article:author" content="Florian Wilhelm">
 <meta property="og:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@FlorianWilhelm"><meta name="twitter:creator" content="@FlorianWilhelm"><meta name="twitter:image" content="https://florianwilhelm.info/theme/og-image.png">  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f4f6f6" media="(prefers-color-scheme: light)">
@@ -72,7 +72,7 @@
       <time datetime="2026-10-22T08:00:00+02:00">October 22, 2026</time>
 <span class="entry__kind">Talk</span>    </p>
     <h1 class="article__title">Much Ado About None: Sentinel Values in&nbsp;Python</h1>
-<ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/python/">python</a></li><li><a href="https://florianwilhelm.info/tag/programming/">programming</a></li><li><a href="https://florianwilhelm.info/tag/typing/">typing</a></li></ul>  </header>
+<ul class="tags" aria-label="Tags"><li><a href="https://florianwilhelm.info/tag/python/">python</a></li><li><a href="https://florianwilhelm.info/tag/programming/">programming</a></li><li><a href="https://florianwilhelm.info/tag/typing/">typing</a></li><li><a href="https://florianwilhelm.info/tag/talk/">talk</a></li></ul>  </header>
   <div class="prose">
     <p><code>None</code> is probably the most overloaded value in Python. We use it as a Swiss Army knife to express that something is <em>missing</em>, <em>unset</em>, that an <em>error</em> occurred, or simply as an actual value. In my talk about sentinel values, which I presented this year at <a href="https://2026.pycon.de/talks/88TTRY/">PyConDE/PyData Berlin 2026</a>, <a href="https://ep2026.europython.eu/session/the-problem-with-none-sentinel-values-and-the-semantics-of-absence/">EuroPython 2026</a> and, most recently, the <a href="https://talks.python-summit.ch/swiss-python-summit-2026/talk/JHJ3XY/">Swiss Python Summit 2026</a>, I take a closer look at why this ambiguity bites us and what to use&nbsp;instead.</p>
 <p>The problem shows up in many places. A simple cache&nbsp;returns <code>None</code> both for a missing key and for a key that maps&nbsp;to <code>None</code>.&nbsp;Does <code>timeout=None</code> in a configuration update mean &#8220;no timeout&#8221; or &#8220;keep the current value&#8221;? And a function that swallows&nbsp;a <code>TimeoutError</code> and&nbsp;returns <code>None</code> uses it as an error signal. Sentinel values resolve this by being a guard <em>outside</em> the domain of valid values, so they can never collide with an actual&nbsp;value.</p>

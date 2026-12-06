@@ -5,112 +5,105 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://florianwilhelm.info/</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
-<changefreq>daily</changefreq>
-<priority>0.5</priority>
-</url>
-
-<url>
-<loc>https://florianwilhelm.info/categories.html</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/archives.html</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/tags.html</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/de/index.html</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/de/archives.html</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/de/tags.html</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/404-not-found/</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/410-gone/</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/500-error/</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/about/</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/impressum/</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/privacy/</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/de/about/</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/de/impressum/</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
 
 <url>
 <loc>https://florianwilhelm.info/de/privacy/</loc>
-<lastmod>2026-12-06T09:09:08-00:00</lastmod>
+<lastmod>2026-12-06T09:30:18-00:00</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.5</priority>
 </url>
@@ -410,41 +403,6 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 </url>
 
 <url>
-<loc>https://florianwilhelm.info/category/podcast/</loc>
-<lastmod>2016-01-10T19:30:00+00:09</lastmod>
-<changefreq>daily</changefreq>
-<priority>0.5</priority>
-</url>
-
-<url>
-<loc>https://florianwilhelm.info/category/post/</loc>
-<lastmod>2026-10-05T08:00:00+00:09</lastmod>
-<changefreq>daily</changefreq>
-<priority>0.5</priority>
-</url>
-
-<url>
-<loc>https://florianwilhelm.info/category/post-talk/</loc>
-<lastmod>2017-07-25T11:15:00+00:09</lastmod>
-<changefreq>daily</changefreq>
-<priority>0.5</priority>
-</url>
-
-<url>
-<loc>https://florianwilhelm.info/category/slides/</loc>
-<lastmod>2016-02-13T12:30:00+00:09</lastmod>
-<changefreq>daily</changefreq>
-<priority>0.5</priority>
-</url>
-
-<url>
-<loc>https://florianwilhelm.info/category/talk/</loc>
-<lastmod>2026-10-22T08:00:00+00:09</lastmod>
-<changefreq>daily</changefreq>
-<priority>0.5</priority>
-</url>
-
-<url>
 <loc>https://florianwilhelm.info/tag/python/</loc>
 <lastmod>2026-10-22T08:00:00+00:09</lastmod>
 <changefreq>daily</changefreq>
@@ -466,6 +424,13 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 </url>
 
 <url>
+<loc>https://florianwilhelm.info/tag/talk/</loc>
+<lastmod>2026-10-22T08:00:00+00:09</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
 <loc>https://florianwilhelm.info/tag/ai/</loc>
 <lastmod>2026-10-05T08:00:00+00:09</lastmod>
 <changefreq>daily</changefreq>
@@ -474,6 +439,13 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
 <url>
 <loc>https://florianwilhelm.info/tag/agents/</loc>
+<lastmod>2026-10-05T08:00:00+00:09</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://florianwilhelm.info/tag/project/</loc>
 <lastmod>2026-10-05T08:00:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
@@ -727,6 +699,13 @@ xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://florianwilhelm.info/tag/asynchronous/</loc>
 <lastmod>2015-12-22T19:30:00+00:09</lastmod>
+<changefreq>daily</changefreq>
+<priority>0.5</priority>
+</url>
+
+<url>
+<loc>https://florianwilhelm.info/tag/podcast/</loc>
+<lastmod>2016-01-10T19:30:00+00:09</lastmod>
 <changefreq>daily</changefreq>
 <priority>0.5</priority>
 </url>

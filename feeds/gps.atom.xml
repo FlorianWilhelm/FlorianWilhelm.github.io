@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Florian Wilhelm - gps</title><link href="https://florianwilhelm.info/" rel="alternate"/><link href="https://florianwilhelm.info/feeds/gps.atom.xml" rel="self"/><id>https://florianwilhelm.info/</id><updated>2016-07-22T11:15:00+02:00</updated><subtitle>Florian Wilhelm on software defined defence, sovereign software, data and AI, mathematics and Python.</subtitle><entry><title>Handling GPS Data with Python</title><link href="https://florianwilhelm.info/2016/07/handling_gps_data_with_python/" rel="alternate"/><published>2016-07-22T11:15:00+02:00</published><updated>2016-07-22T11:15:00+02:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2016-07-22:/2016/07/handling_gps_data_with_python/</id><summary type="html">&lt;p&gt;This talk presented at the &lt;a href="https://ep2016.europython.eu/conference/talks/handling-gps-data-with-python"&gt;EuroPython 2016&lt;/a&gt; introduces several Python libraries related to the handling of &lt;span class="caps"&gt;GPS&lt;/span&gt; data. The slides of this talk are available on &lt;a href="https://github.com/FlorianWilhelm/gps_data_with_python"&gt;Github&lt;/a&gt; or on &lt;a href="http://nbviewer.jupyter.org/format/slides/github/FlorianWilhelm/gps_data_with_python/blob/master/talk.ipynb#/"&gt;nbviewer&lt;/a&gt;.&lt;/p&gt;</summary><content type="html">&lt;p&gt;This talk presented at the &lt;a href="https://ep2016.europython.eu/conference/talks/handling-gps-data-with-python"&gt;EuroPython 2016&lt;/a&gt; introduces several Python libraries
+related to the handling of &lt;span class="caps"&gt;GPS&lt;/span&gt; data. The slides of this talk are available on
+&lt;a href="https://github.com/FlorianWilhelm/gps_data_with_python"&gt;Github&lt;/a&gt; or on &lt;a href="http://nbviewer.jupyter.org/format/slides/github/FlorianWilhelm/gps_data_with_python/blob/master/talk.ipynb#/"&gt;nbviewer&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;If you have ever happened to need to deal with &lt;span class="caps"&gt;GPS&lt;/span&gt; data in Python you may have
+felt a bit lost. There are many libraries at various states of maturity and scope.
+Finding a place to start and to actually work with the &lt;span class="caps"&gt;GPS&lt;/span&gt; data might not be as
+easy and obvious as you might expect from other Python&amp;nbsp;domains.&lt;/p&gt;
+&lt;p&gt;Inspired from my own experiences of dealing with &lt;span class="caps"&gt;GPS&lt;/span&gt; data in Python, I want to
+give an overview of some useful libraries. From basic reading and writing &lt;span class="caps"&gt;GPS&lt;/span&gt;
+tracks in the &lt;span class="caps"&gt;GPS&lt;/span&gt; Exchange Format with the help of &lt;a href="https://github.com/tkrajina/gpxpy"&gt;gpxpy&lt;/a&gt; to adding missing
+elevation information with &lt;a href="https://github.com/tkrajina/srtm.py"&gt;srtm.py&lt;/a&gt;. Additionally, I will cover mapping and
+visualising tracks on &lt;a href="https://www.openstreetmap.org/"&gt;OpenStreetmap&lt;/a&gt; with &lt;a href="https://github.com/jwass/mplleaflet"&gt;mplleaflet&lt;/a&gt; that even supports
+interactive plots in a Jupyter&amp;nbsp;notebook.&lt;/p&gt;
+&lt;p&gt;Besides the tooling, I will also demonstrate and explain common algorithms like
+Douglas-Peucker to simplify a track and the famous Kalman filters for smoothing.
+For both algorithms I will give an intuition about how they work as well as their
+basic mathematical concepts. Especially the Kalman filter that is used for all
+kinds of sensor, not only &lt;span class="caps"&gt;GPS&lt;/span&gt;, has the reputation of being hard to understand.
+Still, its concept is really easy and quite comprehensible as I will also
+demonstrate by presenting an implementation in Python with the help of Numpy and
+Scipy. My presentation will make heavy use of the Jupyter notebook which is a
+wonderful tool perfectly suited for experimenting and&amp;nbsp;learning.&lt;/p&gt;
+&lt;p&gt;&lt;span class="embed embed--video" data-embed-src="https://www.youtube-nocookie.com/embed/9Q8nEA_0ccg?autoplay=1" data-embed-title="YouTube video"&gt;&lt;button type="button" class="embed__load"&gt;&lt;span class="embed__label"&gt;Play video&lt;/span&gt;&lt;span class="embed__note"&gt;This loads the video from YouTube, a service of Google.&lt;/span&gt;&lt;/button&gt;&lt;/span&gt;&lt;span class="embed__link"&gt;&lt;a href="https://www.youtube.com/watch?v=9Q8nEA_0ccg"&gt;Watch on YouTube&lt;/a&gt;&lt;/span&gt;&lt;/p&gt;</content><category term="post"/><category term="python"/><category term="jupyter"/><category term="kalman filter"/><category term="gps"/><category term="talk"/></entry></feed>

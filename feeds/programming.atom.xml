@@ -68,7 +68,7 @@ In my talk, which was presented at &lt;a href="https://pretalx.com/pyconde-pydat
 &lt;p&gt;Check out the &lt;a href="https://www.youtube.com/watch?v=Qwu11p41YF0"&gt;video of the presentation&lt;/a&gt;, as well as the &lt;a href="https://florianwilhelm.info/documents/slides_streamlining_python_development.pdf"&gt;slides&lt;/a&gt; and the Cookiecutter template &lt;a href="https://github.com/FlorianWilhelm/the-hatchlor"&gt;The Hatchlor&lt;/a&gt; that sets up a Python project just like presented in this&amp;nbsp;talk!&lt;/p&gt;</content><category term="post"/><category term="python"/><category term="configuration"/><category term="programming"/><category term="template"/><category term="talk"/><category term="project"/></entry><entry><title>A Practical Comparison of Polars and Pandas</title><link href="https://florianwilhelm.info/2021/05/polars_pandas_comparison_notebook/" rel="alternate"/><published>2021-05-24T08:00:00+02:00</published><updated>2021-05-24T08:00:00+02:00</updated><author><name>Florian Wilhelm</name></author><id>tag:florianwilhelm.info,2021-05-24:/2021/05/polars_pandas_comparison_notebook/</id><summary type="html">&lt;p&gt;A new star is rising in the Python ecosystem. Polars is a blazing fast DataFrames library in Rust &lt;span class="amp"&gt;&amp;amp;&lt;/span&gt; Python with PySpark-like&amp;nbsp;syntax.&lt;/p&gt;</summary><content type="html">&lt;hr&gt;
 &lt;figure&gt;
 &lt;img class="noZoom" src="/images/polar_bear.png" alt="Polar bear holding a panda bear and asking him if he was good."&gt;
-&lt;figcaption align="center"&gt;Didn&amp;#8217;t know this was a thing before I googled &amp;#8220;Panda vs Polar&amp;#8221; accidently, Credits: &lt;a href="https://www.pandaandpolarbear.com/"&gt;Panda &lt;span class="amp"&gt;&amp;amp;&lt;/span&gt; Polar Bear&lt;/a&gt;&lt;/figcaption&gt;
+&lt;figcaption align="center"&gt;Didn&amp;#8217;t know this was a thing before I googled &amp;#8220;Panda vs Polar&amp;#8221; accidently, Credits: &lt;a href="https://web.archive.org/web/20210417044511/https://www.pandaandpolarbear.com/"&gt;Panda &lt;span class="amp"&gt;&amp;amp;&lt;/span&gt; Polar Bear&lt;/a&gt;&lt;/figcaption&gt;
 &lt;/figure&gt;
 
 &lt;h2&gt;Preface&lt;/h2&gt;
@@ -76,7 +76,7 @@ In my talk, which was presented at &lt;a href="https://pretalx.com/pyconde-pydat
 Polars and Pandas side by side to show how much easier Polars is to&amp;nbsp;use.&lt;/p&gt;
 &lt;h3&gt;Information about&amp;nbsp;Polars&lt;/h3&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;a href="https://pola-rs.github.io/polars-book/user-guide/introduction.html"&gt;Python&amp;nbsp;Docs&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://docs.pola.rs/user-guide/"&gt;Python&amp;nbsp;Docs&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://github.com/pola-rs/polars"&gt;Github&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://pypi.org/project/polars/"&gt;PyPI&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;Features:&lt;ul&gt;
@@ -2400,7 +2400,7 @@ Also note that Polars needs no explicit index like Pandas to do operations like 
 &lt;/div&gt;
 
 &lt;h1&gt;GroupBy&lt;/h1&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="n"&gt;df&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;pl&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;read_csv&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"https://theunitedstates.io/congress-legislators/legislators-current.csv"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="n"&gt;df&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;pl&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;read_csv&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"https://unitedstates.github.io/congress-legislators/legislators-current.csv"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 &lt;span class="n"&gt;pdf&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;df&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;to_pandas&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 

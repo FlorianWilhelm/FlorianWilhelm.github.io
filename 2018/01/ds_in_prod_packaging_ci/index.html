@@ -118,7 +118,7 @@ environment will be a matter of&nbsp;seconds.</p>
 <h2>Packaging and&nbsp;Versioning</h2>
 <p>Python&#8217;s history of packaging has had its dark times but nowadays things have pretty much settled 
 and now there is only one obvious tool left to do it, namely <a href="https://setuptools.readthedocs.io/">setuptools</a>. 
-An official Python <a href="https://packaging.python.org/tutorials/distributing-packages/">packaging tutorial</a> and many user articles like <a href="http://veekaybee.github.io/2017/09/26/python-packaging/">Alice in Python projectland</a> 
+An official Python <a href="https://packaging.python.org/tutorials/distributing-packages/">packaging tutorial</a> and many user articles like <a href="https://vickiboykis.com/2017/09/26/alice-in-python-projectland/">Alice in Python projectland</a> 
 explain the various steps needed to set up a&nbsp;proper <code>setup.py</code>
 but it takes a long time to really master the subtleties of Python packaging and even then it
 is quite cumbersome. This is the reason many developers refrain from building Python packages.
@@ -200,12 +200,12 @@ on-premise equivalent is <a href="https://devpi.net/">devpi</a>&nbsp;that:</p>
 <li>features Jenkins&nbsp;integration.</li>
 </ul>
 <p>If all you care about is Python then devpi is the right artefact store for you. In most companies also Java is used
-and <a href="http://www.sonatype.org/nexus/">Nexus</a> often serves thereby already as artefact store. In this case it might be more advantageous to use Nexus also for
+and <a href="https://www.sonatype.com/products/sonatype-nexus-repository">Nexus</a> often serves thereby already as artefact store. In this case it might be more advantageous to use Nexus also for
 storing Python packages which is available since version 3.0 to avoid the complexity of maintaining another&nbsp;service.</p>
 <p>In highly polylingual environments with many languages like Python, R, Java and C/C++ this will lead to many different
 artefact stores and various different ways of installing artefacts. A unified approach is provided by <a href="https://conda.io/">conda</a> since
 conda packages can be built for <a href="https://docs.conda.io/projects/conda-build/en/latest/user-guide/tutorials/build-pkgs.html">general code projects</a>. The on-premise artefact store provided by <a href="https://anaconda.org/">Anaconda</a> is
-called <a href="https://docs.anaconda.com/anaconda-repository/">anaconda-repository</a> and is part of the proprietary enterprise server. Whenever a unified approach to storing and
+called <a href="https://web.archive.org/web/20180416155901/https://docs.anaconda.com/anaconda-repository/">anaconda-repository</a> and is part of the proprietary enterprise server. Whenever a unified approach to storing and
 installing artefacts of different languages is a major concern, <a href="https://anaconda.org/">Anaconda</a> might be a viable&nbsp;solution.</p>
 <h3>Indices and&nbsp;Channels</h3>
 <p>Common to all artifact stores is the availability of different <em>indices</em> (or <em>channels</em> in conda) to organize artefacts. 

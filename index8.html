@@ -22,6 +22,23 @@
   <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/main.css?v=866671ebfb">
   <link rel="stylesheet" href="https://florianwilhelm.info/theme/css/pygments.css?v=866671ebfb">
 <link href="https://florianwilhelm.info/feed.xml" type="application/rss+xml" rel="alternate" title="Florian Wilhelm">  <script data-goatcounter="https://florianwilhelm.goatcounter.com/count" async src="https://florianwilhelm.info/theme/js/goatcounter.js"></script>
+  <link rel="alternate" hreflang="en" href="https://florianwilhelm.info/index8.html">
+  <link rel="alternate" hreflang="de" href="https://florianwilhelm.info/de/index8.html">
+  <link rel="alternate" hreflang="x-default" href="https://florianwilhelm.info/index8.html">
+  <script>
+    /* First visit with a German browser: show the German version of this page.
+       An explicit choice via the language switch is remembered and always wins. */
+    (function () {
+      try {
+        var pref = localStorage.getItem('lang');
+        if (!pref) {
+          var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+          pref = l.toLowerCase().indexOf('de') === 0 ? 'de' : 'en';
+        }
+        if (pref === 'de') location.replace('https://florianwilhelm.info/de/index8.html' + location.hash);
+      } catch (e) {}
+    })();
+  </script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Karlsruhe Institute of Technology (KIT)", "url": "https://www.kit.edu/"}, "honorificPrefix": "Dr.", "image": "https://florianwilhelm.info/images/myself.jpeg", "jobTitle": "Head of Data Science", "knowsAbout": ["Software Defined Defence", "Digital sovereignty", "Data science", "Machine learning", "Applied mathematics", "Python"], "name": "Florian Wilhelm", "sameAs": ["https://linkedin.com/in/florianwilhelm", "https://github.com/FlorianWilhelm"], "url": "https://florianwilhelm.info/", "worksFor": {"@type": "Organization", "name": "inovex GmbH", "url": "https://www.inovex.de/"}}</script></head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -34,6 +51,9 @@
           <li><a href="https://florianwilhelm.info/archives.html">Articles</a></li>
           <li><a href="https://florianwilhelm.info/about/">About me</a></li>
         </ul>
+      </nav>
+      <nav class="lang-switch" aria-label="Language">
+<a href="https://florianwilhelm.info/de/index8.html" hreflang="de" lang="de" title="Deutsch" data-lang="de">DE</a><span aria-current="true" lang="en">EN</span>
       </nav>
       </div>
     </div>
@@ -95,5 +115,10 @@
       <p class="site-footer__credit">Built with <a href="https://getpelican.com/">Pelican</a>. Set in IBM Plex Sans Condensed and Source Serif 4.</p>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll('.lang-switch a[data-lang]').forEach(function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem('lang', a.dataset.lang); } catch (e) {} });
+    });
+  </script>
 </body>
 </html>
